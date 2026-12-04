@@ -1,9 +1,35 @@
 {
   "name": "tayyab-portfolio",
   "version": "1.0.0",
-  "description": "Tayyab's full stack developer portfolio — React, Next.js, Node.js, SaaS, and engineering blog at thisistayyab.dev",
+  "description": "Production full stack developer portfolio & file-based engineering blog for Tayyab (thisistayyab.dev) — built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, and structured technical SEO.",
   "private": true,
-  "author": "Tayyab <thisistayyab@outlook.com>",
+  "author": {
+    "name": "Tayyab Aslam",
+    "email": "thisistayyab@outlook.com",
+    "url": "https://thisistayyab.dev"
+  },
+  "keywords": [
+    "portfolio",
+    "developer-portfolio",
+    "full-stack-developer",
+    "nextjs",
+    "nextjs-16",
+    "react",
+    "react-19",
+    "typescript",
+    "tailwindcss",
+    "app-router",
+    "technical-seo",
+    "json-ld",
+    "core-web-vitals",
+    "framer-motion",
+    "shadcn-ui",
+    "static-blog",
+    "llms-txt",
+    "vercel",
+    "tayyab",
+    "thisistayyab"
+  ],
   "homepage": "https://thisistayyab.dev",
   "repository": {
     "type": "git",
