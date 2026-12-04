@@ -22,7 +22,7 @@ export function buildPersonJsonLd(siteUrl: string, description: string = DEFAULT
     },
     alumniOf: {
       "@type": "CollegeOrUniversity",
-      name: "University of Central Punjab",
+      name: "Riphah International University",
     },
     description,
     url: `${siteUrl}/`,
