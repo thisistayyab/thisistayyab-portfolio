@@ -1,14 +1,22 @@
 import {
   ArrowRight,
+  Briefcase,
+  CirclePlay,
   Code2,
+  Database,
   Download,
   Globe,
+  Laptop,
+  Link2,
   Rocket,
-  Sparkles,
+  Star,
+  Trophy,
   type LucideIcon,
 } from "lucide-react"
 import type { Metadata } from "next"
 import Link from "next/link"
+import type { ComponentType } from "react"
+import { SiNextdotjs, SiNodedotjs, SiReact } from "react-icons/si"
 import { CtaLink } from "@/components/site/cta-link"
 import { OptimizedPicture } from "@/components/site/optimized-picture"
 import { GlassSurface, type GlassRim } from "@/components/site/glass-surface"
@@ -36,9 +44,11 @@ import { testimonials as homeTestimonials } from "@/app/(site)/(portfolio)/testi
 import {
   glassBadgeClassName,
   heroTagClassName,
+  heroTagRimToneClassNames,
+  type HeroTagRimTone,
   navGlassClassName,
-  statCardClassName,
   statIconClassName,
+  statsBarClassName,
   statusBadgeClassName,
 } from "@/components/site/site-styles"
 import { buildPageMetadata } from "@/lib/site-metadata"
@@ -84,16 +94,66 @@ const homeTestimonialsIntro =
 const homeServicesIntro =
   "Full stack software development services by Tayyab: SaaS product development, custom web applications, Node.js REST APIs, AI automation, PostgreSQL database architecture, cloud deployment, and technical SEO."
 
-const heroTags = [
-  "React Developer",
-  "Next.js",
-  "Node.js",
-  "Full Stack for Hire",
-  "REST API",
-  "PostgreSQL",
-  "Freelance Dev",
-  "LeetCode 1150+",
-] as const
+type HeroTagItem = {
+  label: string
+  icon: ComponentType<{ className?: string; "aria-hidden"?: boolean }>
+  iconClassName: string
+  rimTone: HeroTagRimTone
+}
+
+const heroTags: readonly HeroTagItem[] = [
+  {
+    label: "React Developer",
+    icon: SiReact,
+    iconClassName:
+      "size-[0.92rem] shrink-0 text-[#38D6FF] drop-shadow-[0_0_6px_rgba(56,214,255,0.55)]",
+    rimTone: "cyan-left",
+  },
+  {
+    label: "Next.js",
+    icon: SiNextdotjs,
+    iconClassName: "size-[0.9rem] shrink-0 text-white/95",
+    rimTone: "cyan-right",
+  },
+  {
+    label: "Node.js",
+    icon: SiNodedotjs,
+    iconClassName:
+      "size-[0.92rem] shrink-0 text-[#45E07A] drop-shadow-[0_0_6px_rgba(69,224,122,0.5)]",
+    rimTone: "violet-quiet",
+  },
+  {
+    label: "Full Stack for Hire",
+    icon: Briefcase,
+    iconClassName: "size-[0.85rem] shrink-0 text-purple-300 fill-purple-400/30",
+    rimTone: "violet-left",
+  },
+  {
+    label: "REST API",
+    icon: Link2,
+    iconClassName: "size-[0.88rem] shrink-0 -rotate-45 text-slate-100",
+    rimTone: "violet-left",
+  },
+  {
+    label: "PostgreSQL",
+    icon: Database,
+    iconClassName: "size-[0.85rem] shrink-0 text-purple-300 fill-purple-400/25",
+    rimTone: "violet-quiet",
+  },
+  {
+    label: "Freelance Dev",
+    icon: Laptop,
+    iconClassName: "size-[0.88rem] shrink-0 text-purple-300 fill-purple-400/20",
+    rimTone: "violet-diag",
+  },
+  {
+    label: "LeetCode 1150+",
+    icon: Trophy,
+    iconClassName:
+      "size-[0.85rem] shrink-0 text-amber-400 fill-amber-400/75 drop-shadow-[0_0_6px_rgba(250,204,21,0.45)]",
+    rimTone: "cyan-right",
+  },
+]
 
 const homeFeaturedProjects: PortfolioProject[] = [
   tillqorinProject,
@@ -140,10 +200,10 @@ const heroStats: {
   label: string
   tone: GlassRim
 }[] = [
-  { icon: Sparkles, value: "3+", label: "Years Experience", tone: "violet" },
+  { icon: Star, value: "3+", label: "Years Experience", tone: "violet" },
   { icon: Rocket, value: "15+", label: "Projects Completed", tone: "purple" },
   { icon: Code2, value: "1150+", label: "Problems Solved", tone: "blue" },
-  { icon: Globe, value: "5", label: "Live Products", tone: "pink" },
+  { icon: Globe, value: "5+", label: "Live Products", tone: "purple" },
 ]
 
 export default function HomePage() {
@@ -262,12 +322,12 @@ export default function HomePage() {
                   )}
                 >
                 <span
-                  className="inline-flex drop-shadow-[0_0_8px_rgba(251,146,60,0.45)]"
+                  className="inline-flex drop-shadow-[0_0_10px_rgba(255,212,92,0.65)]"
                   aria-hidden="true"
                 >
                   👋
                 </span>
-                <span className="text-[0.95rem] font-medium text-slate-100">
+                <span className="text-[0.88rem] font-medium text-white/95">
                   Hi, I&apos;m Tayyab
                 </span>
                 </div>
@@ -276,7 +336,7 @@ export default function HomePage() {
               <HeroItem>
                 <h1 className="mb-6 w-full max-w-full text-[clamp(2.25rem,7.5vw,4.75rem)] leading-[1.02] font-extrabold tracking-tight sm:text-[clamp(2.75rem,7.5vw,4.75rem)] sm:leading-[0.98] lg:tracking-[-0.03em]">
                   <WordPullUp text="Full Stack" className="block text-white" />{" "}
-                  <span className="block bg-gradient-to-r from-purple-400 via-violet-400 via-indigo-400 to-sky-400 bg-clip-text pb-[0.04em] text-transparent">
+                  <span className="inline-block pb-[0.04em] text-glass-gradient">
                     Developer
                   </span>
                 </h1>
@@ -287,9 +347,13 @@ export default function HomePage() {
               </p>
 
               <HeroItem>
-                <p className="mb-5 w-full max-w-[620px] text-[clamp(1rem,2.2vw,1.125rem)] leading-[1.65] text-slate-400 max-lg:mx-auto">
+                <p className="relative mb-5 w-full max-w-[620px] text-[clamp(1rem,2.2vw,1.125rem)] leading-[1.65] text-slate-200/95 max-lg:mx-auto lg:pl-4">
+                  <span
+                    className="hidden lg:block absolute top-1 bottom-1 left-0 w-[3px] rounded-full bg-[linear-gradient(180deg,#24C8FF_0%,#4B8AF8_55%,#8B5CF6_100%)] shadow-[0_0_12px_rgba(56,189,248,0.45)]"
+                    aria-hidden="true"
+                  />
                   I design and build{" "}
-                  <strong className="font-semibold text-cyan-300">
+                  <strong className="font-semibold text-[#28EBFF]">
                     fast, scalable web applications
                   </strong>{" "}
                   that rank, perform, and convert — from pixel-perfect React frontends
@@ -299,7 +363,7 @@ export default function HomePage() {
 
               <HeroItem>
                 <p
-                  className="mb-6 w-full max-w-[620px] text-[0.92rem] leading-[1.75] text-slate-400/82 max-lg:mx-auto [&_strong]:font-semibold [&_strong]:text-slate-300"
+                  className="mb-6 w-full max-w-[620px] text-[0.92rem] leading-[1.75] text-slate-300/82 max-lg:mx-auto [&_strong]:font-semibold [&_strong]:text-white"
                   itemProp="description"
                 >
                 With <strong>3+ years shipping code that handles real traffic</strong>,
@@ -317,14 +381,17 @@ export default function HomePage() {
                   className="flex w-full min-w-0 flex-wrap justify-center gap-2 p-0 lg:justify-start"
                   aria-label="Core skills and services"
                 >
-                  {heroTags.map((tag) => (
-                    <StaggerItem key={tag}>
-                      <span className={heroTagClassName}>{tag}</span>
+                  {heroTags.map(({ label, icon: Icon, iconClassName, rimTone }) => (
+                    <StaggerItem key={label}>
+                      <span className={cn(heroTagClassName, heroTagRimToneClassNames[rimTone])}>
+                        <Icon className={iconClassName} aria-hidden={true} />
+                        <span>{label}</span>
+                      </span>
                     </StaggerItem>
                   ))}
                 </StaggerContainer>
 
-                <div className="flex w-full min-w-0 flex-wrap items-center justify-center gap-3.5 lg:justify-start">
+                <div className="flex w-full min-w-0 flex-wrap items-center justify-center gap-3 lg:justify-start">
                   <CtaLink
                     href="/contact"
                     title="Start a project or request a free technical scope with Tayyab"
@@ -337,15 +404,20 @@ export default function HomePage() {
                     variant="secondary"
                     title="View Tayyab's live production web development projects"
                   >
+                    <CirclePlay
+                      className="size-[1.05rem] shrink-0 text-violet-200/95"
+                      strokeWidth={1.85}
+                      aria-hidden="true"
+                    />
                     Explore Live Work
                   </CtaLink>
                   <Link
                     href="/Tayyab-CV.pdf"
                     download
                     title="Download Tayyab's Full Stack Developer CV"
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-300 underline-offset-4 transition-colors hover:text-white hover:underline sm:text-sm"
+                    className="inline-flex items-center gap-1.5 px-2 py-2 text-xs font-medium whitespace-nowrap text-white/90 underline-offset-4 transition-colors hover:text-white hover:underline sm:text-sm"
                   >
-                    <Download className="size-4 text-cyan-300" aria-hidden="true" />
+                    <Download className="size-4 text-white/90" aria-hidden="true" />
                     Download CV
                   </Link>
                 </div>
@@ -424,37 +496,43 @@ export default function HomePage() {
             </div>
           </div>
 
-          <StaggerContainer
-            className="mt-auto grid grid-cols-2 gap-3.5 pt-2 lg:grid-cols-4 lg:gap-4"
-            aria-label="Professional highlights"
-          >
-            {heroStats.map(({ icon: Icon, value, label, tone }) => (
-              <StaggerItem key={label}>
-                <GlassSurface
-                  as="article"
-                  rim={tone}
-                  className={statCardClassName}
-                >
-                  <GlassSurface
-                    as="span"
-                    rim={tone}
-                    className={statIconClassName(tone)}
-                    aria-hidden="true"
+          <div className="mt-auto pt-2">
+            <div className={statsBarClassName}>
+              <StaggerContainer
+                className="grid grid-cols-2 lg:grid-cols-4"
+                aria-label="Professional highlights"
+              >
+                {heroStats.map(({ icon: Icon, value, label, tone }, index) => (
+                  <StaggerItem
+                    key={label}
+                    className={cn(
+                      "relative flex items-center justify-start gap-3.5 px-4 py-4 sm:px-6 lg:justify-center lg:px-5 lg:py-5",
+                      index < 2 && "max-lg:border-b max-lg:border-white/[0.07]",
+                      index % 2 === 0 && "max-lg:border-r max-lg:border-white/[0.07]",
+                    )}
                   >
-                    <Icon className="relative z-[1] size-5 sm:size-[1.35rem]" strokeWidth={2} />
-                  </GlassSurface>
-                  <div className="flex min-w-0 flex-col gap-[0.2rem]">
-                    <p className="m-0 text-[clamp(1.35rem,3.2vw,1.65rem)] leading-[1.05] font-bold text-white">
-                      {value}
-                    </p>
-                    <p className="m-0 text-[clamp(0.72rem,2vw,0.82rem)] leading-[1.35] text-slate-50/82">
-                      {label}
-                    </p>
-                  </div>
-                </GlassSurface>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
+                    <span className={statIconClassName(tone)} aria-hidden="true">
+                      <Icon className="relative z-[1] size-5 sm:size-[1.35rem]" strokeWidth={1.9} />
+                    </span>
+                    <div className="flex min-w-0 flex-col gap-[0.2rem]">
+                      <p className="m-0 text-[clamp(1.35rem,3.2vw,1.65rem)] leading-[1.05] font-bold text-white">
+                        {value}
+                      </p>
+                      <p className="m-0 text-[clamp(0.72rem,2vw,0.82rem)] leading-[1.35] text-slate-300/85">
+                        {label}
+                      </p>
+                    </div>
+                    {index < heroStats.length - 1 ? (
+                      <span
+                        className="pointer-events-none absolute top-1/2 right-0 hidden h-10 w-px -translate-y-1/2 bg-gradient-to-b from-transparent via-white/20 to-transparent lg:block"
+                        aria-hidden="true"
+                      />
+                    ) : null}
+                  </StaggerItem>
+                ))}
+              </StaggerContainer>
+            </div>
+          </div>
         </div>
       </header>
 
@@ -473,7 +551,7 @@ export default function HomePage() {
           >
             <span className="block">
               Full stack developer who ships{" "}
-              <span className="whitespace-nowrap bg-gradient-to-r from-purple-400 via-violet-400 via-indigo-400 to-sky-400 bg-clip-text text-transparent">
+              <span className="whitespace-nowrap text-glass-gradient">
                 real products
               </span>
             </span>
@@ -536,7 +614,7 @@ export default function HomePage() {
             >
               <span className="block">Production software for</span>
               <span className="block">
-                <span className="whitespace-nowrap bg-gradient-to-r from-purple-400 via-violet-400 via-indigo-400 to-sky-400 bg-clip-text text-transparent">
+                <span className="whitespace-nowrap text-glass-gradient">
                   live operations
                 </span>
               </span>

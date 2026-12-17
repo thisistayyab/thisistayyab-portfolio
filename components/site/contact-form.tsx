@@ -4,7 +4,10 @@ import emailjs from "@emailjs/browser"
 import { CheckCircle2, Loader2, Mail, MessageSquare, Send, Tag, User, XCircle } from "lucide-react"
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react"
 
-import { ctaPrimaryClassName } from "@/components/site/site-styles"
+import {
+  activePillSurfaceClassName,
+  ctaPrimaryClassName,
+} from "@/components/site/site-styles"
 import { getEmailJsConfig, isEmailJsConfigured } from "@/lib/emailjs"
 import { profileEmail } from "@/lib/site"
 import { cn } from "@/lib/utils"
@@ -190,7 +193,7 @@ export function ContactForm({ formId = "contact-form", className }: ContactFormP
                 className={cn(
                   "cursor-pointer rounded-full border px-3 py-1.5 text-xs font-medium transition-all",
                   isSelected
-                    ? "border-cyan-400/70 bg-cyan-500/15 text-cyan-200 shadow-[0_0_16px_rgba(34,211,238,0.2)]"
+                    ? cn(activePillSurfaceClassName, "font-semibold")
                     : "border-white/12 bg-white/[0.03] text-slate-300 hover:border-white/25 hover:bg-white/[0.07] hover:text-white",
                 )}
               >

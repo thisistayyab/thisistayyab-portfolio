@@ -31,7 +31,7 @@ export function BlogHomePreview({ posts }: BlogHomePreviewProps) {
             className="mx-auto max-w-4xl text-[clamp(1.85rem,5vw,2.75rem)] leading-[1.15] font-bold tracking-tight text-white"
           >
             Latest{" "}
-            <span className="bg-gradient-to-r from-blue-300 via-violet-300 to-purple-400 bg-clip-text text-transparent">
+            <span className="text-glass-gradient">
               articles
             </span>
           </h2>

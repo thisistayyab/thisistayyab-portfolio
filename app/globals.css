@@ -308,13 +308,866 @@
   z-index: 0;
 }
 
+.glass-rim-nav {
+  --nav-rim-bg:
+    radial-gradient(
+      ellipse 22% 85% at 10% 0%,
+      rgba(38, 206, 246, 0.98) 0%,
+      rgba(18, 138, 206, 0.72) 48%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 22% 72% at 80% 0%,
+      rgba(156, 196, 244, 0.74) 0%,
+      rgba(92, 138, 210, 0.42) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 17% 80% at 93% 4%,
+      rgba(28, 204, 244, 0.98) 0%,
+      rgba(12, 128, 212, 0.62) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 18% 88% at 94% 100%,
+      rgba(30, 206, 246, 0.98) 0%,
+      rgba(14, 118, 204, 0.62) 52%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 9% 92% at 100% 52%,
+      rgba(18, 120, 218, 0.9) 0%,
+      rgba(10, 74, 168, 0.52) 58%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 26% 80% at 27% 100%,
+      rgba(46, 200, 236, 0.96) 0%,
+      rgba(26, 128, 192, 0.58) 52%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 14% 108% at 2.5% 74%,
+      rgba(174, 66, 232, 0.96) 0%,
+      rgba(122, 54, 186, 0.58) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 9% 62% at 2% 22%,
+      rgba(56, 168, 238, 0.92) 0%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(16, 46, 108, 0.78) 0%,
+      rgba(34, 42, 118, 0.68) 100%
+    );
+}
+
 .glass-rim-nav::before {
-  background: linear-gradient(
-    135deg,
-    rgba(59, 130, 246, 0.58) 0%,
-    rgba(139, 92, 246, 0.36) 50%,
-    rgba(59, 130, 246, 0.48) 100%
+  padding: 1.5px;
+  background: var(--nav-rim-bg);
+}
+
+.glass-rim-nav::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 2.5px;
+  background: var(--nav-rim-bg);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  filter: blur(6.5px);
+  opacity: 0.78;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass-rim-tag {
+  --tag-rim-bg:
+    radial-gradient(
+      ellipse 46% 85% at 24% 8%,
+      rgba(148, 88, 236, 0.64) 0%,
+      rgba(96, 68, 186, 0.34) 52%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 44% 85% at 22% 96%,
+      rgba(142, 74, 228, 0.56) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 40% 82% at 86% 62%,
+      rgba(88, 118, 224, 0.52) 0%,
+      transparent 100%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(64, 52, 136, 0.54) 0%,
+      rgba(46, 54, 124, 0.48) 52%,
+      rgba(74, 52, 146, 0.56) 100%
+    );
+}
+
+.glass-rim-tag-cyan-left {
+  --tag-rim-bg:
+    radial-gradient(
+      ellipse 48% 95% at 14% 18%,
+      rgba(54, 202, 246, 0.94) 0%,
+      rgba(26, 134, 218, 0.54) 52%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 44% 88% at 18% 96%,
+      rgba(44, 194, 242, 0.84) 0%,
+      rgba(22, 120, 204, 0.44) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 44% 85% at 84% 84%,
+      rgba(154, 72, 232, 0.62) 0%,
+      transparent 100%
+    ),
+    linear-gradient(
+      105deg,
+      rgba(44, 86, 166, 0.62) 0%,
+      rgba(54, 52, 132, 0.52) 52%,
+      rgba(78, 48, 142, 0.58) 100%
+    );
+}
+
+.glass-rim-tag-cyan-right {
+  --tag-rim-bg:
+    radial-gradient(
+      ellipse 50% 85% at 64% 0%,
+      rgba(52, 204, 246, 0.9) 0%,
+      rgba(28, 136, 220, 0.5) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 48% 98% at 88% 80%,
+      rgba(46, 204, 246, 0.94) 0%,
+      rgba(24, 130, 216, 0.54) 52%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 38% 82% at 12% 32%,
+      rgba(128, 114, 228, 0.56) 0%,
+      transparent 100%
+    ),
+    linear-gradient(
+      105deg,
+      rgba(62, 52, 136, 0.54) 0%,
+      rgba(44, 68, 146, 0.56) 54%,
+      rgba(38, 118, 198, 0.66) 100%
+    );
+}
+
+.glass-rim-tag-violet-left {
+  --tag-rim-bg:
+    radial-gradient(
+      ellipse 48% 95% at 14% 22%,
+      rgba(190, 82, 248, 0.92) 0%,
+      rgba(136, 54, 216, 0.52) 52%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 46% 90% at 18% 92%,
+      rgba(176, 72, 242, 0.84) 0%,
+      rgba(122, 48, 196, 0.44) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 42% 82% at 88% 38%,
+      rgba(72, 142, 232, 0.56) 0%,
+      transparent 100%
+    ),
+    linear-gradient(
+      98deg,
+      rgba(92, 48, 158, 0.62) 0%,
+      rgba(50, 52, 128, 0.52) 54%,
+      rgba(48, 86, 166, 0.56) 100%
+    );
+}
+
+.glass-rim-tag-violet-diag {
+  --tag-rim-bg:
+    radial-gradient(
+      ellipse 54% 82% at 36% 0%,
+      rgba(182, 92, 248, 0.88) 0%,
+      rgba(128, 62, 216, 0.48) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 40% 80% at 18% 100%,
+      rgba(156, 74, 236, 0.62) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 46% 88% at 84% 94%,
+      rgba(62, 178, 246, 0.76) 0%,
+      rgba(42, 118, 208, 0.38) 54%,
+      transparent 100%
+    ),
+    linear-gradient(
+      148deg,
+      rgba(80, 52, 150, 0.58) 0%,
+      rgba(48, 60, 134, 0.52) 52%,
+      rgba(44, 108, 188, 0.58) 100%
+    );
+}
+
+.glass-rim-tag::before {
+  padding: 1.25px;
+  background: var(--tag-rim-bg);
+}
+
+.glass-rim-tag::after {
+  content: "";
+  position: absolute;
+  inset: -0.75px;
+  border-radius: inherit;
+  padding: 2px;
+  background: var(--tag-rim-bg);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  filter: blur(4.5px);
+  opacity: 0.46;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass-rim-badge {
+  --badge-rim-bg:
+    radial-gradient(
+      ellipse 40% 85% at 14% 0%,
+      rgba(198, 226, 250, 0.9) 0%,
+      rgba(104, 156, 224, 0.45) 50%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 34% 80% at 16% 100%,
+      rgba(176, 172, 228, 0.72) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 52% 105% at 86% 90%,
+      rgba(196, 94, 246, 0.96) 0%,
+      rgba(138, 54, 214, 0.58) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 36% 75% at 88% 12%,
+      rgba(148, 76, 226, 0.72) 0%,
+      transparent 100%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(56, 52, 126, 0.65) 0%,
+      rgba(38, 26, 92, 0.56) 48%,
+      rgba(108, 48, 172, 0.74) 100%
+    );
+}
+
+.glass-rim-badge::before {
+  padding: 1.25px;
+  background: var(--badge-rim-bg);
+  z-index: 1;
+}
+
+.glass-rim-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: var(--badge-rim-bg);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  filter: blur(4px);
+  opacity: 0.42;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.glass-rim-stats {
+  --stats-rim-bg:
+    radial-gradient(
+      ellipse 22% 95% at 2% 62%,
+      rgba(196, 74, 246, 0.98) 0%,
+      rgba(146, 52, 224, 0.6) 52%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 24% 92% at 10% 100%,
+      rgba(186, 68, 242, 0.92) 0%,
+      rgba(132, 48, 212, 0.5) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 24% 85% at 24% 0%,
+      rgba(72, 186, 238, 0.92) 0%,
+      rgba(44, 118, 204, 0.52) 52%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 18% 72% at 78% 0%,
+      rgba(154, 194, 242, 0.84) 0%,
+      rgba(86, 134, 214, 0.44) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 24% 92% at 92% 4%,
+      rgba(36, 198, 246, 0.96) 0%,
+      rgba(22, 126, 220, 0.56) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 28% 95% at 88% 100%,
+      rgba(44, 212, 246, 0.98) 0%,
+      rgba(22, 132, 212, 0.6) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 10% 95% at 100% 58%,
+      rgba(38, 196, 244, 0.94) 0%,
+      rgba(26, 114, 212, 0.54) 58%,
+      transparent 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(158, 72, 224, 0.76) 0%,
+      rgba(84, 96, 196, 0.62) 48%,
+      rgba(46, 152, 222, 0.82) 100%
+    );
+  background:
+    radial-gradient(
+      ellipse 20% 125% at 1.5% 66%,
+      rgba(168, 48, 246, 0.22) 0%,
+      rgba(124, 42, 218, 0.1) 48%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 18% 85% at 14% 4%,
+      rgba(72, 140, 240, 0.08) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 26% 130% at 96.5% 86%,
+      rgba(14, 186, 248, 0.26) 0%,
+      rgba(16, 120, 230, 0.13) 48%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 20% 105% at 98% 16%,
+      rgba(28, 166, 248, 0.15) 0%,
+      transparent 72%
+    ),
+    rgba(4, 7, 26, 0.74);
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.6),
+    -8px 0 26px rgba(154, 52, 236, 0.2),
+    8px 0 28px rgba(20, 178, 244, 0.22),
+    inset 14px 0 30px -12px rgba(176, 54, 248, 0.26),
+    inset -18px 0 34px -12px rgba(20, 192, 250, 0.3),
+    inset 0 1px 12px rgba(126, 194, 255, 0.11),
+    inset 0 -8px 22px -12px rgba(42, 172, 248, 0.16);
+}
+
+.glass-rim-stats::before {
+  padding: 1.5px;
+  background: var(--stats-rim-bg);
+}
+
+.glass-rim-stats::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 2.5px;
+  background: var(--stats-rim-bg);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  filter: blur(5.5px);
+  opacity: 0.56;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass-rim-stat-icon {
+  --stat-icon-rim-bg:
+    radial-gradient(
+      ellipse 58% 86% at 16% 14%,
+      rgba(168, 118, 252, 0.46) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 58% 82% at 84% 92%,
+      rgba(92, 164, 246, 0.4) 0%,
+      transparent 100%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(116, 86, 212, 0.34) 0%,
+      rgba(64, 72, 152, 0.24) 50%,
+      rgba(86, 118, 216, 0.32) 100%
+    );
+  --stat-icon-inner-glow: radial-gradient(
+    circle at 50% 54%,
+    rgba(139, 92, 246, 0.14) 0%,
+    rgba(79, 70, 229, 0.05) 56%,
+    transparent 82%
   );
+  background: var(--stat-icon-inner-glow), rgba(6, 8, 26, 0.78);
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.36),
+    0 0 14px rgba(139, 92, 246, 0.14),
+    inset 0 1px 6px rgba(196, 164, 255, 0.09),
+    inset 0 -5px 12px rgba(139, 92, 246, 0.12);
+}
+
+.glass-rim-stat-icon-violet {
+  --stat-icon-rim-bg:
+    radial-gradient(
+      ellipse 60% 88% at 18% 88%,
+      rgba(196, 112, 255, 0.56) 0%,
+      rgba(148, 66, 232, 0.28) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 56% 80% at 18% 12%,
+      rgba(172, 118, 252, 0.44) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 52% 76% at 86% 24%,
+      rgba(118, 96, 214, 0.26) 0%,
+      transparent 100%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(142, 82, 226, 0.34) 0%,
+      rgba(72, 58, 156, 0.24) 52%,
+      rgba(118, 72, 206, 0.3) 100%
+    );
+  --stat-icon-inner-glow: radial-gradient(
+    circle at 50% 54%,
+    rgba(168, 85, 247, 0.18) 0%,
+    rgba(124, 58, 237, 0.07) 56%,
+    transparent 82%
+  );
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.36),
+    0 0 16px rgba(155, 72, 246, 0.16),
+    inset 0 1px 6px rgba(206, 164, 255, 0.1),
+    inset 0 -5px 12px rgba(155, 52, 246, 0.16);
+}
+
+.glass-rim-stat-icon-purple {
+  --stat-icon-rim-bg:
+    radial-gradient(
+      ellipse 60% 88% at 22% 90%,
+      rgba(198, 102, 254, 0.54) 0%,
+      rgba(150, 62, 228, 0.28) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 56% 80% at 16% 12%,
+      rgba(182, 110, 252, 0.44) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 52% 78% at 86% 78%,
+      rgba(126, 106, 224, 0.3) 0%,
+      transparent 100%
+    ),
+    linear-gradient(
+      140deg,
+      rgba(148, 78, 228, 0.34) 0%,
+      rgba(74, 58, 154, 0.24) 52%,
+      rgba(112, 82, 212, 0.3) 100%
+    );
+  --stat-icon-inner-glow: radial-gradient(
+    circle at 50% 54%,
+    rgba(182, 76, 252, 0.17) 0%,
+    rgba(124, 58, 237, 0.06) 56%,
+    transparent 82%
+  );
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.36),
+    0 0 16px rgba(168, 76, 248, 0.16),
+    inset 0 1px 6px rgba(214, 168, 255, 0.1),
+    inset 0 -5px 12px rgba(168, 62, 246, 0.15);
+}
+
+.glass-rim-stat-icon-blue {
+  --stat-icon-rim-bg:
+    radial-gradient(
+      ellipse 68% 88% at 50% 98%,
+      rgba(46, 206, 252, 0.7) 0%,
+      rgba(20, 142, 232, 0.34) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 56% 82% at 14% 16%,
+      rgba(74, 188, 248, 0.5) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 54% 82% at 88% 72%,
+      rgba(48, 198, 248, 0.54) 0%,
+      transparent 100%
+    ),
+    linear-gradient(
+      160deg,
+      rgba(56, 134, 216, 0.36) 0%,
+      rgba(34, 82, 168, 0.28) 52%,
+      rgba(38, 166, 236, 0.42) 100%
+    );
+  --stat-icon-inner-glow: radial-gradient(
+    circle at 50% 56%,
+    rgba(28, 186, 250, 0.2) 0%,
+    rgba(14, 128, 228, 0.08) 58%,
+    transparent 84%
+  );
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.36),
+    0 0 18px rgba(34, 192, 250, 0.2),
+    inset 0 1px 6px rgba(138, 226, 255, 0.12),
+    inset 0 -6px 14px rgba(18, 178, 248, 0.2);
+}
+
+.glass-rim-stat-icon-pink {
+  --stat-icon-rim-bg:
+    radial-gradient(
+      ellipse 60% 88% at 16% 84%,
+      rgba(204, 112, 255, 0.56) 0%,
+      rgba(156, 68, 236, 0.28) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 54% 80% at 16% 14%,
+      rgba(186, 116, 254, 0.46) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 54% 84% at 90% 54%,
+      rgba(66, 168, 244, 0.4) 0%,
+      transparent 100%
+    ),
+    linear-gradient(
+      125deg,
+      rgba(158, 86, 232, 0.36) 0%,
+      rgba(82, 74, 172, 0.26) 52%,
+      rgba(62, 136, 218, 0.34) 100%
+    );
+  --stat-icon-inner-glow: radial-gradient(
+    circle at 50% 54%,
+    rgba(192, 102, 252, 0.18) 0%,
+    rgba(139, 92, 246, 0.07) 56%,
+    transparent 82%
+  );
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.36),
+    0 0 16px rgba(186, 92, 248, 0.17),
+    inset 0 1px 6px rgba(224, 176, 255, 0.11),
+    inset 0 -5px 12px rgba(180, 82, 248, 0.16);
+}
+
+.glass-rim-stat-icon::before {
+  padding: 1.25px;
+  background: var(--stat-icon-rim-bg);
+}
+
+.glass-rim-stat-icon::after {
+  content: "";
+  position: absolute;
+  inset: -0.75px;
+  border-radius: inherit;
+  padding: 1.75px;
+  background: var(--stat-icon-rim-bg);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  filter: blur(3.5px);
+  opacity: 0.26;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass-rim-contact {
+  --contact-rim-bg:
+    radial-gradient(
+      ellipse 42% 90% at 12% 14%,
+      rgba(74, 188, 248, 0.56) 0%,
+      rgba(32, 126, 218, 0.26) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 44% 86% at 88% 88%,
+      rgba(136, 92, 236, 0.44) 0%,
+      transparent 100%
+    ),
+    linear-gradient(
+      125deg,
+      rgba(62, 118, 206, 0.36) 0%,
+      rgba(44, 54, 126, 0.24) 52%,
+      rgba(78, 66, 174, 0.32) 100%
+    );
+  --contact-inner-glow: radial-gradient(
+    ellipse 48% 130% at 6% 52%,
+    rgba(28, 174, 246, 0.14) 0%,
+    rgba(18, 108, 212, 0.06) 52%,
+    transparent 78%
+  );
+  background: var(--contact-inner-glow), rgba(6, 9, 26, 0.78);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.38),
+    inset 12px 0 26px -14px rgba(34, 184, 248, 0.22),
+    inset 0 1px 10px rgba(138, 212, 255, 0.08);
+}
+
+.glass-rim-contact-blue {
+  --contact-rim-bg:
+    radial-gradient(
+      ellipse 46% 94% at 10% 24%,
+      rgba(48, 204, 250, 0.72) 0%,
+      rgba(22, 132, 224, 0.34) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 40% 86% at 14% 96%,
+      rgba(44, 192, 246, 0.52) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 42% 84% at 88% 82%,
+      rgba(136, 82, 232, 0.38) 0%,
+      transparent 100%
+    ),
+    linear-gradient(
+      112deg,
+      rgba(48, 134, 216, 0.42) 0%,
+      rgba(40, 56, 132, 0.24) 52%,
+      rgba(72, 68, 172, 0.32) 100%
+    );
+  --contact-inner-glow: radial-gradient(
+    ellipse 48% 135% at 6% 52%,
+    rgba(24, 184, 248, 0.16) 0%,
+    rgba(16, 114, 220, 0.06) 52%,
+    transparent 78%
+  );
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.38),
+    inset 12px 0 26px -14px rgba(30, 188, 250, 0.24),
+    inset 0 1px 10px rgba(138, 220, 255, 0.09);
+}
+
+.glass-rim-contact-sky {
+  --contact-rim-bg:
+    radial-gradient(
+      ellipse 48% 92% at 86% 84%,
+      rgba(52, 202, 250, 0.68) 0%,
+      rgba(24, 134, 224, 0.32) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 44% 84% at 72% 4%,
+      rgba(92, 182, 248, 0.48) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 40% 88% at 10% 34%,
+      rgba(132, 108, 238, 0.44) 0%,
+      transparent 100%
+    ),
+    linear-gradient(
+      108deg,
+      rgba(76, 68, 172, 0.32) 0%,
+      rgba(42, 64, 144, 0.26) 52%,
+      rgba(42, 142, 222, 0.42) 100%
+    );
+  --contact-inner-glow:
+    radial-gradient(
+      ellipse 42% 130% at 8% 52%,
+      rgba(56, 152, 246, 0.1) 0%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 34% 120% at 94% 78%,
+      rgba(24, 182, 248, 0.08) 0%,
+      transparent 74%
+    );
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.38),
+    inset -10px 0 22px -14px rgba(32, 186, 250, 0.14),
+    inset 10px 0 22px -14px rgba(124, 96, 242, 0.14),
+    inset 0 1px 10px rgba(138, 212, 255, 0.08);
+}
+
+.glass-rim-contact-violet {
+  --contact-rim-bg:
+    radial-gradient(
+      ellipse 46% 94% at 10% 78%,
+      rgba(186, 86, 250, 0.7) 0%,
+      rgba(138, 56, 222, 0.32) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 42% 84% at 16% 6%,
+      rgba(162, 102, 248, 0.5) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 44% 84% at 88% 28%,
+      rgba(68, 152, 238, 0.42) 0%,
+      transparent 100%
+    ),
+    linear-gradient(
+      116deg,
+      rgba(132, 66, 212, 0.4) 0%,
+      rgba(52, 52, 134, 0.26) 52%,
+      rgba(54, 108, 194, 0.34) 100%
+    );
+  --contact-inner-glow: radial-gradient(
+    ellipse 48% 135% at 6% 56%,
+    rgba(162, 72, 246, 0.16) 0%,
+    rgba(116, 48, 212, 0.06) 52%,
+    transparent 78%
+  );
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.38),
+    inset 12px 0 26px -14px rgba(172, 76, 248, 0.24),
+    inset 0 1px 10px rgba(204, 162, 255, 0.09);
+}
+
+.glass-rim-contact-purple {
+  --contact-rim-bg:
+    radial-gradient(
+      ellipse 46% 92% at 12% 18%,
+      rgba(196, 86, 252, 0.68) 0%,
+      rgba(146, 56, 224, 0.32) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 42% 86% at 14% 94%,
+      rgba(168, 72, 242, 0.5) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 44% 86% at 88% 82%,
+      rgba(74, 164, 244, 0.46) 0%,
+      transparent 100%
+    ),
+    linear-gradient(
+      122deg,
+      rgba(144, 68, 218, 0.4) 0%,
+      rgba(52, 54, 136, 0.25) 52%,
+      rgba(56, 122, 204, 0.36) 100%
+    );
+  --contact-inner-glow: radial-gradient(
+    ellipse 48% 135% at 6% 52%,
+    rgba(176, 72, 250, 0.16) 0%,
+    rgba(124, 52, 218, 0.06) 52%,
+    transparent 78%
+  );
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.38),
+    inset 12px 0 26px -14px rgba(182, 74, 250, 0.24),
+    inset 0 1px 10px rgba(214, 168, 255, 0.09);
+}
+
+.glass-rim-contact::before {
+  padding: 1.25px;
+  background: var(--contact-rim-bg);
+}
+
+.glass-rim-contact::after {
+  content: "";
+  position: absolute;
+  inset: -0.75px;
+  border-radius: inherit;
+  padding: 2px;
+  background: var(--contact-rim-bg);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  filter: blur(4px);
+  opacity: 0.32;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+a.glass-rim-contact:hover::after {
+  opacity: 0.56;
+}
+
+.glass-rim-nav-cta::before {
+  padding: 1.25px;
+  background:
+    radial-gradient(
+      ellipse 36% 72% at 60% 0%,
+      rgba(156, 192, 242, 0.88) 0%,
+      rgba(84, 120, 192, 0.48) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 36% 75% at 62% 100%,
+      rgba(116, 150, 228, 0.86) 0%,
+      rgba(64, 92, 174, 0.46) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 38% 80% at 24% 0%,
+      rgba(56, 112, 192, 0.84) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 42% 85% at 24% 100%,
+      rgba(116, 76, 206, 0.9) 0%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(28, 58, 134, 0.68) 0%,
+      rgba(46, 44, 128, 0.7) 100%
+    );
 }
 
 .glass-rim-violet::before {
@@ -503,18 +1356,145 @@
   inset: 1px;
   border-radius: inherit;
   background:
-    linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.2) 0%,
-      rgba(59, 130, 246, 0.08) 35%,
+    radial-gradient(
+      circle 32px at 24% 50%,
+      rgba(128, 52, 255, 0.22) 0%,
+      rgba(68, 22, 150, 0.08) 56%,
       transparent 100%
     ),
     linear-gradient(
-      105deg,
-      transparent 0%,
-      rgba(139, 92, 246, 0.08) 50%,
-      transparent 72%
+      180deg,
+      rgba(255, 255, 255, 0.05) 0%,
+      transparent 38%
     );
   pointer-events: none;
   z-index: 0;
+}
+
+.cta-primary-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    ellipse 26% 72% at 11% 0%,
+    rgba(244, 186, 255, 0.72) 0%,
+    rgba(202, 118, 255, 0.24) 55%,
+    transparent 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cta-primary-glass::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    transparent 30%,
+    transparent 72%,
+    rgba(10, 12, 64, 0.14) 100%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+.cta-secondary-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.35px;
+  background:
+    radial-gradient(
+      ellipse 56% 85% at 42% 100%,
+      rgba(196, 152, 255, 0.92) 0%,
+      rgba(146, 96, 236, 0.62) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 54% 75% at 62% 0%,
+      rgba(168, 132, 248, 0.84) 0%,
+      rgba(124, 82, 224, 0.5) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 16% 85% at 2% 58%,
+      rgba(168, 110, 252, 0.88) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 16% 85% at 98% 58%,
+      rgba(156, 98, 246, 0.86) 0%,
+      transparent 100%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(136, 84, 236, 0.78) 0%,
+      rgba(118, 74, 216, 0.66) 50%,
+      rgba(130, 78, 226, 0.76) 100%
+    );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cta-secondary-glass::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(220, 200, 255, 0.1) 0%,
+      rgba(168, 130, 255, 0.025) 34%,
+      transparent 62%,
+      rgba(168, 118, 255, 0.07) 100%
+    );
+  pointer-events: none;
+  z-index: -1;
+}
+
+.text-glass-gradient {
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.03) 38%,
+      transparent 58%,
+      rgba(10, 12, 54, 0.12) 100%
+    ),
+    linear-gradient(
+      90deg,
+      #b82dfb 0%,
+      #9144ff 25%,
+      #4f7eff 52%,
+      #1db8ff 78%,
+      #12dcff 100%
+    );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }

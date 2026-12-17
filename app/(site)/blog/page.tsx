@@ -34,14 +34,14 @@ export default function BlogIndexPage() {
           </PageHeaderItem>
 
           <PageHeaderItem>
-            <p className="mb-4 text-center text-xs font-semibold tracking-[0.2em] text-blue-300/80 uppercase">
+            <p className="mb-4 text-center text-xs font-semibold tracking-[0.2em] text-[#64D2FF]/85 uppercase">
               Blog
             </p>
           </PageHeaderItem>
           <PageHeaderItem>
             <h1 className="mx-auto max-w-4xl text-center text-[clamp(2rem,5vw,3.15rem)] leading-[1.12] font-bold tracking-tight text-white">
               Full stack development{" "}
-              <span className="bg-gradient-to-r from-blue-300 via-violet-300 to-purple-400 bg-clip-text text-transparent">
+              <span className="text-glass-gradient">
                 articles &amp; case studies
               </span>
             </h1>

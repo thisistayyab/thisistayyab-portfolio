@@ -390,7 +390,7 @@ export function ExperienceHomePreview({
           >
             <span className="block">
               Current role &{" "}
-              <span className="whitespace-nowrap bg-gradient-to-r from-purple-400 via-violet-400 via-indigo-400 to-sky-400 bg-clip-text text-transparent">
+              <span className="whitespace-nowrap text-glass-gradient">
                 career roadmap
               </span>
             </span>

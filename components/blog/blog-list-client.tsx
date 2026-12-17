@@ -4,6 +4,7 @@ import { Search } from "lucide-react"
 import { useMemo, useState } from "react"
 
 import { BlogCard } from "@/components/blog/blog-card"
+import { activePillSurfaceClassName } from "@/components/site/site-styles"
 import type { BlogPostSummary } from "@/lib/blog/types"
 import { cn } from "@/lib/utils"
 
@@ -63,7 +64,7 @@ export function BlogListClient({ posts }: BlogListClientProps) {
                 className={cn(
                   "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
                   tag === null
-                    ? "border-blue-500/50 bg-blue-500/15 text-white"
+                    ? cn(activePillSurfaceClassName, "font-semibold")
                     : "border-white/10 bg-white/5 text-slate-400 hover:border-white/20 hover:text-white",
                 )}
               >
@@ -78,7 +79,7 @@ export function BlogListClient({ posts }: BlogListClientProps) {
                   className={cn(
                     "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
                     tag === item
-                      ? "border-violet-500/50 bg-violet-500/15 text-white"
+                      ? cn(activePillSurfaceClassName, "font-semibold")
                       : "border-white/10 bg-white/5 text-slate-400 hover:border-white/20 hover:text-white",
                   )}
                 >

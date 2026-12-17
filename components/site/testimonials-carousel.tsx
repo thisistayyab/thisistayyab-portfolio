@@ -125,7 +125,9 @@ export function TestimonialsCarousel({ testimonials }: TestimonialsCarouselProps
             onClick={() => setIndex(i)}
             className={cn(
               "h-2 cursor-pointer rounded-full transition-all duration-300",
-              i === index ? "w-8 bg-sky-400" : "w-2 bg-white/25 hover:bg-white/40",
+              i === index
+                ? "w-8 bg-[linear-gradient(92deg,#9B22FA_0%,#5346FF_50%,#1296FF_84%,#1BA8FF_100%)] shadow-[0_0_11px_rgba(146,38,252,0.4),3px_0_12px_rgba(18,150,255,0.36)]"
+                : "w-2 bg-white/25 hover:bg-white/40",
             )}
           />
         ))}

@@ -23,7 +23,10 @@ import {
 } from "react-icons/si"
 
 import { GlassSurface } from "@/components/site/glass-surface"
-import { navGlassClassName } from "@/components/site/site-styles"
+import {
+  activePillSurfaceClassName,
+  navGlassClassName,
+} from "@/components/site/site-styles"
 import {
   techStackCategories,
   type TechStackCategory,
@@ -62,13 +65,6 @@ const rimBarGradients: Record<TechStackCategory["rim"], string> = {
   blue: "from-blue-500 via-cyan-500 to-blue-400",
   purple: "from-purple-500 via-violet-500 to-purple-400",
   pink: "from-pink-500 via-rose-500 to-fuchsia-400",
-}
-
-const rimTabActive: Record<TechStackCategory["rim"], string> = {
-  violet: "bg-violet-500/15 text-violet-200 shadow-[inset_0_0_12px_rgba(139,92,246,0.2)]",
-  blue: "bg-blue-500/15 text-blue-200 shadow-[inset_0_0_12px_rgba(59,130,246,0.2)]",
-  purple: "bg-purple-500/15 text-purple-200 shadow-[inset_0_0_12px_rgba(168,85,247,0.2)]",
-  pink: "bg-pink-500/15 text-pink-200 shadow-[inset_0_0_12px_rgba(236,72,153,0.2)]",
 }
 
 type TechStackSectionProps = {
@@ -168,7 +164,7 @@ export function TechStackSection({ className }: TechStackSectionProps) {
             className="mx-auto max-w-4xl text-[clamp(1.85rem,5vw,2.75rem)] leading-[1.15] font-bold tracking-tight text-white"
           >
             Technologies I{" "}
-            <span className="whitespace-nowrap bg-gradient-to-r from-purple-400 via-violet-400 via-indigo-400 to-sky-400 bg-clip-text text-transparent">
+            <span className="whitespace-nowrap text-glass-gradient">
               build with
             </span>
           </h2>
@@ -199,7 +195,7 @@ export function TechStackSection({ className }: TechStackSectionProps) {
                 className={cn(
                   "shrink-0 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-colors sm:px-5 sm:text-sm",
                   isActive
-                    ? rimTabActive[category.rim]
+                    ? activePillSurfaceClassName
                     : "text-slate-400 hover:bg-white/5 hover:text-slate-200",
                 )}
               >

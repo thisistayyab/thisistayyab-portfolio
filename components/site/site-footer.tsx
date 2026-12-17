@@ -7,8 +7,11 @@ import Link from "next/link"
 import { SocialIcon } from "@/components/site/social-icon"
 import { NavCtaLink } from "@/components/site/cta-link"
 import { NavOrb } from "@/components/site/nav-orb"
-import { GlassSurface } from "@/components/site/glass-surface"
-import { contentCardClassName, navGlassClassName } from "@/components/site/site-styles"
+import {
+  contactCardClassName,
+  contentCardClassName,
+  statIconClassName,
+} from "@/components/site/site-styles"
 import { letsTalkDescription, letsTalkHref, navItems, profileEmail, SITE_NAME } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -140,19 +143,18 @@ export function SiteFooter() {
               <a
                 href={`mailto:${profileEmail}`}
                 className={cn(
-                  contentCardClassName,
-                  "group flex gap-3 rounded-xl border border-white/10 p-4 no-underline transition-[border-color,box-shadow] duration-300",
-                  "hover:border-white/20",
+                  contactCardClassName("blue"),
+                  "group flex items-center gap-3 p-4 no-underline",
                 )}
               >
                 <span
                   className={cn(
-                    navGlassClassName,
-                    "flex size-10 shrink-0 items-center justify-center rounded-lg text-blue-300",
+                    statIconClassName("blue"),
+                    "size-10 rounded-[0.72rem] sm:size-10",
                   )}
                   aria-hidden="true"
                 >
-                  <Mail className="size-5" strokeWidth={2} />
+                  <Mail className="relative z-[1] size-[1.15rem]" strokeWidth={1.9} />
                 </span>
                 <span className="min-w-0">
                   <span className="block text-xs text-slate-500">Email</span>
@@ -162,26 +164,21 @@ export function SiteFooter() {
                 </span>
               </a>
 
-              <GlassSurface
-                rim="violet"
-                className={cn(contentCardClassName, "rounded-xl border border-white/10 p-4")}
-              >
-                <div className="flex gap-3">
-                  <span
-                    className={cn(
-                      navGlassClassName,
-                      "flex size-10 shrink-0 items-center justify-center rounded-lg text-violet-300",
-                    )}
-                    aria-hidden="true"
-                  >
-                    <MapPin className="size-5" strokeWidth={2} />
-                  </span>
-                  <span>
-                    <span className="block text-xs text-slate-500">Location</span>
-                    <span className="block text-sm font-medium text-white">Pakistan · Remote</span>
-                  </span>
-                </div>
-              </GlassSurface>
+              <div className={cn(contactCardClassName("violet"), "flex items-center gap-3 p-4")}>
+                <span
+                  className={cn(
+                    statIconClassName("violet"),
+                    "size-10 rounded-[0.72rem] sm:size-10",
+                  )}
+                  aria-hidden="true"
+                >
+                  <MapPin className="relative z-[1] size-[1.15rem]" strokeWidth={1.9} />
+                </span>
+                <span>
+                  <span className="block text-xs text-slate-500">Location</span>
+                  <span className="block text-sm font-medium text-white">Pakistan · Remote</span>
+                </span>
+              </div>
             </div>
           </div>
         </div>

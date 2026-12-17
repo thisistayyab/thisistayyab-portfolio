@@ -7,7 +7,10 @@ import { useEffect } from "react"
 
 import type { PortfolioProject } from "@/components/site/project-card"
 import { OptimizedPicture } from "@/components/site/optimized-picture"
-import { ctaPrimaryClassName } from "@/components/site/site-styles"
+import {
+  ctaPrimaryClassName,
+  ctaSecondaryClassName,
+} from "@/components/site/site-styles"
 import { SITE_URL } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -167,7 +170,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
               target="_blank"
               rel="noopener noreferrer"
               title={`View ${project.name} on GitHub`}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-[0.88rem] font-medium text-white transition hover:border-white/30 hover:bg-white/10"
+              className={cn(ctaSecondaryClassName, "px-5 py-3 text-[0.88rem]")}
             >
               <RiGithubFill className="size-4" aria-hidden="true" />
               Source Code (GitHub)
@@ -178,7 +181,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
             <Link
               href={project.detailPath}
               onClick={onClose}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-[0.88rem] font-medium text-slate-300 transition hover:border-white/30 hover:text-white hover:bg-white/10"
+              className={cn(ctaSecondaryClassName, "px-5 py-3 text-[0.88rem]")}
             >
               Read Full Case Study
             </Link>

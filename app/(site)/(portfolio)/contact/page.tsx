@@ -97,7 +97,7 @@ export default function ContactPage() {
                   className="mx-auto max-w-4xl text-[clamp(2rem,5.5vw,3.25rem)] leading-[1.12] font-bold tracking-tight text-white"
                 >
                   <span className="block">Let&apos;s discuss</span>
-                  <span className="block bg-gradient-to-r from-purple-400 via-violet-400 via-indigo-400 to-sky-400 bg-clip-text text-transparent">
+                  <span className="inline-block text-glass-gradient">
                     your project
                   </span>
                 </h1>

@@ -14,19 +14,19 @@ export const contentCardClassName = cn(
   "hover:shadow-[0_16px_48px_rgba(0,0,0,0.28),0_0_32px_rgba(59,130,246,0.1)]",
 )
 
-/** Floating nav capsule — slightly lighter fill than cards */
+/** Floating nav capsule — deep obsidian frosted glass matching neon rim reference */
 export const navCapsuleClassName = cn(
-  "relative isolate overflow-hidden rounded-full border-0",
-  "bg-[rgba(8,12,26,0.42)] shadow-[0_10px_36px_rgba(0,0,0,0.45),0_0_32px_rgba(59,130,246,0.12),0_0_48px_rgba(139,92,246,0.08)] backdrop-blur-[24px] backdrop-saturate-[170%]",
+  "relative isolate rounded-full border-0",
+  "bg-[rgba(2,5,20,0.92)] shadow-[0_14px_40px_rgba(0,0,0,0.76),-10px_0_30px_rgba(124,42,232,0.26),12px_0_36px_rgba(14,142,236,0.3),0_0_22px_rgba(24,166,238,0.14)] backdrop-blur-[28px] backdrop-saturate-[180%]",
   "glass-rim glass-rim-nav",
   "[&>*]:relative [&>*]:z-[1]",
 )
 
 export const glassBadgeClassName = cn(
   "relative isolate overflow-hidden rounded-full border-0",
-  "py-[0.55rem] pl-[0.7rem] pr-4",
-  "bg-[rgba(8,12,26,0.82)] shadow-[0_8px_32px_rgba(0,0,0,0.38),0_0_22px_rgba(59,130,246,0.14),0_0_36px_rgba(139,92,246,0.1)] backdrop-blur-[20px] backdrop-saturate-[170%]",
-  "glass-rim",
+  "py-[0.45rem] pl-3.5 pr-4",
+  "bg-[rgba(6,4,22,0.74)] shadow-[0_8px_28px_rgba(0,0,0,0.48),-4px_0_16px_rgba(104,176,240,0.12),6px_0_22px_rgba(168,66,232,0.22)] backdrop-blur-[18px] backdrop-saturate-[175%]",
+  "glass-rim glass-rim-badge",
   "[&>*]:relative [&>*]:z-[1]",
 )
 
@@ -36,36 +36,76 @@ export const statusBadgeClassName = cn(
 )
 
 export const heroTagClassName = cn(
-  "relative isolate overflow-hidden inline-flex items-center rounded-full border-0",
-  "px-[0.72rem] py-[0.38rem] text-[0.62rem] font-bold uppercase tracking-[0.07em] text-violet-300",
-  "sm:px-[0.85rem] sm:py-[0.42rem] sm:text-[0.68rem]",
-  "bg-[rgba(6,4,14,0.38)] shadow-[0_8px_32px_rgba(0,0,0,0.38),0_0_22px_rgba(59,130,246,0.14),0_0_36px_rgba(139,92,246,0.1)] backdrop-blur-[20px] backdrop-saturate-[170%]",
-  "glass-rim",
-)
-
-export const ctaPrimaryClassName = cn(
-  "inline-flex items-center gap-2.5 rounded-full px-[1.45rem] py-[0.9rem] text-[0.92rem] font-semibold text-white no-underline",
-  "bg-gradient-to-r from-violet-600 via-indigo-500 to-blue-600",
-  "shadow-[0_10px_30px_rgba(99,102,241,0.35),0_0_40px_rgba(59,130,246,0.18)]",
-  "transition-transform duration-300 ease-out hover:-translate-y-0.5",
-  "hover:shadow-[0_14px_34px_rgba(124,58,237,0.42),0_0_48px_rgba(59,130,246,0.24)]",
-)
-
-export const ctaSecondaryClassName = cn(
-  "relative isolate overflow-hidden inline-flex items-center gap-2.5 rounded-full border-0 px-[1.35rem] py-[0.88rem] text-[0.92rem] font-semibold text-slate-200 no-underline",
-  "bg-[rgba(8,12,26,0.88)] shadow-[0_8px_32px_rgba(0,0,0,0.38),0_0_22px_rgba(59,130,246,0.14),0_0_36px_rgba(139,92,246,0.1)]",
-  "glass-rim transition-transform duration-300 ease-out hover:-translate-y-0.5",
-  "hover:shadow-[0_14px_36px_rgba(0,0,0,0.42),0_0_28px_rgba(59,130,246,0.18),0_0_44px_rgba(139,92,246,0.14)]",
+  "relative isolate inline-flex items-center gap-1.5 rounded-full border-0 whitespace-nowrap",
+  "px-2.5 py-[0.38rem] text-[0.62rem] font-semibold uppercase tracking-[0.055em] text-white/95",
+  "sm:px-[0.68rem] sm:py-[0.42rem] sm:text-[0.65rem]",
+  "bg-[rgba(4,6,20,0.82)] shadow-[0_6px_18px_rgba(0,0,0,0.44)] backdrop-blur-[18px] backdrop-saturate-[175%]",
+  "glass-rim glass-rim-tag",
   "[&>*]:relative [&>*]:z-[1]",
 )
 
+export type HeroTagRimTone =
+  | "cyan-left"
+  | "cyan-right"
+  | "violet-quiet"
+  | "violet-left"
+  | "violet-diag"
+
+export const heroTagRimToneClassNames: Record<HeroTagRimTone, string> = {
+  "cyan-left": "glass-rim-tag-cyan-left",
+  "cyan-right": "glass-rim-tag-cyan-right",
+  "violet-quiet": "",
+  "violet-left": "glass-rim-tag-violet-left",
+  "violet-diag": "glass-rim-tag-violet-diag",
+}
+
+export const heroTagToneOrder: readonly HeroTagRimTone[] = [
+  "cyan-left",
+  "cyan-right",
+  "violet-quiet",
+  "violet-left",
+  "violet-diag",
+]
+
+/** Unified neon active surface matching the navbar active item */
+export const activePillSurfaceClassName = cn(
+  "cta-primary-glass relative isolate overflow-hidden border-transparent text-white",
+  "bg-[linear-gradient(92deg,#9B22FA_0%,#5346FF_50%,#1296FF_84%,#1BA8FF_100%)]",
+  "shadow-[0_0_18px_rgba(146,38,252,0.38),5px_0_20px_rgba(18,150,255,0.34),inset_0_1px_3px_rgba(255,255,255,0.14),inset_0_-2px_6px_rgba(10,14,68,0.28)]",
+)
+
+export const ctaPrimaryClassName = cn(
+  "cta-primary-glass relative isolate overflow-hidden inline-flex items-center justify-center gap-2 rounded-full border-0 px-[1.35rem] py-[0.78rem] text-[0.88rem] leading-none font-semibold text-white no-underline [text-shadow:0_1px_2px_rgba(16,8,54,0.3)]",
+  "bg-[linear-gradient(92deg,#9B22FA_0%,#5346FF_50%,#1296FF_84%,#1BA8FF_100%)]",
+  "shadow-[-6px_0_20px_rgba(155,34,250,0.36),6px_0_22px_rgba(18,150,255,0.33),0_6px_18px_rgba(83,70,255,0.24),inset_0_1px_3px_rgba(255,255,255,0.14),inset_0_-2px_6px_rgba(10,14,68,0.28)]",
+  "transition-[transform,box-shadow,filter] duration-300 ease-out hover:-translate-y-0.5 hover:brightness-[1.05]",
+  "hover:shadow-[-8px_0_26px_rgba(155,34,250,0.46),8px_0_28px_rgba(18,150,255,0.42),0_10px_24px_rgba(83,70,255,0.32),inset_0_1px_4px_rgba(255,255,255,0.2),inset_0_-2px_6px_rgba(10,14,68,0.28)]",
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#020106]",
+)
+
+export const ctaSecondaryClassName = cn(
+  "cta-secondary-glass relative isolate overflow-hidden inline-flex items-center justify-center gap-2 rounded-full border-0 px-[1.35rem] py-[0.78rem] text-[0.88rem] leading-none font-semibold text-white/95 no-underline",
+  "bg-[rgba(6,7,24,0.3)] backdrop-blur-[18px] backdrop-saturate-[170%]",
+  "shadow-[0_8px_28px_rgba(0,0,0,0.42),0_0_20px_rgba(139,92,246,0.18),inset_0_1px_0.5px_rgba(232,216,255,0.22)]",
+  "transition-[transform,box-shadow,background-color,color] duration-300 ease-out hover:-translate-y-0.5 hover:bg-[rgba(18,12,44,0.44)] hover:text-white",
+  "hover:shadow-[0_12px_34px_rgba(0,0,0,0.5),0_0_30px_rgba(164,104,252,0.34),inset_0_1px_0.5px_rgba(244,232,255,0.34)]",
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#020106]",
+)
+
 export const navCtaClassName = cn(
-  "nav-cta-glow relative isolate overflow-hidden inline-flex items-center gap-2 rounded-full border-0 px-5 py-2.5 text-sm font-semibold text-white no-underline",
-  "bg-[linear-gradient(145deg,rgba(10,16,30,0.96)_0%,rgba(6,10,22,0.97)_40%,rgba(59,130,246,0.1)_100%),rgba(2,6,16,0.9)]",
-  "shadow-[0_0_28px_rgba(59,130,246,0.16),inset_0_1px_0_rgba(59,130,246,0.16),inset_0_-1px_0_rgba(139,92,246,0.14)]",
-  "backdrop-blur-[14px] backdrop-saturate-[150%] glass-rim glass-rim-nav",
+  "nav-cta-glow relative isolate overflow-hidden inline-flex items-center gap-3 rounded-full border-0 px-6 py-[0.7rem] text-[0.84rem] leading-none font-semibold text-white no-underline",
+  "bg-[rgba(2,6,22,0.96)]",
+  "shadow-[0_0_18px_rgba(104,76,204,0.18),0_0_16px_rgba(32,148,236,0.14)]",
+  "backdrop-blur-[14px] backdrop-saturate-[150%] glass-rim glass-rim-nav-cta",
   "transition-[box-shadow] duration-300 ease-out",
-  "hover:shadow-[0_0_36px_rgba(59,130,246,0.24),inset_0_1px_0_rgba(59,130,246,0.2),inset_0_-1px_0_rgba(139,92,246,0.18)]",
+  "hover:shadow-[0_0_26px_rgba(139,92,246,0.34),0_0_24px_rgba(38,188,246,0.26)]",
+  "[&>*]:relative [&>*]:z-[1]",
+)
+
+export const statsBarClassName = cn(
+  "relative isolate w-full rounded-[1.15rem] border-0",
+  "backdrop-blur-[24px] backdrop-saturate-[180%]",
+  "glass-rim glass-rim-stats",
   "[&>*]:relative [&>*]:z-[1]",
 )
 
@@ -101,17 +141,17 @@ export const navMobileLinkClassName = cn(
 )
 
 export const navMobileLinkActiveClassName = cn(
-  "border-blue-500/40 bg-slate-900/95 text-white",
-  "shadow-[inset_0_0_24px_rgba(59,130,246,0.14),inset_0_0_12px_rgba(139,92,246,0.1),inset_0_1px_0_rgba(59,130,246,0.16)]",
+  activePillSurfaceClassName,
+  "font-semibold hover:text-white",
 )
 
 const statIconToneClasses: Partial<Record<GlassRim, string>> = {
   violet:
-    "shadow-[0_0_18px_rgba(139,92,246,0.22)] [&_svg]:text-violet-300 [&_svg]:drop-shadow-[0_0_6px_rgba(167,139,250,0.75)]",
+    "glass-rim-stat-icon-violet [&_svg]:text-violet-200 [&_svg]:drop-shadow-[0_0_8px_rgba(192,132,252,0.92)]",
   purple:
-    "shadow-[0_0_18px_rgba(168,85,247,0.24)] [&_svg]:text-purple-300 [&_svg]:drop-shadow-[0_0_6px_rgba(192,132,252,0.8)]",
-  blue: "shadow-[0_0_18px_rgba(59,130,246,0.22)] [&_svg]:text-blue-300 [&_svg]:drop-shadow-[0_0_6px_rgba(96,165,250,0.8)]",
-  pink: "shadow-[0_0_18px_rgba(217,70,239,0.22)] [&_svg]:text-fuchsia-300 [&_svg]:drop-shadow-[0_0_6px_rgba(232,121,249,0.78)]",
+    "glass-rim-stat-icon-purple [&_svg]:text-purple-200 [&_svg]:drop-shadow-[0_0_8px_rgba(208,132,252,0.92)]",
+  blue: "glass-rim-stat-icon-blue [&_svg]:text-[#56E0FF] [&_svg]:drop-shadow-[0_0_8px_rgba(56,214,255,0.95)]",
+  pink: "glass-rim-stat-icon-pink [&_svg]:text-purple-200 [&_svg]:drop-shadow-[0_0_8px_rgba(216,148,255,0.94)]",
 }
 
 export const heroActionsClassName =
@@ -119,8 +159,29 @@ export const heroActionsClassName =
 
 export function statIconClassName(tone: GlassRim) {
   return cn(
-    "inline-flex size-11 shrink-0 items-center justify-center rounded-[0.7rem] sm:size-12",
-    "bg-[rgba(6,10,22,0.92)]",
+    "relative isolate inline-flex size-11 shrink-0 items-center justify-center rounded-[0.8rem] border-0 backdrop-blur-[14px] sm:size-12",
+    "glass-rim glass-rim-stat-icon",
+    "[&>*]:relative [&>*]:z-[1]",
     statIconToneClasses[tone],
+  )
+}
+
+export type ContactCardTone = "blue" | "sky" | "violet" | "purple"
+
+const contactCardToneClasses: Record<ContactCardTone, string> = {
+  blue: "glass-rim-contact-blue",
+  sky: "glass-rim-contact-sky",
+  violet: "glass-rim-contact-violet",
+  purple: "glass-rim-contact-purple",
+}
+
+/** Return unified glass rim + inner glow classes for contact channel/info cards. */
+export function contactCardClassName(tone: ContactCardTone) {
+  return cn(
+    "relative isolate rounded-xl border-0 backdrop-blur-[18px] backdrop-saturate-[170%]",
+    "transition-[box-shadow] duration-300 ease-out",
+    "glass-rim glass-rim-contact",
+    "[&>*]:relative [&>*]:z-[1]",
+    contactCardToneClasses[tone],
   )
 }

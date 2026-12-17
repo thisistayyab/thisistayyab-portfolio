@@ -3,8 +3,11 @@ import Link from "next/link"
 import { RiGithubFill, RiLinkedinFill } from "react-icons/ri"
 
 import { ContactForm } from "@/components/site/contact-form"
-import { GlassSurface } from "@/components/site/glass-surface"
-import { contentCardClassName, navGlassClassName } from "@/components/site/site-styles"
+import {
+  contactCardClassName,
+  statIconClassName,
+  type ContactCardTone,
+} from "@/components/site/site-styles"
 import { profileEmail, profileSameAs } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -13,9 +16,9 @@ type QuickLink = {
   description: string
   href: string
   icon: typeof Mail | typeof RiGithubFill
-  rim: "blue" | "purple"
+  cardTone: ContactCardTone
+  iconTone: "blue" | "purple"
   external: boolean
-  iconClassName?: string
 }
 
 const quickLinks: QuickLink[] = [
@@ -24,27 +27,27 @@ const quickLinks: QuickLink[] = [
     description: profileEmail,
     href: `mailto:${profileEmail}?subject=Project%20Inquiry`,
     icon: Mail,
-    rim: "blue",
+    cardTone: "blue",
+    iconTone: "blue",
     external: false,
-    iconClassName: "text-cyan-300",
   },
   {
     title: "LinkedIn",
     description: "Connect & message directly",
     href: profileSameAs[1],
     icon: RiLinkedinFill,
-    rim: "blue",
+    cardTone: "sky",
+    iconTone: "blue",
     external: true,
-    iconClassName: "text-sky-300",
   },
   {
     title: "GitHub",
     description: "Review production repositories",
     href: profileSameAs[0],
     icon: RiGithubFill,
-    rim: "purple",
+    cardTone: "purple",
+    iconTone: "purple",
     external: true,
-    iconClassName: "text-slate-200",
   },
 ]
 
@@ -76,7 +79,7 @@ export function ContactHomePreview() {
             className="text-[clamp(1.65rem,4.2vw,2.35rem)] leading-[1.15] font-bold tracking-tight text-white"
           >
             Have a product to build or scale?{" "}
-            <span className="bg-gradient-to-r from-purple-400 via-violet-400 to-sky-400 bg-clip-text text-transparent">
+            <span className="text-glass-gradient">
               Let&apos;s talk
             </span>
           </h2>
@@ -103,24 +106,19 @@ export function ContactHomePreview() {
                         ? { target: "_blank", rel: "noopener noreferrer" }
                         : {})}
                       className={cn(
-                        contentCardClassName,
-                        "group flex items-center gap-4 rounded-xl border border-white/10 p-4 no-underline transition-colors hover:border-white/25",
+                        contactCardClassName(link.cardTone),
+                        "group flex items-center gap-4 p-4 no-underline",
                       )}
                     >
-                      <GlassSurface
-                        as="span"
-                        rim={link.rim}
+                      <span
                         className={cn(
-                          navGlassClassName,
-                          "flex size-11 shrink-0 items-center justify-center rounded-lg",
+                          statIconClassName(link.iconTone),
+                          "size-11 rounded-[0.8rem] sm:size-11",
                         )}
                         aria-hidden="true"
                       >
-                        <Icon
-                          className={cn("relative z-[1] size-5", link.iconClassName)}
-                          aria-hidden="true"
-                        />
-                      </GlassSurface>
+                        <Icon className="relative z-[1] size-5" aria-hidden="true" />
+                      </span>
                       <div className="min-w-0">
                         <h3 className="text-sm font-semibold text-white group-hover:text-cyan-200">
                           {link.title}

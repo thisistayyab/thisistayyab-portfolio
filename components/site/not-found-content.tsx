@@ -42,7 +42,7 @@ export function NotFoundContent({
             </p>
 
             <p
-              className="mb-4 bg-gradient-to-r from-purple-400 via-violet-400 to-sky-400 bg-clip-text text-[clamp(4.5rem,18vw,7rem)] leading-none font-extrabold tracking-tight text-transparent"
+              className="mb-4 inline-block text-[clamp(4.5rem,18vw,7rem)] leading-none font-extrabold tracking-tight text-glass-gradient"
               aria-hidden="true"
             >
               404

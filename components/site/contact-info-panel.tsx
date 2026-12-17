@@ -3,7 +3,11 @@ import Link from "next/link"
 import { RiGithubFill, RiLinkedinFill } from "react-icons/ri"
 
 import { GlassSurface } from "@/components/site/glass-surface"
-import { contentCardClassName, navGlassClassName } from "@/components/site/site-styles"
+import {
+  contactCardClassName,
+  contentCardClassName,
+  statIconClassName,
+} from "@/components/site/site-styles"
 import { profileEmail, profileSameAs } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -46,23 +50,24 @@ export function ContactInfoPanel({ compact = false }: ContactInfoPanelProps) {
         <a
           href={`mailto:${profileEmail}?subject=Project%20Inquiry`}
           className={cn(
-            "mt-5 flex gap-3 rounded-xl border border-white/10 p-4 no-underline transition-[border-color,box-shadow] duration-300",
-            "hover:border-white/20",
-            contentCardClassName,
+            contactCardClassName("blue"),
+            "group mt-5 flex items-center gap-3 p-4 no-underline",
           )}
         >
           <span
             className={cn(
-              navGlassClassName,
-              "flex size-10 shrink-0 items-center justify-center rounded-lg text-blue-300",
+              statIconClassName("blue"),
+              "size-10 rounded-[0.72rem] sm:size-10",
             )}
             aria-hidden="true"
           >
-            <Mail className="size-5" strokeWidth={2} />
+            <Mail className="relative z-[1] size-[1.15rem]" strokeWidth={1.9} />
           </span>
           <span className="min-w-0">
             <span className="block text-xs text-slate-500">Email</span>
-            <span className="block truncate text-sm font-medium text-white">{profileEmail}</span>
+            <span className="block truncate text-sm font-medium text-white group-hover:text-cyan-200">
+              {profileEmail}
+            </span>
           </span>
         </a>
 
@@ -86,52 +91,61 @@ export function ContactInfoPanel({ compact = false }: ContactInfoPanelProps) {
       </GlassSurface>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
-        <GlassSurface
-          rim="violet"
-          className={cn(contentCardClassName, "rounded-xl border border-white/10 p-4")}
-        >
-          <div className="flex gap-3">
-            <Clock className="mt-0.5 size-5 shrink-0 text-violet-300" aria-hidden="true" />
-            <div>
-              <p className="text-sm font-medium text-white">Response time</p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                Usually replies within a few hours (same business day).
-              </p>
-            </div>
+        <div className={cn(contactCardClassName("violet"), "flex items-start gap-3 p-4")}>
+          <span
+            className={cn(
+              statIconClassName("violet"),
+              "size-10 rounded-[0.72rem] sm:size-10",
+            )}
+            aria-hidden="true"
+          >
+            <Clock className="relative z-[1] size-[1.15rem]" strokeWidth={1.9} />
+          </span>
+          <div>
+            <p className="text-sm font-medium text-white">Response time</p>
+            <p className="mt-1 text-xs leading-relaxed text-slate-500">
+              Usually replies within a few hours (same business day).
+            </p>
           </div>
-        </GlassSurface>
-        <GlassSurface
-          rim="blue"
-          className={cn(contentCardClassName, "rounded-xl border border-white/10 p-4")}
-        >
-          <div className="flex gap-3">
-            <MapPin className="mt-0.5 size-5 shrink-0 text-blue-300" aria-hidden="true" />
-            <div>
-              <p className="text-sm font-medium text-white">Location</p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                Pakistan · Remote worldwide
-              </p>
-            </div>
+        </div>
+        <div className={cn(contactCardClassName("sky"), "flex items-start gap-3 p-4")}>
+          <span
+            className={cn(
+              statIconClassName("blue"),
+              "size-10 rounded-[0.72rem] sm:size-10",
+            )}
+            aria-hidden="true"
+          >
+            <MapPin className="relative z-[1] size-[1.15rem]" strokeWidth={1.9} />
+          </span>
+          <div>
+            <p className="text-sm font-medium text-white">Location</p>
+            <p className="mt-1 text-xs leading-relaxed text-slate-500">
+              Pakistan · Remote worldwide
+            </p>
           </div>
-        </GlassSurface>
+        </div>
       </div>
 
       {!compact && (
-        <GlassSurface
-          rim="purple"
-          className={cn(contentCardClassName, "rounded-xl border border-white/10 p-4")}
-        >
-          <div className="flex gap-3">
-            <Globe className="mt-0.5 size-5 shrink-0 text-purple-300" aria-hidden="true" />
-            <div>
-              <p className="text-sm font-medium text-white">Working with clients</p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                Startup teams, SaaS product owners, agencies, and businesses that need a dependable full stack
-                engineer from discovery through launch.
-              </p>
-            </div>
+        <div className={cn(contactCardClassName("purple"), "flex items-start gap-3 p-4")}>
+          <span
+            className={cn(
+              statIconClassName("purple"),
+              "size-10 rounded-[0.72rem] sm:size-10",
+            )}
+            aria-hidden="true"
+          >
+            <Globe className="relative z-[1] size-[1.15rem]" strokeWidth={1.9} />
+          </span>
+          <div>
+            <p className="text-sm font-medium text-white">Working with clients</p>
+            <p className="mt-1 text-xs leading-relaxed text-slate-500">
+              Startup teams, SaaS product owners, agencies, and businesses that need a dependable full stack
+              engineer from discovery through launch.
+            </p>
           </div>
-        </GlassSurface>
+        </div>
       )}
     </aside>
   )

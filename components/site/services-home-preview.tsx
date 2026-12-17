@@ -34,7 +34,7 @@ export function ServicesHomePreview({ services }: ServicesHomePreviewProps) {
             className="text-[clamp(1.5rem,4vw,2.1rem)] leading-[1.2] font-bold tracking-tight text-white"
           >
             Software I ship for{" "}
-            <span className="bg-gradient-to-r from-purple-400 via-violet-400 to-sky-400 bg-clip-text text-transparent">
+            <span className="text-glass-gradient">
               clients
             </span>
           </h2>

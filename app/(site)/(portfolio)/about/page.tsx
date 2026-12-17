@@ -10,7 +10,7 @@ import {
   MapPin,
   Rocket,
   Shield,
-  Sparkles,
+  Star,
   Users,
   Zap,
   type LucideIcon,
@@ -31,10 +31,20 @@ import { SocialIcon } from "@/components/site/social-icon"
 import {
   glassBadgeClassName,
   heroTagClassName,
+  heroTagRimToneClassNames,
+  heroTagToneOrder,
   navGlassClassName,
-  statCardClassName,
   statIconClassName,
+  statsBarClassName,
 } from "@/components/site/site-styles"
+
+/** Return a skill pill class with a deterministically varied glass rim tone. */
+function aboutTagClassName(index: number) {
+  return cn(
+    heroTagClassName,
+    heroTagRimToneClassNames[heroTagToneOrder[index % heroTagToneOrder.length]],
+  )
+}
 import { buildPersonJsonLd } from "@/lib/person-json-ld"
 import { buildPageMetadata } from "@/lib/site-metadata"
 import { PROFILE_IMAGE, profileEmail, profileSameAs, SITE_URL } from "@/lib/site"
@@ -65,10 +75,10 @@ const aboutStatCards: {
   label: string
   tone: GlassRim
 }[] = [
-  { icon: Sparkles, value: "3+", label: "Years in Production", tone: "violet" },
+  { icon: Star, value: "3+", label: "Years in Production", tone: "violet" },
   { icon: Rocket, value: "15+", label: "Projects Shipped", tone: "purple" },
   { icon: Code2, value: "1150+", label: "Problems Solved", tone: "blue" },
-  { icon: Globe, value: "5", label: "Live Products", tone: "pink" },
+  { icon: Globe, value: "5+", label: "Live Products", tone: "purple" },
 ]
 
 const aboutExpertisePillars: {
@@ -328,7 +338,7 @@ export default function AboutPage() {
 
                 <h1 className="max-w-3xl text-[clamp(2rem,5.5vw,3.25rem)] leading-[1.08] font-bold tracking-tight text-white">
                   I build{" "}
-                  <span className="bg-gradient-to-r from-violet-300 via-indigo-300 to-sky-300 bg-clip-text text-transparent">
+                  <span className="text-glass-gradient">
                     fast, scalable web applications
                   </span>{" "}
                   that teams can trust in production.
@@ -355,8 +365,8 @@ export default function AboutPage() {
                 </p>
 
                 <div className="mt-8 flex flex-wrap gap-2">
-                  {aboutKeywords.slice(0, 6).map((tag) => (
-                    <span key={tag} className={heroTagClassName}>
+                  {aboutKeywords.slice(0, 6).map((tag, index) => (
+                    <span key={tag} className={aboutTagClassName(index)}>
                       {tag}
                     </span>
                   ))}
@@ -411,21 +421,34 @@ export default function AboutPage() {
           className="relative mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-4"
           aria-label="Professional metrics"
         >
-          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
-            {aboutStatCards.map(({ icon: Icon, value, label, tone }) => (
-              <li key={label}>
-                <GlassSurface rim={tone} className={statCardClassName}>
+          <div className={statsBarClassName}>
+            <ul className="grid grid-cols-2 lg:grid-cols-4">
+              {aboutStatCards.map(({ icon: Icon, value, label, tone }, index) => (
+                <li
+                  key={label}
+                  className={cn(
+                    "relative flex items-center justify-start gap-3.5 px-4 py-4 sm:px-6 lg:justify-center lg:px-5 lg:py-5",
+                    index < 2 && "max-lg:border-b max-lg:border-white/[0.07]",
+                    index % 2 === 0 && "max-lg:border-r max-lg:border-white/[0.07]",
+                  )}
+                >
                   <span className={statIconClassName(tone)} aria-hidden="true">
-                    <Icon className="size-5 sm:size-[1.35rem]" strokeWidth={2} />
+                    <Icon className="relative z-[1] size-5 sm:size-[1.35rem]" strokeWidth={1.9} />
                   </span>
                   <div className="min-w-0 text-left">
                     <p className="text-xl font-bold text-white sm:text-[1.35rem]">{value}</p>
-                    <p className="text-xs text-slate-400 sm:text-sm">{label}</p>
+                    <p className="text-xs text-slate-300/85 sm:text-sm">{label}</p>
                   </div>
-                </GlassSurface>
-              </li>
-            ))}
-          </ul>
+                  {index < aboutStatCards.length - 1 ? (
+                    <span
+                      className="pointer-events-none absolute top-1/2 right-0 hidden h-10 w-px -translate-y-1/2 bg-gradient-to-b from-transparent via-white/20 to-transparent lg:block"
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </div>
         </MotionSection>
 
         <MotionSection
@@ -569,9 +592,9 @@ export default function AboutPage() {
                   {category}
                 </h3>
                 <ul className="flex flex-wrap gap-2">
-                  {skills.map((skill) => (
+                  {skills.map((skill, index) => (
                     <li key={skill}>
-                      <span className={heroTagClassName}>{skill}</span>
+                      <span className={aboutTagClassName(index)}>{skill}</span>
                     </li>
                   ))}
                 </ul>

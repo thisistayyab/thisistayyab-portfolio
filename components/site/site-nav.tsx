@@ -47,11 +47,11 @@ function useActiveHref() {
 
 function navLinkClassName(active: boolean) {
   return cn(
-    "shrink-0 rounded-full px-2.5 py-1.5 text-xs font-medium text-white/90 no-underline transition-colors duration-300 sm:px-3 sm:py-2 sm:text-sm lg:px-3.5 lg:py-2",
-    "hover:bg-blue-500/10 hover:text-white",
+    "inline-flex shrink-0 items-center justify-center rounded-full leading-none no-underline transition-all duration-300",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent",
-    active &&
-      "bg-blue-500/15 text-white shadow-[inset_0_0_12px_rgba(59,130,246,0.12)]",
+    active
+      ? "bg-[linear-gradient(92deg,#9B22FA_0%,#5346FF_50%,#1296FF_84%,#1BA8FF_100%)] px-[1.15rem] py-[0.47rem] text-[0.84rem] font-semibold text-white shadow-[0_0_18px_rgba(146,38,252,0.4),5px_0_20px_rgba(18,150,255,0.36),inset_0_1px_4px_rgba(255,255,255,0.18),inset_0_-2px_6px_rgba(10,14,68,0.28)]"
+      : "px-3.5 py-[0.47rem] text-[0.84rem] font-normal text-[#d8dce8] hover:bg-white/[0.05] hover:text-white",
   )
 }
 
@@ -63,7 +63,7 @@ export function SiteNav() {
     navCtaClassName,
     "shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent",
     isActive(letsTalkHref) &&
-      "shadow-[0_0_36px_rgba(59,130,246,0.24),inset_0_1px_0_rgba(59,130,246,0.2),inset_0_-1px_0_rgba(139,92,246,0.18)]",
+      "shadow-[0_0_30px_rgba(168,85,247,0.28),0_0_26px_rgba(56,189,248,0.22),inset_0_1px_0_rgba(255,255,255,0.22)]",
   )
 
   return (
@@ -78,7 +78,7 @@ export function SiteNav() {
         <div
           className={cn(
             navCapsuleClassName,
-            "pointer-events-auto flex w-full max-w-[min(100%,1200px)] min-w-0 items-center px-5 py-2.5 sm:px-4 lg:w-auto lg:justify-center lg:gap-1 lg:px-6 lg:py-2.5",
+            "pointer-events-auto flex w-full max-w-[min(100%,1200px)] min-w-0 items-center px-5 py-2.5 sm:px-4 lg:w-auto lg:justify-center lg:gap-2 lg:py-2.5 lg:pl-[1.375rem] lg:pr-[1.625rem]",
           )}
         >
           <div className="flex w-full items-center justify-between gap-4 px-1 lg:hidden">
@@ -106,7 +106,7 @@ export function SiteNav() {
           </div>
 
           <ul
-            className="hidden list-none items-center gap-1 lg:flex"
+            className="hidden list-none items-center gap-2 lg:flex"
             aria-label="Main navigation menu"
           >
             {navLinks.map((item, index) => (
@@ -133,7 +133,10 @@ export function SiteNav() {
 
           <Link
             href={letsTalkHref}
-            className={cn(letsTalkClassName, "hidden lg:ml-6 lg:inline-flex")}
+            className={cn(
+              letsTalkClassName,
+              "hidden lg:ml-6 lg:inline-flex lg:px-7",
+            )}
             aria-label={letsTalkDescription}
             aria-current={isActive(letsTalkHref) ? "page" : undefined}
             title={`${letsTalkDescription} - ${SITE_NAME}`}

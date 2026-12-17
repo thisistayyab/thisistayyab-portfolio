@@ -281,7 +281,7 @@ export default function ExperiencePage() {
                   itemProp="name"
                 >
                   Full stack developer{" "}
-                  <span className="bg-gradient-to-r from-purple-400 via-violet-400 to-sky-400 bg-clip-text text-transparent">
+                  <span className="text-glass-gradient">
                     experience timeline
                   </span>
                 </h1>
