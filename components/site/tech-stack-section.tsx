@@ -1,9 +1,17 @@
 "use client"
 
-import { motion } from "framer-motion"
+import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Globe, ScanSearch, ShieldCheck, Webhook } from "lucide-react"
 import Image from "next/image"
-import { useState, type ReactNode } from "react"
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react"
 import {
   SiFfmpeg,
   SiFramer,
@@ -22,10 +30,11 @@ import {
   SiWebrtc,
 } from "react-icons/si"
 
-import { GlassSurface } from "@/components/site/glass-surface"
 import {
   activePillSurfaceClassName,
-  navGlassClassName,
+  skillCardClassName,
+  techPanelClassName,
+  techTabInactiveClassName,
 } from "@/components/site/site-styles"
 import {
   techStackCategories,
@@ -34,9 +43,17 @@ import {
 } from "@/lib/data/tech-stack"
 import { cn } from "@/lib/utils"
 
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger)
+}
+
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect
+
 function techIconSrc(filename: string) {
   return `/images/tech-icons/${encodeURIComponent(filename)}`
 }
+
+const darkTechIconFiles = new Set(["nextjs.svg", "socket.io.svg", "authentication.svg"])
 
 const vectorTechIcons: Record<TechStackIconKey, ReactNode> = {
   typescript: <SiTypescript className="size-[20px] shrink-0 text-[#3178C6]" aria-hidden="true" />,
@@ -60,29 +77,103 @@ const vectorTechIcons: Record<TechStackIconKey, ReactNode> = {
   wcag: <ShieldCheck className="size-[20px] shrink-0 text-rose-400" aria-hidden="true" />,
 }
 
-const rimBarGradients: Record<TechStackCategory["rim"], string> = {
-  violet: "from-violet-500 via-indigo-500 to-violet-400",
-  blue: "from-blue-500 via-cyan-500 to-blue-400",
-  purple: "from-purple-500 via-violet-500 to-purple-400",
-  pink: "from-pink-500 via-rose-500 to-fuchsia-400",
+const techBarPalettes: readonly { gradient: string; glow: string }[] = [
+  {
+    gradient: "linear-gradient(90deg, #9B22FA 0%, #5346FF 52%, #1BA8FF 100%)",
+    glow: "0 0 12px rgba(96, 86, 255, 0.36)",
+  },
+  {
+    gradient: "linear-gradient(90deg, #7C3AED 0%, #A855F7 52%, #E879F9 100%)",
+    glow: "0 0 12px rgba(192, 92, 248, 0.34)",
+  },
+  {
+    gradient: "linear-gradient(90deg, #4F46E5 0%, #2563EB 52%, #22D3EE 100%)",
+    glow: "0 0 12px rgba(34, 211, 238, 0.34)",
+  },
+  {
+    gradient: "linear-gradient(90deg, #1D4ED8 0%, #0EA5E9 54%, #38BDF8 100%)",
+    glow: "0 0 12px rgba(56, 189, 248, 0.36)",
+  },
+  {
+    gradient: "linear-gradient(90deg, #A855F7 0%, #6366F1 52%, #3B82F6 100%)",
+    glow: "0 0 12px rgba(99, 102, 241, 0.36)",
+  },
+  {
+    gradient: "linear-gradient(90deg, #06B6D4 0%, #3B82F6 54%, #8B5CF6 100%)",
+    glow: "0 0 12px rgba(59, 130, 246, 0.36)",
+  },
+  {
+    gradient: "linear-gradient(90deg, #C026D3 0%, #8B5CF6 52%, #60A5FA 100%)",
+    glow: "0 0 12px rgba(168, 85, 247, 0.34)",
+  },
+  {
+    gradient: "linear-gradient(90deg, #2563EB 0%, #38BDF8 55%, #67E8F9 100%)",
+    glow: "0 0 12px rgba(56, 214, 255, 0.36)",
+  },
+  {
+    gradient: "linear-gradient(90deg, #4338CA 0%, #7C3AED 50%, #D946EF 100%)",
+    glow: "0 0 12px rgba(168, 85, 247, 0.34)",
+  },
+  {
+    gradient: "linear-gradient(90deg, #14B8A6 0%, #06B6D4 52%, #3B82F6 100%)",
+    glow: "0 0 12px rgba(20, 184, 166, 0.34)",
+  },
+  {
+    gradient: "linear-gradient(90deg, #D946EF 0%, #7E56FF 52%, #1BA8FF 100%)",
+    glow: "0 0 12px rgba(126, 86, 255, 0.36)",
+  },
+  {
+    gradient: "linear-gradient(90deg, #38D6FF 0%, #4F7EFF 52%, #9B22FA 100%)",
+    glow: "0 0 12px rgba(79, 126, 255, 0.36)",
+  },
+]
+
+const categoryHeadingColors: Record<TechStackCategory["rim"], string> = {
+  violet: "text-violet-300",
+  blue: "text-cyan-300",
+  purple: "text-purple-300",
+  pink: "text-fuchsia-300",
 }
 
 type TechStackSectionProps = {
   className?: string
 }
 
+/** Snap proficiency bars and percentage counters inside a panel to their final values. */
+function snapPanelToFinal(wrapEl: HTMLDivElement) {
+  const heading = wrapEl.querySelector<HTMLElement>("[data-panel-heading]")
+  const cards = wrapEl.querySelectorAll<HTMLElement>("[data-skill-card]")
+  const bars = wrapEl.querySelectorAll<HTMLElement>("[data-skill-bar]")
+  const pcts = wrapEl.querySelectorAll<HTMLElement>("[data-skill-pct]")
+  if (heading) gsap.set(heading, { opacity: 1, y: 0 })
+  if (cards.length) gsap.set(cards, { opacity: 1, y: 0 })
+  bars.forEach((bar) => {
+    const target = Number(bar.dataset.target ?? 0)
+    gsap.set(bar, { scaleX: target / 100 })
+  })
+  pcts.forEach((el) => {
+    el.textContent = `${Number(el.dataset.target ?? 0)}%`
+  })
+}
+
 function SkillRow({
   item,
-  rim,
+  categoryIndex,
   index,
 }: {
   item: TechStackCategory["items"][number]
-  rim: TechStackCategory["rim"]
+  categoryIndex: number
   index: number
 }) {
+  const palette = techBarPalettes[(categoryIndex * 3 + index) % techBarPalettes.length]
+  const isDarkIcon = Boolean(item.icon && darkTechIconFiles.has(item.icon))
+
   return (
     <li className="list-none">
-      <div className="rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3.5">
+      <div
+        data-skill-card
+        className={cn(skillCardClassName(categoryIndex * 2 + index), "px-4 py-3.5")}
+      >
         <div className="mb-2.5 flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2.5">
             {item.icon ? (
@@ -91,7 +182,10 @@ function SkillRow({
                 alt=""
                 width={22}
                 height={22}
-                className="size-[22px] shrink-0 object-contain"
+                className={cn(
+                  "size-[22px] shrink-0 object-contain",
+                  isDarkIcon && "opacity-95 brightness-0 invert",
+                )}
                 aria-hidden="true"
               />
             ) : item.iconKey ? (
@@ -108,26 +202,30 @@ function SkillRow({
             )}
             <span className="truncate text-sm font-medium text-slate-100">{item.name}</span>
           </div>
-          <span className="shrink-0 text-xs font-semibold tabular-nums text-slate-400">
+          <span
+            data-skill-pct
+            data-target={item.proficiency}
+            className="shrink-0 text-xs font-semibold tabular-nums text-slate-200"
+          >
             {item.proficiency}%
           </span>
         </div>
         <div
-          className="h-2 overflow-hidden rounded-full bg-white/5"
+          className="h-2 overflow-hidden rounded-full bg-[rgba(10,14,38,0.85)] shadow-[inset_0_1px_3px_rgba(0,0,0,0.6),inset_0_0_0_1px_rgba(148,163,255,0.08)]"
           role="progressbar"
           aria-valuenow={item.proficiency}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-label={`${item.name} proficiency`}
         >
-          <motion.div
-            className={cn("h-full rounded-full bg-gradient-to-r", rimBarGradients[rim])}
-            initial={{ width: `${item.proficiency}%` }}
-            animate={{ width: `${item.proficiency}%` }}
-            transition={{
-              duration: 0.55,
-              delay: index * 0.04,
-              ease: [0.21, 0.47, 0.32, 0.98],
+          <div
+            data-skill-bar
+            data-target={item.proficiency}
+            className="relative h-full w-full origin-left rounded-full after:pointer-events-none after:absolute after:inset-x-0 after:top-0 after:h-[1px] after:bg-white/30"
+            style={{
+              backgroundImage: palette.gradient,
+              boxShadow: palette.glow,
+              transform: "scaleX(0)",
             }}
           />
         </div>
@@ -138,10 +236,174 @@ function SkillRow({
 
 export function TechStackSection({ className }: TechStackSectionProps) {
   const [activeId, setActiveId] = useState(techStackCategories[0].id)
-  const active = techStackCategories.find((c) => c.id === activeId) ?? techStackCategories[0]
+  const activeIndex = Math.max(
+    0,
+    techStackCategories.findIndex((c) => c.id === activeId),
+  )
+  const active = techStackCategories[activeIndex] ?? techStackCategories[0]
+
+  const sectionRef = useRef<HTMLElement>(null)
+  const panelWrapRef = useRef<HTMLDivElement>(null)
+  const prevHeightRef = useRef<number | null>(null)
+  const hasEnteredRef = useRef(false)
+  const activeTimelineRef = useRef<gsap.core.Timeline | null>(null)
+  const scrollTriggerRef = useRef<ScrollTrigger | null>(null)
+
+  const playPanelReveal = useCallback((isTabSwitch: boolean) => {
+    const wrapEl = panelWrapRef.current
+    if (!wrapEl) return
+
+    activeTimelineRef.current?.kill()
+
+    const heading = wrapEl.querySelector<HTMLElement>("[data-panel-heading]")
+    const cards = wrapEl.querySelectorAll<HTMLElement>("[data-skill-card]")
+    const bars = wrapEl.querySelectorAll<HTMLElement>("[data-skill-bar]")
+    const pcts = wrapEl.querySelectorAll<HTMLElement>("[data-skill-pct]")
+
+    if (heading) gsap.set(heading, { opacity: 0, y: 8 })
+    if (cards.length) gsap.set(cards, { opacity: 0, y: isTabSwitch ? 10 : 16 })
+    if (bars.length) gsap.set(bars, { scaleX: 0 })
+    pcts.forEach((el) => {
+      el.textContent = "0%"
+    })
+
+    const tl = gsap.timeline()
+    activeTimelineRef.current = tl
+
+    if (heading) {
+      tl.to(heading, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0)
+    }
+    if (cards.length) {
+      tl.to(
+        cards,
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.4,
+          stagger: 0.032,
+          ease: "power2.out",
+        },
+        0.04,
+      )
+    }
+    if (bars.length) {
+      tl.to(
+        bars,
+        {
+          scaleX: (_i, el) => Number((el as HTMLElement).dataset.target ?? 0) / 100,
+          duration: 0.88,
+          stagger: 0.04,
+          ease: "power3.out",
+        },
+        0.12,
+      )
+    }
+    pcts.forEach((el, i) => {
+      const target = Number(el.dataset.target ?? 0)
+      const counter = { value: 0 }
+      tl.to(
+        counter,
+        {
+          value: target,
+          duration: 0.88,
+          ease: "power3.out",
+          onUpdate: () => {
+            el.textContent = `${Math.round(counter.value)}%`
+          },
+        },
+        0.12 + i * 0.04,
+      )
+    })
+  }, [])
+
+  useEffect(() => {
+    const sectionEl = sectionRef.current
+    const wrapEl = panelWrapRef.current
+    if (!sectionEl || !wrapEl) return
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      hasEnteredRef.current = true
+      snapPanelToFinal(wrapEl)
+      return
+    }
+
+    const heading = wrapEl.querySelector<HTMLElement>("[data-panel-heading]")
+    const cards = wrapEl.querySelectorAll<HTMLElement>("[data-skill-card]")
+    const bars = wrapEl.querySelectorAll<HTMLElement>("[data-skill-bar]")
+    const pcts = wrapEl.querySelectorAll<HTMLElement>("[data-skill-pct]")
+    if (heading) gsap.set(heading, { opacity: 0, y: 8 })
+    if (cards.length) gsap.set(cards, { opacity: 0, y: 16 })
+    if (bars.length) gsap.set(bars, { scaleX: 0 })
+    pcts.forEach((el) => {
+      el.textContent = "0%"
+    })
+
+    scrollTriggerRef.current = ScrollTrigger.create({
+      trigger: sectionEl,
+      start: "top 80%",
+      once: true,
+      onEnter: () => {
+        hasEnteredRef.current = true
+        playPanelReveal(false)
+      },
+    })
+
+    return () => {
+      scrollTriggerRef.current?.kill()
+      scrollTriggerRef.current = null
+      activeTimelineRef.current?.kill()
+      activeTimelineRef.current = null
+    }
+  }, [playPanelReveal])
+
+  const handleTabChange = (nextId: string) => {
+    if (nextId === activeId) return
+    const wrapEl = panelWrapRef.current
+    if (wrapEl) {
+      gsap.killTweensOf(wrapEl)
+      prevHeightRef.current = wrapEl.getBoundingClientRect().height
+    }
+    if (!hasEnteredRef.current) {
+      hasEnteredRef.current = true
+      scrollTriggerRef.current?.kill()
+      scrollTriggerRef.current = null
+    }
+    setActiveId(nextId)
+  }
+
+  useIsomorphicLayoutEffect(() => {
+    if (prevHeightRef.current === null) return
+    const prevHeight = prevHeightRef.current
+    prevHeightRef.current = null
+    const wrapEl = panelWrapRef.current
+    if (!wrapEl) return
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      snapPanelToFinal(wrapEl)
+      return
+    }
+
+    const nextHeight = wrapEl.scrollHeight
+    gsap.fromTo(
+      wrapEl,
+      { height: prevHeight, overflow: "hidden" },
+      {
+        height: nextHeight,
+        duration: 0.44,
+        ease: "power3.out",
+        overwrite: "auto",
+        onComplete: () => {
+          gsap.set(wrapEl, { clearProps: "height,overflow" })
+          ScrollTrigger.refresh()
+        },
+      },
+    )
+    playPanelReveal(true)
+  }, [activeId, playPanelReveal])
 
   return (
     <section
+      ref={sectionRef}
       id="tech-stack"
       className={cn(
         "relative mx-auto max-w-[1200px] scroll-mt-28 px-5 py-20 sm:px-6 lg:scroll-mt-32 lg:px-4",
@@ -177,11 +439,11 @@ export function TechStackSection({ className }: TechStackSectionProps) {
         </div>
 
         <div
-          className="mb-6 flex gap-1 overflow-x-auto rounded-full border border-white/10 bg-white/[0.03] p-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:justify-center [&::-webkit-scrollbar]:hidden"
+          className="mb-7 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"
           role="tablist"
           aria-label="Technology categories"
         >
-          {techStackCategories.map((category) => {
+          {techStackCategories.map((category, index) => {
             const isActive = category.id === activeId
             return (
               <button
@@ -191,12 +453,11 @@ export function TechStackSection({ className }: TechStackSectionProps) {
                 id={`tech-tab-${category.id}`}
                 aria-selected={isActive}
                 aria-controls={`tech-panel-${category.id}`}
-                onClick={() => setActiveId(category.id)}
+                onClick={() => handleTabChange(category.id)}
                 className={cn(
-                  "shrink-0 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-colors sm:px-5 sm:text-sm",
-                  isActive
-                    ? activePillSurfaceClassName
-                    : "text-slate-400 hover:bg-white/5 hover:text-slate-200",
+                  "relative isolate cursor-pointer shrink-0 rounded-full border-0 px-4 py-2.5 text-xs font-semibold tracking-wide sm:px-5 sm:text-sm",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#020106]",
+                  isActive ? activePillSurfaceClassName : techTabInactiveClassName(index),
                 )}
               >
                 <span className="sm:hidden">{category.shortLabel}</span>
@@ -206,33 +467,36 @@ export function TechStackSection({ className }: TechStackSectionProps) {
           })}
         </div>
 
-        <GlassSurface
-          rim={active.rim}
-          className={cn(navGlassClassName, "rounded-2xl p-5 sm:p-8")}
-        >
-          {techStackCategories.map((category) => {
-            const isActive = category.id === active.id
-            return (
-              <div
-                key={category.id}
-                role="tabpanel"
-                id={`tech-panel-${category.id}`}
-                aria-labelledby={`tech-tab-${category.id}`}
-                hidden={!isActive}
-                className={cn(!isActive && "hidden")}
+        <div className={cn(techPanelClassName(active.rim), "p-5 sm:p-8")}>
+          <div ref={panelWrapRef} data-panel-wrap>
+            <div
+              key={active.id}
+              role="tabpanel"
+              id={`tech-panel-${active.id}`}
+              aria-labelledby={`tech-tab-${active.id}`}
+            >
+              <h3
+                data-panel-heading
+                className={cn(
+                  "mb-5 text-sm font-semibold tracking-[0.12em] uppercase",
+                  categoryHeadingColors[active.rim],
+                )}
               >
-                <h3 className="mb-5 text-sm font-semibold tracking-[0.12em] text-violet-300 uppercase">
-                  {category.label}
-                </h3>
-                <ul className="grid list-none gap-3 sm:grid-cols-2 sm:gap-4" role="list">
-                  {category.items.map((item, index) => (
-                    <SkillRow key={item.name} item={item} rim={category.rim} index={index} />
-                  ))}
-                </ul>
-              </div>
-            )
-          })}
-        </GlassSurface>
+                {active.label}
+              </h3>
+              <ul className="grid list-none gap-3 sm:grid-cols-2 sm:gap-4" role="list">
+                {active.items.map((item, index) => (
+                  <SkillRow
+                    key={item.name}
+                    item={item}
+                    categoryIndex={activeIndex}
+                    index={index}
+                  />
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )

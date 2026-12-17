@@ -17,7 +17,7 @@ export const contentCardClassName = cn(
 /** Floating nav capsule — deep obsidian frosted glass matching neon rim reference */
 export const navCapsuleClassName = cn(
   "relative isolate rounded-full border-0",
-  "bg-[rgba(2,5,20,0.92)] shadow-[0_14px_40px_rgba(0,0,0,0.76),-10px_0_30px_rgba(124,42,232,0.26),12px_0_36px_rgba(14,142,236,0.3),0_0_22px_rgba(24,166,238,0.14)] backdrop-blur-[28px] backdrop-saturate-[180%]",
+  "bg-[rgba(4,7,24,0.54)] shadow-[0_14px_40px_rgba(0,0,0,0.68),-10px_0_30px_rgba(124,42,232,0.26),12px_0_36px_rgba(14,142,236,0.3),0_0_22px_rgba(24,166,238,0.14),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-[20px] backdrop-saturate-[185%]",
   "glass-rim glass-rim-nav",
   "[&>*]:relative [&>*]:z-[1]",
 )
@@ -94,7 +94,7 @@ export const ctaSecondaryClassName = cn(
 
 export const navCtaClassName = cn(
   "nav-cta-glow relative isolate overflow-hidden inline-flex items-center gap-3 rounded-full border-0 px-6 py-[0.7rem] text-[0.84rem] leading-none font-semibold text-white no-underline",
-  "bg-[rgba(2,6,22,0.96)]",
+  "bg-[rgba(4,7,26,0.58)]",
   "shadow-[0_0_18px_rgba(104,76,204,0.18),0_0_16px_rgba(32,148,236,0.14)]",
   "backdrop-blur-[14px] backdrop-saturate-[150%] glass-rim glass-rim-nav-cta",
   "transition-[box-shadow] duration-300 ease-out",
@@ -183,5 +183,54 @@ export function contactCardClassName(tone: ContactCardTone) {
     "glass-rim glass-rim-contact",
     "[&>*]:relative [&>*]:z-[1]",
     contactCardToneClasses[tone],
+  )
+}
+
+const techPanelRimClasses: Record<"violet" | "blue" | "purple" | "pink", string> = {
+  violet: "",
+  blue: "glass-rim-tech-panel-blue",
+  purple: "glass-rim-tech-panel-purple",
+  pink: "glass-rim-tech-panel-pink",
+}
+
+/** Return unified frosted glass rim classes for the outer Tech Stack category panel. */
+export function techPanelClassName(rim: "violet" | "blue" | "purple" | "pink") {
+  return cn(
+    "relative isolate rounded-2xl border-0 backdrop-blur-[24px] backdrop-saturate-[180%]",
+    "glass-rim glass-rim-tech-panel",
+    "[&>*]:relative [&>*]:z-[1]",
+    techPanelRimClasses[rim],
+  )
+}
+
+const skillCardToneOrder = ["cyan-left", "violet-left", "sky-right", "purple-diag"] as const
+
+const skillCardToneClasses: Record<(typeof skillCardToneOrder)[number], string> = {
+  "cyan-left": "",
+  "violet-left": "glass-rim-skill-violet-left",
+  "sky-right": "glass-rim-skill-sky-right",
+  "purple-diag": "glass-rim-skill-purple-diag",
+}
+
+/** Return subtly varied 1.25px frosted glass card classes for each skill row. */
+export function skillCardClassName(index: number) {
+  const tone = skillCardToneOrder[index % skillCardToneOrder.length]
+  return cn(
+    "relative isolate rounded-xl border-0 backdrop-blur-[14px]",
+    "glass-rim glass-rim-skill",
+    "[&>*]:relative [&>*]:z-[1]",
+    skillCardToneClasses[tone],
+  )
+}
+
+/** Return standalone floating glass tab pill styling without an outer track bar. */
+export function techTabInactiveClassName(index: number) {
+  const rimTone = heroTagToneOrder[index % heroTagToneOrder.length]
+  return cn(
+    "bg-[rgba(5,8,24,0.72)] text-slate-300 shadow-[0_6px_18px_rgba(0,0,0,0.36)] backdrop-blur-[16px] backdrop-saturate-[170%]",
+    "transition-colors duration-200 hover:bg-[rgba(14,16,44,0.82)] hover:text-white",
+    "glass-rim glass-rim-tag",
+    "[&>*]:relative [&>*]:z-[1]",
+    heroTagRimToneClassNames[rimTone],
   )
 }
