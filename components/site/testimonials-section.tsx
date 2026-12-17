@@ -2,10 +2,20 @@ import { ArrowRight, CheckCircle2, Code2, ShieldCheck, Zap } from "lucide-react"
 
 import { CtaLink, NavCtaLink } from "@/components/site/cta-link"
 import { NavOrb } from "@/components/site/nav-orb"
+import {
+  contactCardClassName,
+  statIconClassName,
+  type ContactCardTone,
+  type GlassRim,
+} from "@/components/site/site-styles"
 import { TestimonialCard, type HomeTestimonial } from "@/components/site/testimonial-card"
 import { TestimonialsCarousel } from "@/components/site/testimonials-carousel"
+import { cn } from "@/lib/utils"
 
 export type { HomeTestimonial } from "@/components/site/testimonial-card"
+
+const guaranteeTones: readonly ContactCardTone[] = ["blue", "violet", "sky"]
+const guaranteeIconRims: readonly GlassRim[] = ["blue", "violet", "purple"]
 
 const deliveryGuarantees = [
   {
@@ -93,14 +103,16 @@ export function TestimonialsSection({
         )}
 
         <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {deliveryGuarantees.map((item) => {
+          {deliveryGuarantees.map((item, index) => {
             const Icon = item.icon
+            const tone = guaranteeTones[index % guaranteeTones.length]
+            const iconRim = guaranteeIconRims[index % guaranteeIconRims.length]
             return (
               <div
                 key={item.title}
-                className="rounded-2xl border border-white/10 bg-[rgba(8,12,26,0.72)] p-5 sm:p-6"
+                className={cn(contactCardClassName(tone), "rounded-2xl p-5 sm:p-6")}
               >
-                <div className="mb-3 inline-flex size-10 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-300">
+                <div className={cn(statIconClassName(iconRim), "mb-4 size-11 rounded-xl")}>
                   <Icon className="size-5" aria-hidden="true" />
                 </div>
                 <h3 className="text-base font-semibold text-white">{item.title}</h3>

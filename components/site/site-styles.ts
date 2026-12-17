@@ -31,8 +31,17 @@ export const glassBadgeClassName = cn(
 )
 
 export const statusBadgeClassName = cn(
-  glassBadgeClassName,
-  "bg-[rgba(8,12,26,0.96)] backdrop-blur-none",
+  "relative isolate rounded-full border-0 px-[1.15rem] py-[0.58rem]",
+  "backdrop-blur-[18px] backdrop-saturate-[180%]",
+  "glass-rim glass-rim-status",
+  "[&>*]:relative [&>*]:z-[1]",
+)
+
+export const heroCodeCardClassName = cn(
+  "relative isolate rounded-[1.15rem] border-0",
+  "backdrop-blur-[18px] backdrop-saturate-[175%]",
+  "glass-rim glass-rim-code",
+  "[&>*]:relative [&>*]:z-[1]",
 )
 
 export const heroTagClassName = cn(
@@ -75,11 +84,10 @@ export const activePillSurfaceClassName = cn(
 )
 
 export const ctaPrimaryClassName = cn(
-  "cta-primary-glass relative isolate overflow-hidden inline-flex items-center justify-center gap-2 rounded-full border-0 px-[1.35rem] py-[0.78rem] text-[0.88rem] leading-none font-semibold text-white no-underline [text-shadow:0_1px_2px_rgba(16,8,54,0.3)]",
-  "bg-[linear-gradient(92deg,#9B22FA_0%,#5346FF_50%,#1296FF_84%,#1BA8FF_100%)]",
-  "shadow-[-6px_0_20px_rgba(155,34,250,0.36),6px_0_22px_rgba(18,150,255,0.33),0_6px_18px_rgba(83,70,255,0.24),inset_0_1px_3px_rgba(255,255,255,0.14),inset_0_-2px_6px_rgba(10,14,68,0.28)]",
+  activePillSurfaceClassName,
+  "inline-flex items-center justify-center gap-2 rounded-full border-0 px-[1.35rem] py-[0.78rem] text-[0.88rem] leading-none font-semibold no-underline [text-shadow:0_1px_2px_rgba(16,8,54,0.3)]",
   "transition-[transform,box-shadow,filter] duration-300 ease-out hover:-translate-y-0.5 hover:brightness-[1.05]",
-  "hover:shadow-[-8px_0_26px_rgba(155,34,250,0.46),8px_0_28px_rgba(18,150,255,0.42),0_10px_24px_rgba(83,70,255,0.32),inset_0_1px_4px_rgba(255,255,255,0.2),inset_0_-2px_6px_rgba(10,14,68,0.28)]",
+  "hover:shadow-[0_0_22px_rgba(146,38,252,0.46),6px_0_24px_rgba(18,150,255,0.42),inset_0_1px_4px_rgba(255,255,255,0.18),inset_0_-2px_6px_rgba(10,14,68,0.28)]",
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#020106]",
 )
 
@@ -229,6 +237,39 @@ export function techTabInactiveClassName(index: number) {
   return cn(
     "bg-[rgba(5,8,24,0.72)] text-slate-300 shadow-[0_6px_18px_rgba(0,0,0,0.36)] backdrop-blur-[16px] backdrop-saturate-[170%]",
     "transition-colors duration-200 hover:bg-[rgba(14,16,44,0.82)] hover:text-white",
+    "glass-rim glass-rim-tag",
+    "[&>*]:relative [&>*]:z-[1]",
+    heroTagRimToneClassNames[rimTone],
+  )
+}
+
+export type ExperienceCardTone = "violet" | "blue" | "purple" | "client" | "vision"
+
+const experienceCardToneClasses: Record<ExperienceCardTone, string> = {
+  violet: "",
+  blue: "glass-rim-experience-blue",
+  purple: "glass-rim-experience-purple",
+  client: "glass-rim-experience-client",
+  vision: "glass-rim-experience-vision",
+}
+
+/** Return unified 1.5px frosted glass card classes for experience & roadmap cards. */
+export function experienceCardClassName(tone: ExperienceCardTone) {
+  return cn(
+    "relative isolate rounded-2xl border-0 backdrop-blur-[20px] backdrop-saturate-[175%]",
+    "glass-rim glass-rim-experience",
+    "[&>*]:relative [&>*]:z-[1]",
+    experienceCardToneClasses[tone],
+  )
+}
+
+/** Return subtle varied frosted glass skill pill styling inside experience cards. */
+export function experienceSkillPillClassName(index: number) {
+  const rimTone = heroTagToneOrder[index % heroTagToneOrder.length]
+  return cn(
+    "relative isolate inline-flex items-center rounded-full border-0 px-2.5 py-1",
+    "text-[0.65rem] font-semibold tracking-[0.055em] text-slate-200 uppercase",
+    "bg-[rgba(5,8,24,0.72)] shadow-[0_4px_14px_rgba(0,0,0,0.32)] backdrop-blur-[14px]",
     "glass-rim glass-rim-tag",
     "[&>*]:relative [&>*]:z-[1]",
     heroTagRimToneClassNames[rimTone],

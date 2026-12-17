@@ -72,7 +72,7 @@ export function TestimonialsCarousel({ testimonials }: TestimonialsCarouselProps
       <button
         type="button"
         onClick={() => go(-1)}
-        className="absolute top-1/2 -left-2 z-20 hidden -translate-y-1/2 cursor-pointer rounded-full border border-white/10 bg-[rgba(8,12,26,0.92)] p-2.5 text-white/80 transition-all hover:border-white/25 hover:bg-white/10 hover:text-white md:-left-5 lg:flex"
+        className="glass-rim glass-rim-tag glass-rim-tag-cyan-left isolate absolute top-1/2 -left-2 z-20 hidden -translate-y-1/2 cursor-pointer rounded-full border-0 bg-[rgba(5,8,24,0.82)] p-2.5 text-white/85 shadow-[0_8px_22px_rgba(0,0,0,0.45)] backdrop-blur-[16px] transition-[background-color,color,box-shadow] duration-200 hover:bg-[rgba(14,16,44,0.92)] hover:text-white md:-left-5 lg:flex [&>*]:relative [&>*]:z-[1]"
         aria-label="Previous testimonial"
       >
         <ChevronLeft className="size-5" aria-hidden="true" />
@@ -80,14 +80,14 @@ export function TestimonialsCarousel({ testimonials }: TestimonialsCarouselProps
       <button
         type="button"
         onClick={() => go(1)}
-        className="absolute top-1/2 -right-2 z-20 hidden -translate-y-1/2 cursor-pointer rounded-full border border-white/10 bg-[rgba(8,12,26,0.92)] p-2.5 text-white/80 transition-all hover:border-white/25 hover:bg-white/10 hover:text-white md:-right-5 lg:flex"
+        className="glass-rim glass-rim-tag glass-rim-tag-violet-left isolate absolute top-1/2 -right-2 z-20 hidden -translate-y-1/2 cursor-pointer rounded-full border-0 bg-[rgba(5,8,24,0.82)] p-2.5 text-white/85 shadow-[0_8px_22px_rgba(0,0,0,0.45)] backdrop-blur-[16px] transition-[background-color,color,box-shadow] duration-200 hover:bg-[rgba(14,16,44,0.92)] hover:text-white md:-right-5 lg:flex [&>*]:relative [&>*]:z-[1]"
         aria-label="Next testimonial"
       >
         <ChevronRight className="size-5" aria-hidden="true" />
       </button>
 
       <div
-        className=" cursor-grab overflow-hidden touch-pan-y select-none active:cursor-grabbing"
+        className="-mx-3 -my-3 cursor-grab overflow-hidden touch-pan-y select-none active:cursor-grabbing"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={finishDrag}
@@ -105,7 +105,7 @@ export function TestimonialsCarousel({ testimonials }: TestimonialsCarouselProps
           {testimonials.map((item, i) => (
             <div
               key={`${item.name}-${i}`}
-              className="w-full shrink-0 px-0.5"
+              className="w-full shrink-0 p-3"
               aria-hidden={i !== index}
             >
               <TestimonialCard item={item} />

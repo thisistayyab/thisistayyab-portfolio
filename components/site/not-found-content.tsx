@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, FileQuestion } from "lucide-react"
 import Link from "next/link"
 
 import { CtaLink } from "@/components/site/cta-link"
+import { glassBadgeClassName, skillCardClassName } from "@/components/site/site-styles"
 import { navItems, SITE_NAME } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -34,10 +35,13 @@ export function NotFoundContent({
         <div className="relative z-[2] mx-auto max-w-[1200px] px-4 pb-16 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl pt-8 text-center">
             <p
-              className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-semibold tracking-[0.18em] text-blue-300/80 uppercase"
+              className={cn(
+                glassBadgeClassName,
+                "mb-6 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-violet-200 uppercase",
+              )}
               aria-hidden="true"
             >
-              <FileQuestion className="size-3.5" aria-hidden="true" />
+              <FileQuestion className="size-3.5 text-cyan-300" aria-hidden="true" />
               Error 404
             </p>
 
@@ -81,16 +85,19 @@ export function NotFoundContent({
           >
             Popular pages
           </h2>
-          <ul className="grid list-none gap-2 sm:grid-cols-2">
-            {exploreLinks.map((item) => (
+          <ul className="grid list-none gap-2.5 sm:grid-cols-2">
+            {exploreLinks.map((item, index) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   title={item.description}
-                  className="flex flex-col rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3.5 no-underline transition-colors hover:border-white/20 hover:bg-white/[0.06]"
+                  className={cn(
+                    skillCardClassName(index),
+                    "flex flex-col px-4 py-3.5 no-underline transition-transform duration-300 hover:-translate-y-0.5",
+                  )}
                 >
                   <span className="font-semibold text-white">{item.label}</span>
-                  <span className="mt-1 text-xs leading-relaxed text-slate-500">
+                  <span className="mt-1 text-xs leading-relaxed text-slate-400">
                     {item.description}
                   </span>
                 </Link>

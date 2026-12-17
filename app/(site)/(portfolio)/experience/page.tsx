@@ -10,10 +10,9 @@ import {
 } from "@/components/site/experience-roadmap"
 import { buildFaqJsonLd } from "@/components/site/faq-json-ld"
 import { FaqSection } from "@/components/site/faq-section"
-import { GlassSurface } from "@/components/site/glass-surface"
 import { HeaderGraphBackground } from "@/components/site/header-graph-background"
 import { JsonLd } from "@/components/site/json-ld"
-import { navGlassClassName } from "@/components/site/site-styles"
+import { experienceCardClassName, skillCardClassName } from "@/components/site/site-styles"
 import { MotionSection, PageHeaderItem, PageHeaderStagger } from "@/components/motion/page-motion"
 import { buildPageMetadata } from "@/lib/site-metadata"
 import { SITE_URL } from "@/lib/site"
@@ -50,7 +49,6 @@ export const careerRoadmapMilestones: CareerMilestone[] = [
     ],
     skills: ["Next.js", "React", "Node.js", "SaaS", "AI integration", "SEO", "Product delivery"],
     rim: "violet",
-    accentBorderClass: "border-l-violet-500",
     icon: "rocket",
   },
   {
@@ -81,7 +79,6 @@ export const careerRoadmapMilestones: CareerMilestone[] = [
     ],
     skills: ["React", "Node.js", "MERN", "REST APIs", "PostgreSQL", "Performance"],
     rim: "blue",
-    accentBorderClass: "border-l-emerald-500",
     icon: "briefcase",
   },
   {
@@ -112,7 +109,6 @@ export const careerRoadmapMilestones: CareerMilestone[] = [
     ],
     skills: ["React", "TypeScript", "Supabase", "REST APIs", "Upwork contract", "Confidential"],
     rim: "blue",
-    accentBorderClass: "border-l-amber-500",
     icon: "briefcase",
   },
   {
@@ -142,7 +138,6 @@ export const careerRoadmapMilestones: CareerMilestone[] = [
     ],
     skills: ["HTML5", "CSS3", "React", "Express.js", "MongoDB", "REST APIs"],
     rim: "purple",
-    accentBorderClass: "border-l-[#1dbf73]",
     icon: "briefcase",
   },
   {
@@ -167,7 +162,6 @@ export const careerRoadmapMilestones: CareerMilestone[] = [
     ],
     skills: ["React", "Node.js", "Problem solving", "Freelance discipline", "Product thinking"],
     rim: "violet",
-    accentBorderClass: "border-l-violet-400/40",
     icon: "compass",
   },
 ]
@@ -302,10 +296,7 @@ export default function ExperiencePage() {
           className="relative mx-auto max-w-[1200px] px-5 pb-12 sm:px-6 lg:px-4"
           aria-labelledby="roadmap-heading"
         >
-          <GlassSurface
-            rim="blue"
-            className={cn(navGlassClassName, "mb-12 rounded-2xl p-6 sm:p-8")}
-          >
+          <div className={cn(experienceCardClassName("blue"), "mb-12 p-6 sm:p-8")}>
             <h2 id="roadmap-heading" className="sr-only">
               Professional experience roadmap
             </h2>
@@ -319,17 +310,17 @@ export default function ExperiencePage() {
                 { value: "15+", label: "Projects shipped" },
                 { value: "2023", label: "First client work" },
                 { value: "Remote", label: "Global delivery" },
-              ].map(({ value, label }) => (
+              ].map(({ value, label }, index) => (
                 <li
                   key={label}
-                  className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 text-center"
+                  className={cn(skillCardClassName(index), "px-3 py-3 text-center")}
                 >
                   <p className="text-lg font-bold text-white">{value}</p>
                   <p className="mt-0.5 text-[0.65rem] text-slate-500 uppercase tracking-wide">{label}</p>
                 </li>
               ))}
             </ul>
-          </GlassSurface>
+          </div>
 
           <div id="roadmap" className="scroll-mt-28">
             <ExperienceRoadmap milestones={careerRoadmapMilestones} />

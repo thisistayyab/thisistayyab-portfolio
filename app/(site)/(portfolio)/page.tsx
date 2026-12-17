@@ -19,7 +19,6 @@ import type { ComponentType } from "react"
 import { SiNextdotjs, SiNodedotjs, SiReact } from "react-icons/si"
 import { CtaLink } from "@/components/site/cta-link"
 import { OptimizedPicture } from "@/components/site/optimized-picture"
-import { GlassSurface, type GlassRim } from "@/components/site/glass-surface"
 import { HeaderGraphBackground } from "@/components/site/header-graph-background"
 import { JsonLd } from "@/components/site/json-ld"
 import type { PortfolioProject } from "@/components/site/project-card"
@@ -43,10 +42,11 @@ import { portfolioServices } from "@/app/(site)/(portfolio)/services/page"
 import { testimonials as homeTestimonials } from "@/app/(site)/(portfolio)/testimonials/page"
 import {
   glassBadgeClassName,
+  type GlassRim,
+  heroCodeCardClassName,
   heroTagClassName,
   heroTagRimToneClassNames,
   type HeroTagRimTone,
-  navGlassClassName,
   statIconClassName,
   statsBarClassName,
   statusBadgeClassName,
@@ -453,45 +453,55 @@ export default function HomePage() {
                   )}
                 >
                   <span
-                    className="size-[0.55rem] shrink-0 rounded-full bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.85)]"
+                    className="size-[0.65rem] shrink-0 rounded-full bg-[#22e56b] shadow-[0_0_12px_rgba(34,229,107,0.95),0_0_24px_rgba(34,229,107,0.5)]"
                     aria-hidden="true"
                   />
-                  <span className="text-[0.95rem] font-medium text-slate-100">
+                  <span className="text-[0.94rem] font-semibold tracking-[-0.01em] text-white">
                     Available for work
                   </span>
                 </div>
 
-                <GlassSurface
-                  as="figure"
-                  rim="nav"
+                <figure
                   className={cn(
-                    navGlassClassName,
-                    "absolute right-1 bottom-[4.75rem] z-[5] m-0 hidden w-[min(248px,88vw)] max-w-[calc(100%-1rem)] -rotate-[7deg] origin-center rounded-2xl p-4 sm:block sm:top-[47%] sm:right-[-2%] sm:bottom-auto sm:w-[min(250px,38vw)] md:top-[45%] md:right-[-3%] md:w-[255px] lg:top-[44%] lg:right-[-2%] lg:w-[268px] xl:top-[43%] xl:right-[-4%]",
+                    heroCodeCardClassName,
+                    "absolute right-1 bottom-[4.75rem] z-[5] m-0 hidden w-[min(264px,88vw)] max-w-[calc(100%-1rem)] -rotate-[7deg] origin-center px-4 py-3.5 sm:block sm:top-[47%] sm:right-[-2%] sm:bottom-auto sm:w-[min(268px,38vw)] md:top-[45%] md:right-[-3%] md:w-[274px] lg:top-[44%] lg:right-[-2%] lg:w-[290px] xl:top-[43%] xl:right-[-4%]",
                   )}
                 >
                   <figcaption className="sr-only">Developer profile code snippet</figcaption>
-                  <pre className="relative z-[1] m-0 font-mono text-[0.68rem] leading-[1.55] whitespace-pre-wrap">
+                  <div className="mb-2.5 flex items-center gap-1.5" aria-hidden="true">
+                    <span className="size-2.5 rounded-full bg-[#FF5F56] shadow-[0_0_6px_rgba(255,95,86,0.45)]" />
+                    <span className="size-2.5 rounded-full bg-[#FFBD2E] shadow-[0_0_6px_rgba(255,189,46,0.45)]" />
+                    <span className="size-2.5 rounded-full bg-[#27C93F] shadow-[0_0_6px_rgba(39,201,63,0.45)]" />
+                  </div>
+                  <pre className="relative z-[1] m-0 font-mono text-[0.72rem] leading-[1.6] font-medium whitespace-pre-wrap">
                     <code>
                       <span className="text-purple-400">const</span>{" "}
-                      <span className="text-blue-300">developer</span> = {"{"}
+                      <span className="text-slate-100">developer = {"{"}</span>
                       {"\n  "}
-                      <span className="text-fuchsia-400">name</span>:{" "}
-                      <span className="text-green-300">&quot;Tayyab&quot;</span>,
-                      {"\n  "}
-                      <span className="text-fuchsia-400">role</span>:{" "}
-                      <span className="text-green-300">
-                        &quot;Full Stack Developer&quot;
+                      <span className="text-fuchsia-400">name</span>
+                      <span className="text-slate-200">: </span>
+                      <span className="text-emerald-300 [text-shadow:0_0_10px_rgba(110,231,183,0.28)]">
+                        &apos;Tayyab&apos;
                       </span>
-                      ,
+                      <span className="text-slate-200">,</span>
                       {"\n  "}
-                      <span className="text-fuchsia-400">passion</span>:{" "}
-                      <span className="text-green-300">
-                        &quot;Building amazing things on the web&quot;
+                      <span className="text-fuchsia-400">role</span>
+                      <span className="text-slate-200">: </span>
+                      <span className="text-emerald-300 [text-shadow:0_0_10px_rgba(110,231,183,0.28)]">
+                        &apos;Full Stack Developer&apos;
                       </span>
-                      {"\n}"}
+                      <span className="text-slate-200">,</span>
+                      {"\n  "}
+                      <span className="text-fuchsia-400">passion</span>
+                      <span className="text-slate-200">: </span>
+                      <span className="text-emerald-300 [text-shadow:0_0_10px_rgba(110,231,183,0.28)]">
+                        &apos;Building amazing things on{"\n  "}the web&apos;
+                      </span>
+                      {"\n"}
+                      <span className="text-slate-100">{"}"}</span>
                     </code>
                   </pre>
-                </GlassSurface>
+                </figure>
               </HeroImageReveal>
             </div>
           </div>

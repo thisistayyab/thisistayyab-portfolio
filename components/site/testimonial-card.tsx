@@ -2,8 +2,7 @@ import { MessageSquareQuote, Star } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 
-import { GlassSurface } from "@/components/site/glass-surface"
-import { contentCardClassName } from "@/components/site/site-styles"
+import { experienceCardClassName, statIconClassName } from "@/components/site/site-styles"
 import { cn } from "@/lib/utils"
 
 export type HomeTestimonial = {
@@ -25,7 +24,7 @@ function StarRating({ rating }: { rating: number }) {
           className={cn(
             "size-4",
             i < rating
-              ? "fill-amber-400 text-amber-400"
+              ? "fill-amber-400 text-amber-400 drop-shadow-[0_0_6px_rgba(251,191,36,0.4)]"
               : "fill-transparent text-white/15",
           )}
           aria-hidden="true"
@@ -46,7 +45,7 @@ function ClientAvatar({
 }) {
   if (image) {
     return (
-      <div className="relative size-20 shrink-0 overflow-hidden rounded-full ring-2 ring-white/15 sm:size-24">
+      <div className="relative size-20 shrink-0 overflow-hidden rounded-full ring-2 ring-violet-400/30 shadow-[0_0_24px_rgba(139,92,246,0.22)] sm:size-24">
         <Image
           src={image}
           alt={`${name}, ${role}`}
@@ -60,7 +59,7 @@ function ClientAvatar({
 
   return (
     <div
-      className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-800/90 text-slate-400 ring-2 ring-white/15 sm:size-24"
+      className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[rgba(12,18,44,0.92)] text-slate-400 ring-2 ring-violet-400/30 shadow-[0_0_24px_rgba(139,92,246,0.22)] sm:size-24"
       role="img"
       aria-label={`${name} profile avatar`}
     >
@@ -82,18 +81,15 @@ export function TestimonialCard({ item }: { item: HomeTestimonial }) {
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(260px,300px)] lg:gap-8">
-      <GlassSurface
-        rim="blue"
+      <div
         className={cn(
-          contentCardClassName,
-          "flex min-h-[260px] flex-col rounded-2xl border border-white/10 p-6 sm:p-8",
+          experienceCardClassName("blue"),
+          "flex min-h-[260px] flex-col p-6 sm:p-8",
         )}
       >
-        <MessageSquareQuote
-          className="size-10 text-blue-400/25"
-          strokeWidth={1.25}
-          aria-hidden="true"
-        />
+        <span className={cn(statIconClassName("blue"), "size-11 rounded-xl")} aria-hidden="true">
+          <MessageSquareQuote className="size-5" strokeWidth={1.75} />
+        </span>
         <figure className="mt-4 flex flex-1 flex-col">
           <blockquote className="flex-1">
             <p className="text-[clamp(1.05rem,2.8vw,1.3rem)] leading-[1.65] font-medium text-slate-100">
@@ -104,13 +100,12 @@ export function TestimonialCard({ item }: { item: HomeTestimonial }) {
             {item.name}, {item.role}
           </figcaption>
         </figure>
-      </GlassSurface>
+      </div>
 
-      <GlassSurface
-        rim="violet"
+      <div
         className={cn(
-          contentCardClassName,
-          "flex flex-col items-center rounded-2xl border border-white/10 p-6 text-center sm:p-7",
+          experienceCardClassName("violet"),
+          "flex flex-col items-center justify-center p-6 text-center sm:p-7",
         )}
       >
         <ClientAvatar name={item.name} role={item.role} image={item.image} />
@@ -136,7 +131,7 @@ export function TestimonialCard({ item }: { item: HomeTestimonial }) {
             )}
           </p>
         )}
-      </GlassSurface>
+      </div>
     </div>
   )
 }

@@ -221,7 +221,7 @@ function SkillRow({
           <div
             data-skill-bar
             data-target={item.proficiency}
-            className="relative h-full w-full origin-left rounded-full after:pointer-events-none after:absolute after:inset-x-0 after:top-0 after:h-[1px] after:bg-white/30"
+            className="relative h-full w-full origin-left rounded-full"
             style={{
               backgroundImage: palette.gradient,
               boxShadow: palette.glow,
