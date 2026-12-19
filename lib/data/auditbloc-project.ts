@@ -50,7 +50,7 @@ export const auditblocProject: PortfolioProject = {
 }
 
 export const auditblocPageTitle =
-  "AuditBloc — Web Accessibility & GDPR Scanner | Tayyab"
+  "AuditBloc: Web Accessibility & GDPR Scanner | Tayyab"
 
 export const auditblocPageDescription =
   "AuditBloc is a free web accessibility and compliance scanner built with Next.js, Playwright, and axe-core for WCAG 2.1 AA, GDPR cookie, and AI checks."

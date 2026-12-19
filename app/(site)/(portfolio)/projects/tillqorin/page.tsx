@@ -76,7 +76,7 @@ export const metadata: Metadata = buildPageMetadata({
   canonicalPath: "/projects/tillqorin",
   keywords: tillqorinSeoKeywords,
   openGraph: {
-    title: "Tillqorin POS — Commerce OS | Built by Tayyab",
+    title: "Tillqorin POS: Commerce OS | Built by Tayyab",
     description: tillqorinPageDescription,
   },
   ogImage: {
@@ -87,7 +87,7 @@ export const metadata: Metadata = buildPageMetadata({
     type: "image/jpeg",
   },
   twitter: {
-    title: "Tillqorin POS — Commerce OS Built by Tayyab",
+    title: "Tillqorin POS: Commerce OS Built by Tayyab",
     description: tillqorinPageDescription,
   },
 })
@@ -112,7 +112,7 @@ export default function TillqorinProjectPage() {
             "@type": "WebSite",
             "@id": `${SITE_URL}/#website`,
             url: SITE_URL,
-            name: "Tayyab — Full Stack Developer",
+            name: "Tayyab | Full Stack Developer",
           },
           about: { "@id": `${SITE_URL}/projects/tillqorin` },
           mainEntity: { "@id": `${SITE_URL}/projects/tillqorin` },
@@ -138,7 +138,7 @@ export default function TillqorinProjectPage() {
         </p>
 
         <h1 className="mt-3 text-[clamp(1.85rem,5vw,2.75rem)] font-bold tracking-tight text-white">
-          Tillqorin — POS &amp; Commerce OS for Retail
+          Tillqorin: POS &amp; Commerce OS for Retail
         </h1>
 
         <p className="mt-5 text-base leading-relaxed text-slate-400 sm:text-lg sm:leading-[1.85]">
@@ -243,14 +243,14 @@ export default function TillqorinProjectPage() {
         </div>
 
         <p className="mt-8 text-sm leading-relaxed text-slate-500">
-          Tillqorin is a full stack web application I architected, built, and shipped end to end —
+          Tillqorin is a full stack web application I architected, built, and shipped end to end,
           from the database schema and REST API to the retail dashboard and invoice printing system.
         </p>
 
         <div className="mt-12">
           <FaqSection
             headingId="tillqorin-faq-heading"
-            title="Tillqorin POS — Technical FAQ"
+            title="Tillqorin POS: Technical FAQ"
             description="Architecture and custom POS development questions."
             items={tillqorinFaq}
           />

@@ -76,7 +76,7 @@ export const metadata: Metadata = buildPageMetadata({
   canonicalPath: "/projects/taylance-crm",
   keywords: taylanceCrmSeoKeywords,
   openGraph: {
-    title: "Taylance CRM — Clients, Leads & Projects Platform | Built by Tayyab",
+    title: "Taylance CRM: Clients, Leads & Projects Platform | Built by Tayyab",
     description: taylanceCrmPageDescription,
   },
   ogImage: {
@@ -87,7 +87,7 @@ export const metadata: Metadata = buildPageMetadata({
     type: "image/webp",
   },
   twitter: {
-    title: "Taylance CRM — Built by Tayyab",
+    title: "Taylance CRM: Built by Tayyab",
     description: taylanceCrmPageDescription,
   },
 })
@@ -112,7 +112,7 @@ export default function TaylanceCrmProjectPage() {
             "@type": "WebSite",
             "@id": `${SITE_URL}/#website`,
             url: SITE_URL,
-            name: "Tayyab — Full Stack Developer",
+            name: "Tayyab | Full Stack Developer",
           },
           about: { "@id": `${SITE_URL}/projects/taylance-crm` },
           mainEntity: { "@id": `${SITE_URL}/projects/taylance-crm` },
@@ -138,7 +138,7 @@ export default function TaylanceCrmProjectPage() {
         </p>
 
         <h1 className="mt-3 text-[clamp(1.85rem,5vw,2.75rem)] font-bold tracking-tight text-white">
-          Taylance CRM — Clients, Leads &amp; Projects Dashboard
+          Taylance CRM: Clients, Leads &amp; Projects Dashboard
         </h1>
 
         <p className="mt-5 text-base leading-relaxed text-slate-400 sm:text-lg sm:leading-[1.85]">
@@ -262,7 +262,7 @@ export default function TaylanceCrmProjectPage() {
         <div className="mt-12">
           <FaqSection
             headingId="taylance-crm-faq-heading"
-            title="Taylance CRM — Technical FAQ"
+            title="Taylance CRM: Technical FAQ"
             description="Pipeline architecture, RBAC security, and custom B2B software development."
             items={taylanceCrmFaq}
           />

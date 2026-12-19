@@ -31,7 +31,7 @@ export type PortfolioProject = {
   ctaDisabledReason?: string
   /** Client or company name when it may be shown publicly. */
   client?: string
-  /** Shown on card — e.g. client project vs personal work. */
+  /** Shown on card, e.g. client project vs personal work. */
   roleLabel?: string
   /** True when built for a client (no formal contract / unnamed client). */
   isClientWork?: boolean
@@ -65,7 +65,7 @@ const PROJECT_CARD_IMAGE_SIZES =
 type ProjectCardProps = {
   project: PortfolioProject
   onLearnMore: (project: PortfolioProject) => void
-  /** LCP candidates — first row on projects grid. */
+  /** LCP candidates, first row on projects grid. */
   priority?: boolean
 }
 
@@ -158,7 +158,7 @@ export function ProjectCard({ project, onLearnMore, priority }: ProjectCardProps
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              title={`Open ${project.name} — opens in a new tab`}
+              title={`Open ${project.name}, opens in a new tab`}
               aria-label={`Open ${project.name} live site`}
               className={cn(ctaPrimaryClassName, "text-[0.88rem] px-5 py-3")}
               itemProp="url"
@@ -172,7 +172,7 @@ export function ProjectCard({ project, onLearnMore, priority }: ProjectCardProps
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              title={`View ${project.name} on GitHub — opens in a new tab`}
+              title={`View ${project.name} on GitHub, opens in a new tab`}
               aria-label={`Open ${project.name} GitHub repository`}
               className={cn(ctaSecondaryClassName, "text-[0.88rem] px-3.5 py-3 inline-flex items-center gap-1.5")}
             >
@@ -208,7 +208,7 @@ export function ProjectCard({ project, onLearnMore, priority }: ProjectCardProps
             <span
               title={
                 project.ctaDisabledReason ??
-                "Private client deployment under NDA — not publicly accessible."
+                "Private client deployment under NDA, not publicly accessible."
               }
               className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-400"
             >

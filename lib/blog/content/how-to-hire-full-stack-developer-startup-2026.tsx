@@ -4,8 +4,8 @@ export function HowToHireFullStackDeveloperStartup2026Body() {
   return (
     <>
       <p>
-        Hiring your first full stack developer — or bringing in an independent senior engineer to
-        ship a startup MVP — has changed more between 2023 and 2026 than in the previous decade. AI
+        Hiring your first full stack developer, or bringing in an independent senior engineer to
+        ship a startup MVP, has changed more between 2023 and 2026 than in the previous decade. AI
         coding assistants made it trivial for anyone to generate a polished-looking GitHub repository
         or pass a take-home CRUD assignment in an afternoon. At the same time, the gap between
         &quot;code that demos well on localhost&quot; and &quot;a production system that handles
@@ -96,7 +96,7 @@ export function HowToHireFullStackDeveloperStartup2026Body() {
       <p>
         Resumes and top-level badges help, but <strong>live deployed software</strong> cannot be
         faked. When reviewing a candidate&apos;s portfolio (<Link href="/projects">like mine</Link>),
-        do not just look at screenshots — open the live URLs and test four things:
+        do not just look at screenshots, open the live URLs and test four things:
       </p>
       <ol>
         <li>
@@ -182,7 +182,7 @@ export function HowToHireFullStackDeveloperStartup2026Body() {
       </ol>
 
       <h2 id="red-flags-and-how-to-structure-the-first-milestone">
-        5. Red Flags to Avoid — and How to Structure the First Milestone
+        5. Red Flags to Avoid, and How to Structure the First Milestone
       </h2>
       <p>Watch out for these four warning signs during scoping:</p>
       <ul>
@@ -210,30 +210,6 @@ export function HowToHireFullStackDeveloperStartup2026Body() {
         how cleanly they write code, and how well they communicate.
       </p>
 
-      <h2 id="faq">Frequently Asked Questions</h2>
-      <p>
-        <strong>
-          Should I hire a generalist or two specialists (frontend + backend) for an MVP?
-        </strong>
-        <br />
-        For an MVP, one strong full stack generalist is almost always faster and more
-        cost-effective. The coordination overhead of two specialists on a small codebase outweighs
-        the depth advantage until the product has validated traction.
-      </p>
-      <p>
-        <strong>How do I evaluate a developer if I am a non-technical founder?</strong>
-        <br />
-        Inspect live deployed URLs on your phone, test unglamorous flows like validation errors and
-        page refreshes, ask for a walkthrough of a past production bug, and start with a paid
-        one-to-two-week milestone before committing to a long contract.
-      </p>
-      <p>
-        <strong>Should I require TypeScript for a new startup codebase in 2026?</strong>
-        <br />
-        Yes. TypeScript catches data-shape mismatches at build time, makes refactoring safe when
-        product requirements shift, and is the standard across modern React, Next.js, and Node.js
-        teams.
-      </p>
 
       <p>
         Looking for a senior full stack developer to take your SaaS MVP, custom web application, or

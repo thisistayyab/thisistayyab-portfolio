@@ -214,7 +214,7 @@
   }
 }
 
-/* Site scrollbar — sleek obsidian rail with neon violet-to-cyan glass thumb */
+/* Site scrollbar, sleek obsidian rail with neon violet-to-cyan glass thumb */
 @supports not selector(::-webkit-scrollbar) {
   html {
     scrollbar-width: thin;
@@ -293,7 +293,7 @@
   background: #020106;
 }
 
-/* Glass rim borders — pseudo-element masks Tailwind can't express cleanly */
+/* Glass rim borders, pseudo-element masks Tailwind can't express cleanly */
 .glass-rim::before {
   content: "";
   position: absolute;
@@ -1954,7 +1954,7 @@ a.glass-rim-contact:hover::after {
   );
 }
 
-/* Let's Talk nav CTA — glow on hover (no lift; matches original portfolio) */
+/* Let's Talk nav CTA, glow on hover (no lift; matches original portfolio) */
 @keyframes tech-icon-float {
   0%,
   100% {

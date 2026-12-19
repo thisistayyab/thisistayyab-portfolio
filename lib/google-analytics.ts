@@ -1,4 +1,4 @@
-/** GA4 measurement ID — public, loaded client-side only when set. */
+/** GA4 measurement ID, public, loaded client-side only when set. */
 export const GA_MEASUREMENT_ID =
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() ?? ""
 

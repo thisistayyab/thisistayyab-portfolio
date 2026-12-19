@@ -7,7 +7,7 @@ export function HowIBuiltTillqorinPosCommerceOsBody() {
         Retail software has zero patience for clever UI that slows down a cashier. When three
         customers are standing at a counter, scanning four items, applying a discount, splitting
         tender between cash and card, and printing an 80mm thermal receipt has to take under ten
-        seconds — every single time, without a double-charged invoice or an out-of-sync stock count.
+        seconds, every single time, without a double-charged invoice or an out-of-sync stock count.
       </p>
       <p>
         <strong>Tillqorin POS</strong> (live at{" "}
@@ -41,7 +41,7 @@ export function HowIBuiltTillqorinPosCommerceOsBody() {
         </li>
         <li>
           <strong>Instant client-side keyboard and barcode responsiveness:</strong> USB and
-          Bluetooth barcode scanners act like rapid-fire keyboards — they type an 8-to-13-digit
+          Bluetooth barcode scanners act like rapid-fire keyboards, they type an 8-to-13-digit
           EAN/UPC code followed by <code>Enter</code> in under 40 milliseconds. Keeping the product
           catalog index warm in client memory inside a Vite SPA means adding a scanned SKU to the
           cart happens in a single synchronous render frame without waiting on a server round-trip.
@@ -75,7 +75,7 @@ export function HowIBuiltTillqorinPosCommerceOsBody() {
       </ol>
       <p>
         In production, network hiccups and concurrent registers will eventually fail between step 2
-        and step 3 — leaving you with a paid invoice whose stock was never deducted, or two
+        and step 3, leaving you with a paid invoice whose stock was never deducted, or two
         cashiers selling the last unit of a SKU at the exact same second.
       </p>
       <p>
@@ -302,27 +302,6 @@ $$;`}</code>
         locking, transactional checkout RPCs, and real-time stock synchronization across terminals.
       </p>
 
-      <h2 id="faq">Frequently Asked Questions</h2>
-      <p>
-        <strong>Why did you choose React + Vite over Next.js for Tillqorin POS?</strong>
-        <br />A POS register is an authenticated, long-lived single-page workspace behind a login
-        screen. It does not need public URL indexing, and a Vite SPA keeps the client bundle lean
-        and fast for barcode-scanner and keyboard-driven checkout workflows.
-      </p>
-      <p>
-        <strong>Why keep an Express API server when using Supabase?</strong>
-        <br />
-        Transactional multi-table checkouts, server-side invoice number sequences, and background
-        jobs like email receipts and CSV exports are cleaner to test, version, and secure in a
-        dedicated Node.js + Express layer than scattering logic across client calls.
-      </p>
-      <p>
-        <strong>How does thermal receipt printing work from a browser?</strong>
-        <br />
-        Tillqorin uses dedicated print stylesheets (<code>@media print</code>) sized to 80mm and
-        58mm thermal rolls with monospace alignment, zero margins, and page-break controls so
-        cashiers can print cleanly through the standard browser print dialog.
-      </p>
 
       <p>
         Explore the <Link href="/projects/tillqorin">full Tillqorin POS case study</Link> or try the

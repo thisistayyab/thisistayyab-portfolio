@@ -22,13 +22,13 @@ const deliveryGuarantees = [
     icon: ShieldCheck,
     title: "Verified Reviews, From Shipped Work",
     detail:
-      "Five-star reviews from projects built and shipped end to end, on Fiverr and Upwork contracts — real clients with real context, not a screenshot of a badge.",
+      "Five-star reviews from projects built and shipped end to end, on Fiverr and Upwork contracts, real clients with real context, not a screenshot of a badge.",
   },
   {
     icon: Code2,
     title: "Live Production Proof, Not Just Mockups",
     detail:
-      "Every flagship system in this portfolio — Tillqorin POS, AuditBloc, Taylance CRM, and Relay — runs in production with real APIs and databases.",
+      "Every flagship system in this portfolio, Tillqorin POS, AuditBloc, Taylance CRM, and Relay, runs in production with real APIs and databases.",
   },
   {
     icon: Zap,

@@ -42,7 +42,7 @@ export const relayProject: PortfolioProject = {
 }
 
 export const relayPageTitle =
-  "Relay — Real-Time Text & WebRTC P2P Transfer | Tayyab"
+  "Relay: Real-Time Text & WebRTC P2P Transfer | Tayyab"
 
 export const relayPageDescription =
   "Case study of Relay: a zero-login WebRTC peer-to-peer file transfer and live shared notepad web app built with React, Node.js, Express, and Socket.IO."

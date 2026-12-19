@@ -17,6 +17,62 @@ export const BLOG_AUTHOR: BlogAuthor = {
  */
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "competitive-programming-leetcode-journey-2027",
+    title: "1,150 LeetCode Problems Later: The Truth About Competitive Programming Before 2027",
+    excerpt:
+      "My 1,150-problem LeetCode journey in C++: what competitive programming really teaches, where it falls short, and how to prepare DSA for 2027.",
+    coverImage: "/images/blog/competitive-programming-leetcode-journey-2027.webp",
+    publishedAt: "2026-12-19T09:00:00Z",
+    updatedAt: "2026-12-19T09:00:00Z",
+    readTimeMinutes: 15,
+    seoTitle: "Competitive Programming & 1,150 LeetCode Problems (2027)",
+    seoDescription:
+      "My 1,150-problem LeetCode journey: what competitive programming really teaches, where it falls short, and how to prepare DSA for 2027.",
+    seoKeywords: [
+      "competitive programming",
+      "LeetCode journey",
+      "1,150 LeetCode problems",
+      "DSA in 2027",
+      "data structures and algorithms",
+      "LeetCode in C++",
+      "how to practice LeetCode",
+      "technical interview preparation 2027",
+    ],
+    tags: ["Competitive Programming", "Career & Learning"],
+    faq: [
+      {
+        question: "How many LeetCode problems are enough?",
+        answer:
+          "Enough for what? For most standard interview loops, 150 to 250 problems across the core patterns is plenty, if you can solve them again without looking. The total matters less than you think. I have seen people with 800 solved problems freeze in an interview, and people with 200 do fine. Pick problems that teach a pattern, then revisit them.",
+      },
+      {
+        question: "Is C++ better than Python or JavaScript for LeetCode?",
+        answer:
+          "No language is best for everyone. I used C++ because it is fast and the STL keeps my data-structure skills sharp. Python is quicker to write. JavaScript fits web work. Pick one for practice and stay with it. Keep a second language fluent for your day job.",
+      },
+      {
+        question: "Does LeetCode help with real jobs?",
+        answer:
+          "It helps with part of the job: breaking a problem down, spotting edge cases, and talking about time and memory cost. It does not teach APIs, databases, code review, or working with a team. You learn those from projects and real users.",
+      },
+      {
+        question: "Will AI replace DSA interviews by 2027?",
+        answer:
+          "I do not expect DSA interviews to vanish by 2027. Some companies now add AI-assisted rounds and practical tasks. Many still ask classic algorithm questions. Prepare for both: solid basics and real work you can show.",
+      },
+      {
+        question: "How long does interview preparation take?",
+        answer:
+          "With 45 to 60 minutes a day, three to six months is a realistic window to get comfortable with common patterns. Start early and you get time for mock interviews and a second pass over weak topics.",
+      },
+      {
+        question: "How do I avoid burnout and rating anxiety?",
+        answer:
+          "Keep the goal small: one pattern a week, one contest, one honest review. Ratings move up and down for many reasons, so do not treat one contest as a verdict on your skill. Take rest days. Compare what you knew last month with what you know now.",
+      },
+    ],
+  },
+  {
     slug: "ada-title-ii-web-accessibility-deadline-2027",
     title: "ADA Title II Web Accessibility: The Deadline Moved to April 2027",
     excerpt:
@@ -46,7 +102,7 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
       {
         question: "Does ADA Title II apply to private businesses?",
         answer:
-          "Directly, no — Title II covers state and local governments. Private businesses are covered by Title III, unless they build or operate web content or mobile apps under contract with a state or local government, in which case the Title II standard flows through the procurement contract.",
+          "Directly, no: Title II covers state and local governments. Private businesses are covered by Title III, unless they build or operate web content or mobile apps under contract with a state or local government, in which case the Title II standard flows through the procurement contract.",
       },
       {
         question: "Why WCAG 2.1 AA and not WCAG 2.2?",
@@ -64,13 +120,13 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     slug: "ai-overviews-cut-clicks-what-small-sites-should-publish-instead",
     title: "AI Overviews Cut Clicks 58%: What Small Sites Should Publish Instead",
     excerpt:
-      "The 2026 data on AI Overviews, llms.txt, and AI referral traffic — and why shipping interactive tools and engineering case studies beats generic blog posts.",
+      "The 2026 data on AI Overviews, llms.txt, and AI referral traffic, and why shipping interactive tools and engineering case studies beats generic blog posts.",
     coverImage:
       "/images/blog/ai-overviews-cut-clicks-what-small-sites-should-publish-instead.webp",
     publishedAt: "2026-10-25T08:15:00Z",
     updatedAt: "2026-10-25T08:15:00Z",
     readTimeMinutes: 13,
-    seoTitle: "AI Overviews Cut Clicks 58% — What to Publish Instead",
+    seoTitle: "AI Overviews Cut Clicks 58%: What to Publish Instead",
     seoDescription:
       "AI Overviews cut clicks 58% at position one. What Ahrefs and Similarweb data show, and why shipping interactive tools and deep case studies wins in 2026.",
     seoKeywords: [
@@ -87,7 +143,7 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
       {
         question: "How much do AI Overviews reduce click-through rate?",
         answer:
-          "Across 300,000 informational keywords studied by Ahrefs, the average position-one organic click-through rate dropped from 3.9% on queries without an AI Overview to 1.6% on queries with one — a 58% reduction.",
+          "Across 300,000 informational keywords studied by Ahrefs, the average position-one organic click-through rate dropped from 3.9% on queries without an AI Overview to 1.6% on queries with one, a 58% reduction.",
       },
       {
         question: "Does llms.txt improve rankings in ChatGPT or Perplexity?",
@@ -112,7 +168,7 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     readTimeMinutes: 18,
     seoTitle: "How to Hire a Full Stack Developer for Your Startup (2026)",
     seoDescription:
-      "Learn how startups should hire a full stack developer in 2026 — stacks, portfolios, red flags, budgets, and the questions that reveal real engineering skill.",
+      "Learn how startups should hire a full stack developer in 2026 - stacks, portfolios, red flags, budgets, and the questions that reveal real engineering skill.",
     seoKeywords: [
       "hire full stack developer",
       "hire developer for startup",
@@ -142,16 +198,16 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
   },
   {
     slug: "how-i-built-tillqorin-pos-commerce-os",
-    title: "Case Study: Building Tillqorin POS — a Web Commerce OS for Retail",
+    title: "Case Study: Building Tillqorin POS, a Web Commerce OS for Retail",
     excerpt:
-      "How Tillqorin POS was built: React + Vite frontend, Express API, Supabase database — covering inventory, invoicing, thermal receipt printing, and offline-tolerant retail UIs.",
+      "How Tillqorin POS was built: React + Vite frontend, Express API, Supabase database, covering inventory, invoicing, thermal receipt printing, and offline-tolerant retail UIs.",
     coverImage: "/images/blog/how-i-built-tillqorin-pos-commerce-os.webp",
     publishedAt: "2026-04-07T13:30:00Z",
     updatedAt: "2026-10-18T06:24:21Z",
     readTimeMinutes: 13,
-    seoTitle: "How I Built Tillqorin POS — Web Commerce OS Case Study",
+    seoTitle: "How I Built Tillqorin POS: Web Commerce OS Case Study",
     seoDescription:
-      "Case study: building Tillqorin POS with React, Vite, Express, and Supabase — transactions, inventory integrity, thermal receipt printing, and real analytics.",
+      "Case study: building Tillqorin POS with React, Vite, Express, and Supabase, transactions, inventory integrity, thermal receipt printing, and real analytics.",
     seoKeywords: [
       "Tillqorin POS",
       "POS system case study",
@@ -189,7 +245,7 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     publishedAt: "2026-03-18T10:05:00Z",
     updatedAt: "2026-10-18T06:24:21Z",
     readTimeMinutes: 13,
-    seoTitle: "Automated Accessibility Testing — axe-core & Playwright",
+    seoTitle: "Automated Accessibility Testing: axe-core & Playwright",
     seoDescription:
       "Automate WCAG audits with Playwright and axe-core: setup, multi-state scanning, cookie banner checks, CI integration, and manual test limits.",
     seoKeywords: [
@@ -224,7 +280,7 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     slug: "webrtc-peer-to-peer-file-transfer-tutorial",
     title: "WebRTC Peer-to-Peer File Transfer: How to Build It (Relay Case Study)",
     excerpt:
-      "Build browser-to-browser file transfer with WebRTC data channels — signaling explained, chunking large files, why no server sees the data, and privacy-by-design architecture.",
+      "Build browser-to-browser file transfer with WebRTC data channels, signaling explained, chunking large files, why no server sees the data, and privacy-by-design architecture.",
     coverImage: "/images/blog/webrtc-peer-to-peer-file-transfer-tutorial.webp",
     publishedAt: "2026-02-09T15:40:00Z",
     updatedAt: "2026-10-18T06:24:21Z",
@@ -264,12 +320,12 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     slug: "core-web-vitals-optimization-nextjs-guide",
     title: "Core Web Vitals & Technical SEO for Next.js: The Complete Guide",
     excerpt:
-      "Fixing LCP, INP, and CLS in Next.js — plus the technical SEO checklist that goes with them: canonicals, structured data, sitemaps, hreflang, and migrations.",
+      "Fixing LCP, INP, and CLS in Next.js, plus the technical SEO checklist that goes with them: canonicals, structured data, sitemaps, hreflang, and migrations.",
     coverImage: "/images/blog/core-web-vitals-optimization-nextjs-guide.webp",
     publishedAt: "2026-01-14T09:25:00Z",
     updatedAt: "2026-10-25T08:20:00Z",
     readTimeMinutes: 25,
-    seoTitle: "Core Web Vitals & Technical SEO for Next.js — Full Guide",
+    seoTitle: "Core Web Vitals & Technical SEO for Next.js: Full Guide",
     seoDescription:
       "Practical Core Web Vitals fixes for Next.js and the technical SEO checklist that ships with them: LCP, INP, CLS, canonicals, JSON-LD, and sitemaps.",
     seoKeywords: [

@@ -10,13 +10,13 @@ export function AutomatedAccessibilityTestingAxeCorePlaywrightBody() {
         background, a form input whose visual label is a <code>&lt;div&gt;</code> three nodes away
         instead of a <code>&lt;label&gt;</code>, or a modal that trapped focus inside a closed
         overlay. None of those require a human accessibility
-        specialist to spot — they are deterministic DOM and computed-style facts that a headless
+        specialist to spot, they are deterministic DOM and computed-style facts that a headless
         browser can check in two seconds on every pull request.
       </p>
       <p>
-        When I built <Link href="/projects/auditbloc">AuditBloc</Link> — a web accessibility and
+        When I built <Link href="/projects/auditbloc">AuditBloc</Link>, a web accessibility and
         compliance scanner that evaluates live URLs for WCAG 2.1 Level A/AA violations, GDPR cookie
-        behaviors, and AI disclosure signals — the core scanning engine was built on{" "}
+        behaviors, and AI disclosure signals, the core scanning engine was built on{" "}
         <strong>Playwright</strong> and Deque&apos;s <strong>axe-core</strong>. This guide walks
         through how to wire that same stack into your own test suite, how to scan interactive UI
         states that naive URL crawlers miss, what automated tools genuinely cannot catch, and how we
@@ -30,11 +30,11 @@ export function AutomatedAccessibilityTestingAxeCorePlaywrightBody() {
         Let&apos;s start with an honest number, because the accessibility tooling market is full of
         dishonest ones. Deque&apos;s own research on millions of axe-core scans shows that{" "}
         <strong>
-          automated testing catches roughly 30–40% of WCAG success criteria by count, and up to ~50%
+          automated testing catches roughly 30-40% of WCAG success criteria by count, and up to ~50%
           of actual issue volume
         </strong>{" "}
-        found in real-world audits (because the rules automation <em>can</em> check — contrast,
-        missing labels, missing alt text, invalid ARIA — happen to be the mistakes developers repeat
+        found in real-world audits (because the rules automation <em>can</em> check, contrast,
+        missing labels, missing alt text, invalid ARIA, happen to be the mistakes developers repeat
         hundreds of times per site).
       </p>
       <p>Why can&apos;t automation catch 100%? Because WCAG criteria fall into three buckets:</p>
@@ -146,7 +146,7 @@ for (const route of PUBLIC_ROUTES) {
         If you only run <code>new AxeBuilder(&#123; page &#125;).analyze()</code> immediately after{" "}
         <code>page.goto()</code>, you have only tested the resting state of the page. Your mobile
         navigation drawer, search modal, dropdown menus, and form validation error messages are not
-        even in the DOM yet — or they have <code>display: none</code> /{" "}
+        even in the DOM yet, or they have <code>display: none</code> /{" "}
         <code>aria-hidden=&quot;true&quot;</code>, which tells <code>axe-core</code> to skip them.
       </p>
       <p>
@@ -186,7 +186,7 @@ for (const route of PUBLIC_ROUTES) {
         Look at what that 30-line test verifies: not only does it run <code>axe-core</code> against
         the open dialog and the error-state form (catching low-contrast red error text or missing{" "}
         <code>aria-describedby</code> links), it also asserts <strong>WCAG 2.1.2 / 2.4.3</strong>{" "}
-        keyboard behavior — pressing <code>Escape</code> closes the dialog and returns focus to the
+        keyboard behavior, pressing <code>Escape</code> closes the dialog and returns focus to the
         button that opened it.
       </p>
 
@@ -234,7 +234,7 @@ for (const route of PUBLIC_ROUTES) {
           </strong>{" "}
           Jumping from <code>&lt;h1&gt;</code> straight to <code>&lt;h3&gt;</code> or{" "}
           <code>&lt;h4&gt;</code> because you wanted a smaller font size. In Tailwind, heading level
-          and visual size are completely decoupled — use the semantically correct{" "}
+          and visual size are completely decoupled, use the semantically correct{" "}
           <code>&lt;h2&gt;</code> and style it with <code>text-sm font-semibold</code> if the design
           calls for a compact subheading.
         </li>
@@ -314,28 +314,6 @@ jobs:
         </li>
       </ul>
 
-      <h2 id="faq">Frequently Asked Questions</h2>
-      <p>
-        <strong>What percentage of WCAG issues can axe-core catch automatically?</strong>
-        <br />
-        Roughly 30% to 40% of WCAG criteria by count, and up to 50% of common real-world violations
-        by volume. The remaining criteria require human judgment on reading order, alt-text
-        accuracy, and keyboard usability.
-      </p>
-      <p>
-        <strong>Does passing an automated axe-core scan make a website ADA compliant?</strong>
-        <br />
-        No. Passing an automated scan eliminates the machine-detectable violations that trigger most
-        demand letters, but full WCAG 2.1 AA compliance also requires manual keyboard and
-        screen-reader verification.
-      </p>
-      <p>
-        <strong>Why run axe-core inside Playwright instead of a static HTML checker?</strong>
-        <br />
-        Playwright renders the real page in a headless browser, executes client-side JavaScript,
-        computes actual CSS contrast ratios, and lets you open modals, drawers, and form error
-        states before running axe-core.
-      </p>
 
       <p>
         You can read the full <Link href="/projects/auditbloc">AuditBloc case study</Link> or try the

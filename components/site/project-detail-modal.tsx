@@ -148,7 +148,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 title="Request a free project scope to build a similar platform"
                 className={cn(ctaPrimaryClassName, "inline-flex text-[0.88rem] px-5 py-3")}
               >
-                Build a Similar Platform — Request Free Scope
+                Build a Similar Platform: Request Free Scope
               </Link>
             ) : (
               <a

@@ -1,7 +1,7 @@
 {
   "name": "tayyab-portfolio",
   "version": "1.0.0",
-  "description": "Production full stack developer portfolio & file-based engineering blog for Tayyab (thisistayyab.dev) — built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, and structured technical SEO.",
+  "description": "Production full stack developer portfolio & file-based engineering blog for Tayyab (thisistayyab.dev), built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, and structured technical SEO.",
   "private": true,
   "author": {
     "name": "Tayyab Aslam",

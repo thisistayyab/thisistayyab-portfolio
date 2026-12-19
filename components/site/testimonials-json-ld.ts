@@ -11,7 +11,7 @@ export function testimonialsListId(siteUrl: string, pagePath: string) {
 }
 
 /**
- * Client quotes as Quotation — not Review schema.
+ * Client quotes as Quotation, not Review schema.
  * Google rejects self-serving Review markup and does not support Person/Organization as itemReviewed.
  */
 export function buildTestimonialsItemListJsonLd(

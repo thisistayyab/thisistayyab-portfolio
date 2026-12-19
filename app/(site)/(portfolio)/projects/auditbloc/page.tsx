@@ -70,7 +70,7 @@ export const metadata: Metadata = buildPageMetadata({
   canonicalPath: "/projects/auditbloc",
   keywords: auditblocSeoKeywords,
   openGraph: {
-    title: "AuditBloc — Accessibility Scanner I Built",
+    title: "AuditBloc: Accessibility Scanner I Built",
     description: auditblocPageDescription,
   },
   ogImage: {
@@ -81,7 +81,7 @@ export const metadata: Metadata = buildPageMetadata({
     type: "image/jpeg",
   },
   twitter: {
-    title: "AuditBloc — Accessibility Scanner I Built",
+    title: "AuditBloc: Accessibility Scanner I Built",
     description: auditblocPageDescription,
   },
 })
@@ -106,7 +106,7 @@ export default function AuditblocProjectPage() {
             "@type": "WebSite",
             "@id": `${SITE_URL}/#website`,
             url: SITE_URL,
-            name: "Tayyab — Full Stack Developer",
+            name: "Tayyab | Full Stack Developer",
           },
           about: { "@id": `${SITE_URL}/projects/auditbloc` },
           mainEntity: { "@id": `${SITE_URL}/projects/auditbloc` },
@@ -132,7 +132,7 @@ export default function AuditblocProjectPage() {
         </p>
 
         <h1 className="mt-3 text-[clamp(1.85rem,5vw,2.75rem)] font-bold tracking-tight text-white">
-          AuditBloc — Web Accessibility Scanner
+          AuditBloc: Web Accessibility Scanner
         </h1>
 
         <p className="mt-5 text-base leading-relaxed text-slate-400 sm:text-lg sm:leading-[1.85]">
@@ -234,14 +234,14 @@ export default function AuditblocProjectPage() {
         </div>
 
         <p className="mt-8 text-sm leading-relaxed text-slate-500">
-          AuditBloc is a full stack web application I built and maintain — from the Playwright
+          AuditBloc is a full stack web application I built and maintain, from the Playwright
           scanning engine to the user interface and all the educational content.
         </p>
 
         <div className="mt-12">
           <FaqSection
             headingId="auditbloc-faq-heading"
-            title="AuditBloc — Accessibility & Compliance FAQ"
+            title="AuditBloc: Accessibility & Compliance FAQ"
             description="How automated WCAG scanning works and how I help teams reach compliance."
             items={auditblocFaq}
           />

@@ -9,7 +9,7 @@ export function buildBlogIndexJsonLd(posts: BlogPostSummary[], description: stri
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "@id": `${SITE_URL}${BLOG_INDEX_PATH}#webpage`,
-    name: "Blog | Tayyab — Full Stack Development Articles",
+    name: "Blog | Tayyab | Full Stack Development Articles",
     description,
     url: `${SITE_URL}${BLOG_INDEX_PATH}`,
     isPartOf: { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_BRAND, url: `${SITE_URL}/` },

@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils"
 export const dynamic = "force-static"
 
 const projectsPageIntro =
-  "Explore production SaaS platforms, real-time web applications, and private client systems architected and built by Tayyab — a Full Stack Developer specializing in React, Next.js, TypeScript, Node.js, and PostgreSQL. Featured work includes Tillqorin POS (Commerce OS), AuditBloc (automated accessibility & compliance scanner), Taylance CRM (B2B pipeline & delivery workspace), and Relay (real-time WebRTC P2P file transfer)."
+  "Explore production SaaS platforms, real-time web applications, and private client systems architected and built by Tayyab, a Full Stack Developer specializing in React, Next.js, TypeScript, Node.js, and PostgreSQL. Featured work includes Tillqorin POS (Commerce OS), AuditBloc (automated accessibility & compliance scanner), Taylance CRM (B2B pipeline & delivery workspace), and Relay (real-time WebRTC P2P file transfer)."
 
 const projectsKeywords = [
   ...relaySeoKeywords,
@@ -75,7 +75,7 @@ const portfolioProjects: PortfolioProject[] = [
     ],
     ctaLabel: "Private Client App",
     ctaDisabled: true,
-    ctaDisabledReason: "Private client deployment under NDA — not publicly accessible.",
+    ctaDisabledReason: "Private client deployment under NDA, not publicly accessible.",
   },
   {
     id: 7,
@@ -98,7 +98,7 @@ const portfolioProjects: PortfolioProject[] = [
     ],
     ctaLabel: "Private Client App",
     ctaDisabled: true,
-    ctaDisabledReason: "Private client deployment under NDA — not publicly accessible.",
+    ctaDisabledReason: "Private client deployment under NDA, not publicly accessible.",
   },
   {
     id: 8,
@@ -121,7 +121,7 @@ const portfolioProjects: PortfolioProject[] = [
     ],
     ctaLabel: "Private Client App",
     ctaDisabled: true,
-    ctaDisabledReason: "Private client deployment under NDA — not publicly accessible.",
+    ctaDisabledReason: "Private client deployment under NDA, not publicly accessible.",
   },
 ]
 
@@ -129,7 +129,7 @@ const projectsFaq = [
   {
     question: "What kind of projects are featured in this portfolio?",
     answer:
-      "Every project listed here is a real production software product or private client system — including multi-tenant SaaS platforms, retail POS & billing software (Tillqorin POS), automated browser compliance scanners (AuditBloc), B2B CRM workspaces (Taylance CRM), and WebRTC real-time apps (Relay). Each flagship product includes a full engineering case study.",
+      "Every project listed here is a real production software product or private client system, including multi-tenant SaaS platforms, retail POS & billing software (Tillqorin POS), automated browser compliance scanners (AuditBloc), B2B CRM workspaces (Taylance CRM), and WebRTC real-time apps (Relay). Each flagship product includes a full engineering case study.",
   },
   {
     question: "What technologies do you use across these production builds?",
@@ -234,7 +234,7 @@ export const metadata: Metadata = buildPageMetadata({
   },
   ogImage: {
     url: `${SITE_URL}/images/og.jpg`,
-    alt: "Tayyab — Full Stack Developer Portfolio",
+    alt: "Tayyab | Full Stack Developer Portfolio",
     width: 1200,
     height: 630,
     type: "image/jpeg",
@@ -269,7 +269,7 @@ export default function ProjectsPage() {
           name: "Tayyab Web Development Projects",
           description: projectsPageIntro,
           url: `${SITE_URL}/projects`,
-          isPartOf: { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: "Tayyab — Full Stack Developer" },
+          isPartOf: { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: "Tayyab | Full Stack Developer" },
           about: {
             "@type": "Person",
             "@id": `${SITE_URL}/about`,
@@ -369,11 +369,11 @@ export default function ProjectsPage() {
                 id="engineering-depth-heading"
                 className="text-xl font-bold tracking-tight text-white sm:text-2xl"
               >
-                1,150+ LeetCode Challenges Solved in C++ — Applied to Production Architecture
+                1,150+ LeetCode Challenges Solved in C++, Applied to Production Architecture
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-300/90 sm:text-base">
                 Every SaaS platform, database schema, and real-time API above is backed by rigorous
-                data structures and algorithmic problem-solving — ensuring low-latency queries,
+                data structures and algorithmic problem-solving, ensuring low-latency queries,
                 predictable memory usage, and clean edge-case handling in production.
               </p>
             </div>

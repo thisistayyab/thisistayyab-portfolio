@@ -25,7 +25,7 @@ export type TechStackItem = {
   icon?: string
   /** Vector icon key rendered via react-icons / lucide-react when no image file is used */
   iconKey?: TechStackIconKey
-  /** Self-assessed proficiency 0–100 */
+  /** Self-assessed proficiency 0-100 */
   proficiency: number
 }
 

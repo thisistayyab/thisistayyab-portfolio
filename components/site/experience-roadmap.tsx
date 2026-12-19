@@ -337,7 +337,7 @@ type ExperienceRoadmapProps = {
 
 export function ExperienceRoadmap({
   milestones,
-  listLabel = "Career roadmap — newest to oldest",
+  listLabel = "Career roadmap, newest to oldest",
 }: ExperienceRoadmapProps) {
   return (
     <ol className="relative mx-auto max-w-3xl list-none md:max-w-none" aria-label={listLabel}>
@@ -527,7 +527,7 @@ export function ExperienceHomePreview({
           </h2>
           <div className="mx-auto mt-6 mb-6 h-px w-12 bg-white/15" aria-hidden="true" />
           <p className="text-base leading-relaxed text-slate-400 sm:text-[1.05rem] sm:leading-[1.85]">
-            Where I work today — freelance and contract full stack delivery for global clients,
+            Where I work today, freelance and contract full stack delivery for global clients,
             plus production web products shipped end to end.
           </p>
         </div>
@@ -631,7 +631,7 @@ export function buildExperienceWebPageJsonLd(
     name: pageTitle,
     description: pageDescription,
     url: `${siteUrl}/experience`,
-    isPartOf: { "@type": "WebSite", "@id": `${siteUrl}/#website`, url: `${siteUrl}/`, name: "Tayyab — Full Stack Developer" },
+    isPartOf: { "@type": "WebSite", "@id": `${siteUrl}/#website`, url: `${siteUrl}/`, name: "Tayyab | Full Stack Developer" },
     about: {
       "@type": "Person",
       "@id": `${siteUrl}/about`,

@@ -30,7 +30,7 @@ export const tillqorinProject: PortfolioProject = {
   image: "/images/projects/tillqorin.webp",
   imageAlt:
     "Tillqorin Commerce OS retail dashboard on a POS monitor with receipt printer and card terminal, built by full stack developer Tayyab",
-  imageTitle: "Tillqorin — commerce OS for retail",
+  imageTitle: "Tillqorin: commerce OS for retail",
   link: TILLQORIN_MARKETING_URL,
   appUrl: TILLQORIN_APP_URL,
   detailPath: "/projects/tillqorin",
@@ -38,7 +38,7 @@ export const tillqorinProject: PortfolioProject = {
   applicationCategory: "BusinessApplication",
   seoKeywords: tillqorinSeoKeywords,
   description:
-    "Tillqorin is a web-based POS, invoicing, and inventory management platform I built end to end — sales orders, purchases, accounts, sales analytics, and thermal receipt printing. I led full-stack development with React, Vite, Express.js, and Supabase. Live app at pos.taylancetech.com.",
+    "Tillqorin is a web-based POS, invoicing, and inventory management platform I built end to end, sales orders, purchases, accounts, sales analytics, and thermal receipt printing. I led full-stack development with React, Vite, Express.js, and Supabase. Live app at pos.taylancetech.com.",
   tags: [
     { label: "Full-stack product", variant: "feature" },
     { label: "React", variant: "tech" },
@@ -50,7 +50,7 @@ export const tillqorinProject: PortfolioProject = {
 }
 
 export const tillqorinPageTitle =
-  "Tillqorin POS — Commerce OS Built by Tayyab"
+  "Tillqorin POS: Commerce OS Built by Tayyab"
 
 export const tillqorinPageDescription =
-  "Tillqorin is a web POS and billing platform I built — sales, inventory, accounts, analytics, and thermal receipts. React, Vite, Express.js, Supabase."
+  "Tillqorin is a web POS and billing platform I built, sales, inventory, accounts, analytics, and thermal receipts. React, Vite, Express.js, Supabase."

@@ -30,16 +30,16 @@ import { SITE_URL } from "@/lib/site"
 
 export const dynamic = "force-static"
 
-/** Visible hero copy — keep distinct from the h1 to avoid repetition. */
+/** Visible hero copy, keep distinct from the h1 to avoid repetition. */
 const pageLead =
-  "I deliver full stack software for teams that need production-grade systems: SaaS products, client platforms, internal tools, APIs, and AI automation — scoped clearly, communicated openly, and engineered for real-world use."
+  "I deliver full stack software for teams that need production-grade systems: SaaS products, client platforms, internal tools, APIs, and AI automation, scoped clearly, communicated openly, and engineered for real-world use."
 
 const pageStackNote =
-  "Typical stack: React, Next.js, Node.js, and PostgreSQL — plus LLM integrations, workflow automation, Supabase, REST APIs, cloud deployment, and WordPress when it fits the product."
+  "Typical stack: React, Next.js, Node.js, and PostgreSQL, plus LLM integrations, workflow automation, Supabase, REST APIs, cloud deployment, and WordPress when it fits the product."
 
-/** Metadata and JSON-LD — factual, not duplicated word-for-word in the hero. */
+/** Metadata and JSON-LD, factual, not duplicated word-for-word in the hero. */
 const pageMetaDescription =
-  "Full stack developer Tayyab — SaaS, web apps, Node.js APIs, PostgreSQL, AI automation, and technical SEO for startups and product teams."
+  "Full stack developer Tayyab: SaaS, web apps, Node.js APIs, PostgreSQL, AI automation, and technical SEO for startups and product teams."
 
 const servicesKeywords = [
   "hire full stack developer",
@@ -60,7 +60,7 @@ export const portfolioServices: PortfolioService[] = [
     title: "Full stack product development",
     tagline: "SaaS, dashboards, platforms",
     description:
-      "End-to-end software: React or Next.js interfaces, Node.js services, and PostgreSQL data layers — designed for active users and long-term product growth.",
+      "End-to-end software: React or Next.js interfaces, Node.js services, and PostgreSQL data layers, designed for active users and long-term product growth.",
     features: [
       "Product MVPs and SaaS dashboards",
       "Server components and App Router (Next.js)",
@@ -75,7 +75,7 @@ export const portfolioServices: PortfolioService[] = [
     title: "AI automation & integrations",
     tagline: "Workflows, agents, LLM APIs",
     description:
-      "Practical AI inside your product: automated workflows, LLM-backed features, and integrations that save time — wired into your Node.js services and existing data.",
+      "Practical AI inside your product: automated workflows, LLM-backed features, and integrations that save time, wired into your Node.js services and existing data.",
     features: [
       "OpenAI and Anthropic API integration",
       "Background jobs and webhook pipelines",
@@ -211,12 +211,12 @@ const servicesFaq = [
   {
     question: "Do you handle SEO for new sites?",
     answer:
-      "Technical SEO is part of how I build: semantic structure, metadata, sitemaps, performance, and structured data that reflects what is actually on the page — not hidden keyword blocks.",
+      "Technical SEO is part of how I build: semantic structure, metadata, sitemaps, performance, and structured data that reflects what is actually on the page, not hidden keyword blocks.",
   },
 ] as const
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Services | Full Stack Developer — Tayyab",
+  title: "Services | Full Stack Developer | Tayyab",
   description: pageMetaDescription,
   canonicalPath: "/services",
   keywords: servicesKeywords,

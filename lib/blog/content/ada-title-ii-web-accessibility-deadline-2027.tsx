@@ -6,7 +6,7 @@ export function AdaTitleIiWebAccessibilityDeadline2027Body() {
       <p>
         Four days before the original compliance date, the Department of Justice moved the
         goalposts. On April 20, 2026, the Attorney General signed an interim final rule pushing the{" "}
-        <strong>ADA Title II web and mobile app accessibility deadline</strong> back by one year —
+        <strong>ADA Title II web and mobile app accessibility deadline</strong> back by one year,
         to <strong>April 26, 2027</strong> for larger public entities and{" "}
         <strong>April 26, 2028</strong> for smaller ones. The technical standard (WCAG 2.1 Level
         AA) did not change. The five narrow exceptions did not change. What changed is the clock,
@@ -14,7 +14,7 @@ export function AdaTitleIiWebAccessibilityDeadline2027Body() {
         the rule would be watered down, the next twelve months are the entire window.
       </p>
 
-      <h2 id="what-changed-and-what-did-not">What Changed on April 20, 2026 — and What Did Not</h2>
+      <h2 id="what-changed-and-what-did-not">What Changed on April 20, 2026 - and What Did Not</h2>
       <p>
         The original final rule, published in the Federal Register on April 24, 2024 under{" "}
         <code>28 CFR Part 35</code>, gave state and local governments two years (or three, for
@@ -86,7 +86,7 @@ export function AdaTitleIiWebAccessibilityDeadline2027Body() {
       <h2 id="who-is-covered">Who Is Actually Covered (Including Private Vendors)</h2>
       <p>
         ADA Title II applies directly to state and local government entities: state agencies,
-        cities, counties, townships, public K–12 school districts, public universities and
+        cities, counties, townships, public K-12 school districts, public universities and
         community colleges, municipal courts, public hospitals, public libraries, and regional
         transit authorities.
       </p>
@@ -101,7 +101,7 @@ export function AdaTitleIiWebAccessibilityDeadline2027Body() {
         <li>
           <strong>VPAT / ACR requirement:</strong> An Accessibility Conformance Report based on the
           ITI VPAT 2.5 template, filled out against actual WCAG 2.1 Level A and Level AA success
-          criteria — not a one-page marketing statement.
+          criteria, not a one-page marketing statement.
         </li>
         <li>
           <strong>Remediation SLA:</strong> Contract language requiring critical accessibility
@@ -122,16 +122,16 @@ export function AdaTitleIiWebAccessibilityDeadline2027Body() {
         remain governed by <strong>ADA Title III</strong> and state laws such as California&apos;s
         Unruh Civil Rights Act and New York State Human Rights Law. Over 4,000 federal and state
         ADA web lawsuits were filed in 2025 alone, and plaintiffs&apos; firms universally cite WCAG
-        2.1 AA — the exact standard codified in the Title II rule — as the benchmark for settlement
+        2.1 AA, the exact standard codified in the Title II rule, as the benchmark for settlement
         consent decrees.
       </p>
 
       <h2 id="what-wcag-21-aa-requires">What WCAG 2.1 Level AA Actually Requires in Code</h2>
       <p>
         WCAG 2.1 Level AA comprises <strong>50 success criteria</strong> (30 at Level A plus 20 at
-        Level AA). In real engineering audits — including scans I run through{" "}
+        Level AA). In real engineering audits, including scans I run through{" "}
         <Link href="/projects/auditbloc">AuditBloc</Link>, the WCAG and GDPR compliance scanner I
-        built — roughly 80% of failures cluster around eight concrete engineering mistakes:
+        built, roughly 80% of failures cluster around eight concrete engineering mistakes:
       </p>
       <ol>
         <li>
@@ -189,14 +189,14 @@ export function AdaTitleIiWebAccessibilityDeadline2027Body() {
         </li>
         <li>
           <strong>Untagged PDFs and missing video captions (WCAG 1.2.2, 1.2.5, 1.3.1):</strong> Under
-          Title II, active PDFs — forms, agendas, fee schedules, policy packets — must be properly
+          Title II, active PDFs, forms, agendas, fee schedules, policy packets, must be properly
           tagged with reading order, headings, table headers, and alt text, or replaced with
           accessible HTML pages. Pre-recorded video with audio requires synchronized captions, not
           unedited auto-captions.
         </li>
       </ol>
 
-      <h2 id="the-five-exceptions">The Five Exceptions — and Where Teams Misread Them</h2>
+      <h2 id="the-five-exceptions">The Five Exceptions, and Where Teams Misread Them</h2>
       <p>
         The DOJ rule includes five narrow exceptions in <code>28 CFR § 35.204</code> where content
         does not need to meet WCAG 2.1 AA unless an individual with a disability specifically
@@ -210,7 +210,7 @@ export function AdaTitleIiWebAccessibilityDeadline2027Body() {
         </li>
         <li>
           <strong>Preexisting conventional electronic documents:</strong> PDFs, Word documents,
-          spreadsheets, and presentations posted before the compliance date — <em>unless</em> they
+          spreadsheets, and presentations posted before the compliance date, <em>unless</em> they
           are currently used to apply for, gain access to, or participate in the public entity&apos;s
           services, programs, or activities. An old 2019 council budget PDF qualifies; a PDF building
           permit application used today does <strong>not</strong>.
@@ -267,7 +267,7 @@ export function AdaTitleIiWebAccessibilityDeadline2027Body() {
       </p>
       <ul>
         <li>
-          <strong>Quarter 1 (Months 1–3) — Inventory &amp; Automated Baseline:</strong> Crawl every
+          <strong>Quarter 1 (Months 1-3), Inventory &amp; Automated Baseline:</strong> Crawl every
           public domain, subdomain, authenticated portal, and PDF directory. Archive obsolete PDFs
           into a clearly labeled archive route so they qualify for the archived-content exception.
           Wire automated accessibility scanning into CI using{" "}
@@ -278,57 +278,26 @@ export function AdaTitleIiWebAccessibilityDeadline2027Body() {
           to surface every machine-detectable violation across key templates.
         </li>
         <li>
-          <strong>Quarter 2 (Months 4–6) — Design System &amp; Shared Components:</strong> Fix
+          <strong>Quarter 2 (Months 4-6), Design System &amp; Shared Components:</strong> Fix
           accessibility at the component layer first. Remediate your shared navigation header,
           mobile drawer, modal dialog, form input wrapper, select dropdown, date picker, and data
           table components. Fixing 15 shared React/Next.js primitives typically resolves 70%+ of
           page-level findings across the entire site.
         </li>
         <li>
-          <strong>Quarter 3 (Months 7–9) — Critical User Journeys &amp; PDF Replacement:</strong>{" "}
+          <strong>Quarter 3 (Months 7-9), Critical User Journeys &amp; PDF Replacement:</strong>{" "}
           Manually test your top 10 user flows (login, search, checkout/payment, form submission,
           appointment booking) using only a keyboard and a screen reader (NVDA on Windows or
           VoiceOver on macOS/iOS). Convert high-traffic fillable PDFs into accessible HTML forms.
         </li>
         <li>
-          <strong>Quarter 4 (Months 10–12) — VPAT Documentation &amp; Regression Gates:</strong>{" "}
+          <strong>Quarter 4 (Months 10-12), VPAT Documentation &amp; Regression Gates:</strong>{" "}
           Publish an Accessibility Statement with a direct feedback channel, prepare an updated VPAT
           2.5 Accessibility Conformance Report for procurement teams, and block pull requests in
           GitHub Actions when new critical or serious axe-core violations are introduced.
         </li>
       </ul>
 
-      <h2 id="faq">Frequently Asked Questions</h2>
-      <p>
-        <strong>Did the ADA Title II compliance deadline move?</strong>
-        <br />
-        Yes. On April 20, 2026, the Department of Justice issued an interim final rule moving the
-        compliance date for public entities with a population of 50,000 or more from April 24, 2026
-        to April 26, 2027. Entities under 50,000 and special district governments now have until
-        April 26, 2028.
-      </p>
-      <p>
-        <strong>Does ADA Title II apply to private businesses?</strong>
-        <br />
-        Directly, no — Title II covers state and local governments. Private businesses are covered
-        by Title III, unless they build or operate web content or mobile apps under contract with a
-        state or local government, in which case the Title II standard flows through the procurement
-        contract.
-      </p>
-      <p>
-        <strong>Why WCAG 2.1 AA and not WCAG 2.2?</strong>
-        <br />
-        The DOJ locked the technical standard to WCAG 2.1 Level AA when drafting the rule so
-        regulated entities had a fixed specification to build against. Meeting WCAG 2.2 AA
-        automatically satisfies WCAG 2.1 AA because 2.2 is backward-compatible.
-      </p>
-      <p>
-        <strong>Can an accessibility overlay widget make a site compliant?</strong>
-        <br />
-        No. Overlay widgets do not remediate underlying DOM structure, form labels, keyboard traps,
-        or PDF tags, and the FTC fined a major overlay vendor $1 million in 2025 for deceptive
-        compliance claims.
-      </p>
 
       <p>
         Need to audit or remediate a React, Next.js, or full stack web application for WCAG 2.1 AA

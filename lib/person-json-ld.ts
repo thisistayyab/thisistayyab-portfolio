@@ -30,7 +30,7 @@ export function buildPersonJsonLd(siteUrl: string, description: string = DEFAULT
     image: {
       "@type": "ImageObject",
       url: imageSeoUrl(PROFILE_IMAGE, siteUrl),
-      caption: "Tayyab — Full Stack Developer",
+      caption: "Tayyab | Full Stack Developer",
     },
     email: profileEmail,
     sameAs: [...profileSameAs],

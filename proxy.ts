@@ -31,7 +31,7 @@ export async function proxy(request: NextRequest) {
 
   const { pathname, searchParams } = request.nextUrl
 
-  /** Stale `?s=` search-box crawl from a previous version of the site — no search feature exists now. */
+  /** Stale `?s=` search-box crawl from a previous version of the site, no search feature exists now. */
   if (pathname === "/" && searchParams.has("s")) {
     return NextResponse.redirect(new URL("/", request.url), 308)
   }

@@ -52,7 +52,7 @@ import { MotionSection, PageHeaderItem, PageHeaderStagger } from "@/components/m
 import { cn } from "@/lib/utils"
 
 const aboutSubtitle =
-  "Full stack web developer specializing in React, Next.js, Node.js, and PostgreSQL — helping startups, SaaS companies, and growing businesses turn product ideas into fast, polished, maintainable software."
+  "Full stack web developer specializing in React, Next.js, Node.js, and PostgreSQL, helping startups, SaaS companies, and growing businesses turn product ideas into fast, polished, maintainable software."
 
 const aboutKeywords = [
   "Tayyab full stack developer",
@@ -91,21 +91,21 @@ const aboutExpertisePillars: {
     icon: Layers,
     title: "Frontend Engineering",
     description:
-      "Pixel-accurate React and Next.js interfaces with TypeScript, Tailwind CSS, and accessibility built in from the start — optimized for Core Web Vitals and conversion.",
+      "Pixel-accurate React and Next.js interfaces with TypeScript, Tailwind CSS, and accessibility built in from the start, optimized for Core Web Vitals and conversion.",
     rim: "violet",
   },
   {
     icon: Zap,
     title: "Backend & APIs",
     description:
-      "RESTful APIs with Node.js, Express, and FastAPI — structured for clarity, security, and scale — from authentication flows to third-party integrations.",
+      "RESTful APIs with Node.js, Express, and FastAPI, structured for clarity, security, and scale, from authentication flows to third-party integrations.",
     rim: "blue",
   },
   {
     icon: Database,
     title: "Data & Performance",
     description:
-      "PostgreSQL and MongoDB schema design, query tuning, and caching strategies that keep applications fast as data grows — informed by deep problem-solving practice.",
+      "PostgreSQL and MongoDB schema design, query tuning, and caching strategies that keep applications fast as data grows, informed by deep problem-solving practice.",
     rim: "purple",
   },
   {
@@ -175,28 +175,28 @@ const aboutPrinciples: {
     icon: Users,
     title: "Clear communication",
     description:
-      "Regular updates, honest timelines, and scope defined upfront — so you always know where the project stands and what comes next.",
+      "Regular updates, honest timelines, and scope defined upfront, so you always know where the project stands and what comes next.",
   },
   {
     step: "02",
     icon: Shield,
     title: "Quality by default",
     description:
-      "Typed code, tested critical paths, and patterns that make future changes safe — not shortcuts that create debt after launch.",
+      "Typed code, tested critical paths, and patterns that make future changes safe, not shortcuts that create debt after launch.",
   },
   {
     step: "03",
     icon: Brain,
     title: "Problem-first thinking",
     description:
-      "I focus on the business outcome first, then choose the right technical approach — whether that is a landing page, dashboard, or full platform.",
+      "I focus on the business outcome first, then choose the right technical approach, whether that is a landing page, dashboard, or full platform.",
   },
   {
     step: "04",
     icon: Rocket,
     title: "Ship and iterate",
     description:
-      "MVP to production with room to grow — architecture and code structured so new features land quickly without breaking what works.",
+      "MVP to production with room to grow, architecture and code structured so new features land quickly without breaking what works.",
   },
 ]
 
@@ -239,7 +239,7 @@ const aboutFaq = [
   {
     question: "What types of projects does Tayyab build as a full stack developer?",
     answer:
-      "Tayyab builds production web applications end to end — SaaS platforms, POS and commerce systems like Tillqorin POS, accessibility and compliance tools like AuditBloc, real-time collaboration apps like Relay, REST APIs, and client dashboards. He owns the full delivery cycle from architecture and database design to cloud deployment and technical SEO.",
+      "Tayyab builds production web applications end to end, SaaS platforms, POS and commerce systems like Tillqorin POS, accessibility and compliance tools like AuditBloc, real-time collaboration apps like Relay, REST APIs, and client dashboards. He owns the full delivery cycle from architecture and database design to cloud deployment and technical SEO.",
   },
   {
     question: "What technologies and tools does Tayyab work with on a daily basis?",
@@ -261,9 +261,9 @@ const aboutFaq = [
 export const dynamic = "force-static"
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About Tayyab — Full Stack Developer | React & Next.js",
+  title: "About Tayyab | Full Stack Developer | React & Next.js",
   description:
-    "Meet Tayyab — full stack web developer for startups and SaaS teams (React, Next.js, Node.js, PostgreSQL). 3+ years, 1,150+ LeetCode problems.",
+    "Meet Tayyab, full stack web developer for startups and SaaS teams (React, Next.js, Node.js, PostgreSQL). 3+ years, 1,150+ LeetCode problems.",
   canonicalPath: "/about",
   keywords: aboutKeywords,
   openGraph: {
@@ -351,7 +351,7 @@ export default function AboutPage() {
                 <p className="mt-4 max-w-2xl text-base leading-[1.85] text-slate-400">
                   I&apos;m Tayyab, a full stack web developer with 3+ years of hands-on experience
                   delivering production-ready applications for clients through agency contracts and
-                  direct engagements — building products with React and Node.js that ship on
+                  direct engagements, building products with React and Node.js that ship on
                   time, scale under real traffic, and stay maintainable for the long term.
                   My work spans responsive interfaces, robust REST APIs, PostgreSQL data layers,
                   and deployments engineered for real-world reliability.
@@ -360,7 +360,7 @@ export default function AboutPage() {
                 <p className="mt-4 max-w-2xl text-base leading-[1.85] text-slate-400">
                   What sets my approach apart is a balance of product thinking and engineering
                   depth. Having solved 1,150+ LeetCode problems, I bring strong algorithmic
-                  reasoning to debugging, database design, and performance optimization — so the
+                  reasoning to debugging, database design, and performance optimization, so the
                   software I ship is not only functional, but built to last.
                 </p>
 
@@ -395,7 +395,7 @@ export default function AboutPage() {
                   <OptimizedPicture
                     src={PROFILE_IMAGE}
                     alt="Professional portrait of Tayyab, full stack developer"
-                    title="Tayyab — Full Stack Developer"
+                    title="Tayyab | Full Stack Developer"
                     width={340}
                     height={420}
                     priority
@@ -466,8 +466,8 @@ export default function AboutPage() {
               What I bring to every project
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-400">
-              End-to-end full stack development — from user-facing interfaces to production
-              infrastructure — with a focus on performance, maintainability, and business impact.
+              End-to-end full stack development, from user-facing interfaces to production
+              infrastructure, with a focus on performance, maintainability, and business impact.
             </p>
           </div>
 
@@ -514,15 +514,15 @@ export default function AboutPage() {
             <div className="space-y-5">
               <p className="text-base leading-[1.85] text-slate-400 sm:text-[1.05rem]">
                 Over the past three years, I&apos;ve partnered with startup teams, product owners,
-                and agencies to deliver web applications across industries — from SaaS dashboards and
+                and agencies to deliver web applications across industries, from SaaS dashboards and
                 e-commerce flows to internal tools and client-facing portals. Every engagement has
                 reinforced one principle: great software is measured by how reliably it serves
                 users after launch.
               </p>
               <p className="text-base leading-[1.85] text-slate-400 sm:text-[1.05rem]">
-                Client feedback cites responsiveness, technical clarity, and on-time delivery —
+                Client feedback cites responsiveness, technical clarity, and on-time delivery,
                 the five-star review on this site came from a project delivered on a contract.
-                Beyond client work, I architect and ship my own full stack products —{" "}
+                Beyond client work, I architect and ship my own full stack products,{" "}
                 <Link
                   href="/projects/tillqorin"
                   className="font-medium text-slate-200 underline decoration-white/25 underline-offset-4 transition-colors hover:text-cyan-300"
@@ -550,13 +550,13 @@ export default function AboutPage() {
                 >
                   Taylance CRM
                 </Link>{" "}
-                — web, SaaS, AI automation,
+                web, SaaS, AI automation,
                 and UI/UX projects where code quality, thoughtful architecture, and long-term maintainability
                 come first.
               </p>
               <p className="text-base leading-[1.85] text-slate-400 sm:text-[1.05rem]">
                 Whether you need a senior developer for a greenfield build, help rescuing a legacy
-                codebase, or a reliable partner for ongoing feature work — I bring the same
+                codebase, or a reliable partner for ongoing feature work, I bring the same
                 standard: professional communication, clean engineering, and software you&apos;re
                 proud to put in front of customers.
               </p>
@@ -576,7 +576,7 @@ export default function AboutPage() {
               Tools I ship with confidently
             </h2>
             <p className="mt-3 text-slate-400">
-              A focused stack chosen for speed, reliability, and long-term maintainability — not
+              A focused stack chosen for speed, reliability, and long-term maintainability, not
               trend-chasing.
             </p>
           </div>
@@ -653,12 +653,12 @@ export default function AboutPage() {
               aria-hidden="true"
             />
             <p className="relative text-lg leading-[1.75] font-medium text-slate-200 sm:text-xl">
-              &ldquo;Strong fundamentals show up where it matters — faster root-cause analysis,
+              &ldquo;Strong fundamentals show up where it matters, faster root-cause analysis,
               smarter data modeling, and features that scale without rewrites. That is the edge
               1,150+ hours of deliberate practice brings to every project.&rdquo;
             </p>
             <footer className="relative mt-5 text-sm text-violet-300/80">
-              — Tayyab on engineering discipline
+              Tayyab on engineering discipline
             </footer>
           </blockquote>
         </MotionSection>
@@ -670,7 +670,7 @@ export default function AboutPage() {
           <div className="mx-auto max-w-4xl">
             <FaqSection
               headingId="about-faq-heading"
-              title="About Tayyab — FAQ"
+              title="About Tayyab: FAQ"
               description="Quick answers about Tayyab's role, stack, and how he works with clients."
               items={aboutFaq}
               ctas={[

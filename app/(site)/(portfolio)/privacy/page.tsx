@@ -13,10 +13,10 @@ import { SITE_URL } from "@/lib/site"
 import { buildPageMetadata } from "@/lib/site-metadata"
 
 const description =
-  "How Tayyab collects and uses data on thisistayyab.dev when you browse, contact, or read the blog — including analytics and third-party tools."
+  "How Tayyab collects and uses data on thisistayyab.dev when you browse, contact, or read the blog, including analytics and third-party tools."
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Privacy Policy | Tayyab — Full Stack Developer",
+  title: "Privacy Policy | Tayyab | Full Stack Developer",
   description,
   canonicalPath: "/privacy",
   openGraph: {
@@ -44,7 +44,7 @@ export default function PrivacyPolicyPage() {
       <LegalPageShell
         eyebrow="Legal"
         title="Privacy Policy"
-        lead={`This policy covers ${LEGAL_SITE_URL} — ${LEGAL_OPERATOR_NAME}'s personal full stack developer portfolio — including when you contact me here, read the blog, or use analytics on this site. Client work is delivered by me directly after we agree on the scope in writing.`}
+        lead={`This policy covers ${LEGAL_SITE_URL}, ${LEGAL_OPERATOR_NAME}'s personal full stack developer portfolio, including when you contact me here, read the blog, or use analytics on this site. Client work is delivered by me directly after we agree on the scope in writing.`}
       >
         <h2 id="who-we-are">Who we are</h2>
         <p>
@@ -59,16 +59,16 @@ export default function PrivacyPolicyPage() {
         <p>Depending on how you use the site, we may process:</p>
         <ul>
           <li>
-            <strong>Contact inquiries</strong> — name, email, subject, and message you submit
+            <strong>Contact inquiries</strong>: name, email, subject, and message you submit
             through the contact form.
           </li>
           <li>
-            <strong>Usage and device data</strong> — pages viewed, approximate location
+            <strong>Usage and device data</strong>: pages viewed, approximate location
             (country/region), browser type, screen size, referrer, and similar technical data
             collected by analytics tools.
           </li>
           <li>
-            <strong>Server and security logs</strong> — IP address, request time, and user agent,
+            <strong>Server and security logs</strong>: IP address, request time, and user agent,
             kept briefly by our hosting provider for reliability and abuse prevention.
           </li>
         </ul>
@@ -86,15 +86,15 @@ export default function PrivacyPolicyPage() {
         <p>If you are in the European Economic Area or United Kingdom, we rely on:</p>
         <ul>
           <li>
-            <strong>Consent</strong> — where required for non-essential cookies/analytics (you may
+            <strong>Consent</strong>: where required for non-essential cookies/analytics (you may
             withdraw consent via browser settings or opt-out tools below).
           </li>
           <li>
-            <strong>Legitimate interests</strong> — site security, basic analytics, and responding
+            <strong>Legitimate interests</strong>: site security, basic analytics, and responding
             to inquiries that you initiate.
           </li>
           <li>
-            <strong>Contract</strong> — processing needed to perform or prepare a development
+            <strong>Contract</strong>: processing needed to perform or prepare a development
             services agreement after you contact us.
           </li>
         </ul>
@@ -104,7 +104,7 @@ export default function PrivacyPolicyPage() {
         <ul>
           {analyticsEnabled ? (
             <li>
-              <strong>Google Analytics 4</strong> — usage measurement. See{" "}
+              <strong>Google Analytics 4</strong>: usage measurement. See{" "}
               <a
                 href="https://policies.google.com/privacy"
                 rel="noopener noreferrer"
@@ -124,15 +124,15 @@ export default function PrivacyPolicyPage() {
             </li>
           ) : (
             <li>
-              <strong>Google Analytics</strong> — may be enabled when a measurement ID is configured
+              <strong>Google Analytics</strong>: may be enabled when a measurement ID is configured
               for this deployment.
             </li>
           )}
           <li>
-            <strong>Vercel</strong> — hosting, analytics, and performance insights for this site.
+            <strong>Vercel</strong>: hosting, analytics, and performance insights for this site.
           </li>
           <li>
-            <strong>EmailJS</strong> — delivers contact form submissions to our inbox.
+            <strong>EmailJS</strong>: delivers contact form submissions to our inbox.
           </li>
         </ul>
         <p>
@@ -151,15 +151,15 @@ export default function PrivacyPolicyPage() {
         <h2 id="retention">How long we keep data</h2>
         <ul>
           <li>
-            <strong>Contact messages</strong> — kept as long as needed to respond and for reasonable
+            <strong>Contact messages</strong>: kept as long as needed to respond and for reasonable
             business records (typically up to a few years unless you ask us to delete sooner).
           </li>
           <li>
-            <strong>Analytics</strong> — aggregated reports per each provider&apos;s default
+            <strong>Analytics</strong>: aggregated reports per each provider&apos;s default
             retention settings.
           </li>
           <li>
-            <strong>Server logs</strong> — short rolling retention by the host.
+            <strong>Server logs</strong>: short rolling retention by the host.
           </li>
         </ul>
 

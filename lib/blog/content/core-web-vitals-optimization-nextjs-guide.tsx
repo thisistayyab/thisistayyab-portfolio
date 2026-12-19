@@ -5,7 +5,7 @@ export function CoreWebVitalsOptimizationNextjsGuideBody() {
     <>
       <p>
         A Next.js site can score 99 in a local Lighthouse run on a MacBook Pro and still fail Google
-        Search Console&apos;s <strong>Core Web Vitals</strong> assessment in the real world — or sit
+        Search Console&apos;s <strong>Core Web Vitals</strong> assessment in the real world, or sit
         unindexed for weeks because a subtle canonical, sitemap, or redirect mistake split its crawl
         signals in half. Performance and technical SEO are not two separate checklists; in the
         Next.js App Router, they are governed by the exact same rendering, asset-loading, and HTTP
@@ -19,7 +19,7 @@ export function CoreWebVitalsOptimizationNextjsGuideBody() {
       </p>
 
       <h2 id="lab-vs-field-data">
-        Part 1: Why Lab Scores Lie — Field Data (CrUX) and the 75th Percentile Rule
+        Part 1: Why Lab Scores Lie, Field Data (CrUX) and the 75th Percentile Rule
       </h2>
       <p>
         Google does not rank pages based on what Lighthouse reports on your developer machine. Search
@@ -108,7 +108,7 @@ export function CoreWebVitalsOptimizationNextjsGuideBody() {
       </p>
 
       <h2 id="fixing-inp-in-nextjs">
-        Part 3: Fixing Interaction to Next Paint (INP) — Taming the Main Thread
+        Part 3: Fixing Interaction to Next Paint (INP), Taming the Main Thread
       </h2>
       <p>
         INP measures the time from a user interaction (clicking a filter pill, opening the mobile
@@ -139,7 +139,7 @@ export function CoreWebVitalsOptimizationNextjsGuideBody() {
       </ol>
 
       <h2 id="fixing-cls-in-nextjs">
-        Part 4: Fixing Cumulative Layout Shift (CLS) — Zero Unexpected Movement
+        Part 4: Fixing Cumulative Layout Shift (CLS), Zero Unexpected Movement
       </h2>
       <p>CLS is the easiest Core Web Vital to lock at <code>0.00</code> once you enforce three rules:</p>
       <ul>
@@ -253,30 +253,6 @@ export function CoreWebVitalsOptimizationNextjsGuideBody() {
         guide above) so crawlers never have to execute heavy client bundles just to read your copy.
       </p>
 
-      <h2 id="faq">Frequently Asked Questions</h2>
-      <p>
-        <strong>
-          Why does my Lighthouse score say 98 while Search Console says Core Web Vitals failed?
-        </strong>
-        <br />
-        Lighthouse is a single synthetic lab run on simulated hardware, whereas Google Search
-        Console reports the 75th percentile of real user Chrome sessions (CrUX) across real mobile
-        devices, networks, and geographic regions.
-      </p>
-      <p>
-        <strong>What are the passing thresholds for LCP, INP, and CLS?</strong>
-        <br />
-        At the 75th percentile of real-user page loads, Largest Contentful Paint (LCP) must be 2.5
-        seconds or under, Interaction to Next Paint (INP) must be 200 milliseconds or under, and
-        Cumulative Layout Shift (CLS) must be 0.1 or under.
-      </p>
-      <p>
-        <strong>Should sitemap lastmod use the build timestamp?</strong>
-        <br />
-        No. Setting every URL&apos;s <code>lastmod</code> to the deployment time trains crawlers to
-        distrust your sitemap freshness signals. Only update <code>lastmod</code> when the
-        page&apos;s primary content meaningfully changes.
-      </p>
 
       <p>
         Need help optimizing Core Web Vitals, fixing Next.js App Router performance bottlenecks, or

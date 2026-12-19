@@ -12,10 +12,10 @@ import { buildPageMetadata } from "@/lib/site-metadata"
 import { SITE_URL } from "@/lib/site"
 
 const description =
-  "Terms of Service for thisistayyab.dev — website use, project inquiries, and how Tayyab's full stack software development engagements are agreed after contact."
+  "Terms of Service for thisistayyab.dev, website use, project inquiries, and how Tayyab's full stack software development engagements are agreed after contact."
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Terms of Service | Tayyab — Full Stack Developer",
+  title: "Terms of Service | Tayyab | Full Stack Developer",
   description,
   canonicalPath: "/terms",
   openGraph: {
@@ -53,7 +53,7 @@ export default function TermsOfServicePage() {
       <h2 id="about-the-site">About this website</h2>
       <p>
         {LEGAL_SITE_URL} is <strong>{LEGAL_OPERATOR_NAME}&apos;s</strong> personal full stack
-        developer portfolio — projects, blog, and contact. It has no checkout or visitor accounts;
+        developer portfolio, projects, blog, and contact. It has no checkout or visitor accounts;
         development services are agreed directly with me after you inquire here. Content may change
         without notice.
       </p>
@@ -90,22 +90,22 @@ export default function TermsOfServicePage() {
       <h2 id="payments">Payments</h2>
       <p>
         Payment methods, currency, invoices, late fees, and refunds are defined in your project
-        agreement — not on this public site. Work may pause if agreed payments are overdue.
+        agreement, not on this public site. Work may pause if agreed payments are overdue.
       </p>
 
       <h2 id="ip">Intellectual property</h2>
       <ul>
         <li>
-          <strong>Site content</strong> — text, design, logos, and code shown on this portfolio
+          <strong>Site content</strong>: text, design, logos, and code shown on this portfolio
           (unless credited to a client) remain {LEGAL_OPERATOR_NAME}&apos;s property. You may not
           copy or scrape content for commercial use without permission.
         </li>
         <li>
-          <strong>Client projects</strong> — ownership and license of deliverables (source code,
+          <strong>Client projects</strong>: ownership and license of deliverables (source code,
           designs, etc.) are defined in your contract. Until then, no license is granted.
         </li>
         <li>
-          <strong>Third-party materials</strong> — open-source libraries and client-provided assets
+          <strong>Third-party materials</strong>: open-source libraries and client-provided assets
           remain subject to their own licenses.
         </li>
       </ul>
@@ -146,7 +146,7 @@ export default function TermsOfServicePage() {
         To the fullest extent permitted by law, {LEGAL_OPERATOR_NAME} is not liable for indirect,
         incidental, special, or consequential damages arising from use of this website. Our total
         liability related to the site itself (excluding a signed services contract) is limited to
-        the amount you paid us specifically for site access — which is zero for public browsing.
+        the amount you paid us specifically for site access, which is zero for public browsing.
       </p>
       <p>
         Liability for paid development work is governed by your project agreement, not these

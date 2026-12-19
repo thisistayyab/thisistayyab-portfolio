@@ -17,7 +17,7 @@ type OptimizedPictureProps = {
 }
 
 /**
- * Static AVIF + WebP from /public — fast LCP, no extra Next image pipeline hop.
+ * Static AVIF + WebP from /public, fast LCP, no extra Next image pipeline hop.
  */
 export function OptimizedPicture({
   src,
@@ -36,7 +36,7 @@ export function OptimizedPicture({
   const webp = imageWebpPath(src)
 
   return (
-    // Microdata on <img> (not <picture>) — Schema.org parsers skip <source> wrappers.
+    // Microdata on <img> (not <picture>), Schema.org parsers skip <source> wrappers.
     <picture
       className={cn(
         fill ? "absolute inset-0 block h-full w-full" : "block",

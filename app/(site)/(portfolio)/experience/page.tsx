@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils"
 
 export const dynamic = "force-static"
 
-/** Full career roadmap — exported for home preview (single source of truth). */
+/** Full career roadmap, exported for home preview (single source of truth). */
 export const careerRoadmapMilestones: CareerMilestone[] = [
   {
     id: "freelance-fullstack",
@@ -29,15 +29,15 @@ export const careerRoadmapMilestones: CareerMilestone[] = [
     phase: "Freelance & product work",
     roadmapYear: "2026",
     roleTitle: "Full Stack Developer",
-    organization: "Freelance & Contract — Remote",
-    periodLabel: "Jan 2026 — Present",
+    organization: "Freelance & Contract, Remote",
+    periodLabel: "Jan 2026 - Present",
     startDate: "2026-01-01",
     isCurrent: true,
     platformLabel: "Global clients · Remote delivery",
     summary:
-      "Freelance and contract full stack delivery for web, mobile, SaaS, and AI products — alongside shipping production apps like Tillqorin POS, AuditBloc, and Taylance CRM.",
+      "Freelance and contract full stack delivery for web, mobile, SaaS, and AI products, alongside shipping production apps like Tillqorin POS, AuditBloc, and Taylance CRM.",
     description:
-      "I work as a full stack developer on freelance and contract engagements, and I ship my own production web products — React and Next.js front ends, Node.js APIs, and deployments built to last.",
+      "I work as a full stack developer on freelance and contract engagements, and I ship my own production web products, React and Next.js front ends, Node.js APIs, and deployments built to last.",
     responsibilities: [
       "Product planning, architecture, and delivery.",
       "React, Next.js, and Node.js development.",
@@ -60,7 +60,7 @@ export const careerRoadmapMilestones: CareerMilestone[] = [
     roleTitle: "Full Stack Developer",
     organization: "Upwork",
     organizationUrl: "https://www.upwork.com/",
-    periodLabel: "Dec 2025 — Present",
+    periodLabel: "Dec 2025 - Present",
     startDate: "2025-12-09",
     isCurrent: true,
     platformLabel: "Hourly contracts · International clients",
@@ -90,14 +90,14 @@ export const careerRoadmapMilestones: CareerMilestone[] = [
     roleTitle: "Full Stack Developer",
     organization: "Order AI LLC",
     viaPlatform: "Upwork",
-    periodLabel: "2025 — Present · Via Upwork",
+    periodLabel: "2025 - Present · Via Upwork",
     startDate: "2025-06-01",
     isCurrent: true,
     platformLabel: "Confidential client · Hospitality ordering tech",
     summary:
       "Ongoing Upwork contract. I am the developer; the product belongs to the client.",
     description:
-      "Full-stack work for Order AI LLC through Upwork. The product is confidential, so it is not listed in my public projects — only this experience entry.",
+      "Full-stack work for Order AI LLC through Upwork. The product is confidential, so it is not listed in my public projects, only this experience entry.",
     responsibilities: [
       "React and TypeScript front-end development.",
       "APIs, data layers, and backend integrations.",
@@ -118,13 +118,13 @@ export const careerRoadmapMilestones: CareerMilestone[] = [
     phase: "Freelance foundation",
     roadmapYear: "2024",
     roleTitle: "Freelance Full Stack Developer",
-    organization: "Independent — client & agency contracts",
-    periodLabel: "Oct 2024 — Present",
+    organization: "Independent, client & agency contracts",
+    periodLabel: "Oct 2024 - Present",
     startDate: "2024-10-01",
     isCurrent: true,
     platformLabel: "Project-based delivery",
     summary:
-      "First paid client work — building and shipping complete web apps end to end.",
+      "First paid client work, building and shipping complete web apps end to end.",
     description:
       "I took briefs from agencies and direct clients, built the React front end and Node.js API, deployed, and supported after launch.",
     responsibilities: [
@@ -155,7 +155,7 @@ export const careerRoadmapMilestones: CareerMilestone[] = [
     summary:
       "Built the React and Node.js foundation that powers every project I ship today.",
     description:
-      "I focused on React, Node.js, and freelance delivery — and on the goal of shipping my own full stack products.",
+      "I focused on React, Node.js, and freelance delivery, and on the goal of shipping my own full stack products.",
     outcomes: [
       "First freelance clients in 2023.",
       "Three years of client work before moving into full-time freelance and product delivery.",
@@ -167,7 +167,7 @@ export const careerRoadmapMilestones: CareerMilestone[] = [
 ]
 
 const experiencePageIntro =
-  "Tayyab's career as a full stack developer — freelance and contract delivery for global clients, production web products including Tillqorin POS, AuditBloc, and Taylance CRM, and selected client projects."
+  "Tayyab's career as a full stack developer, freelance and contract delivery for global clients, production web products including Tillqorin POS, AuditBloc, and Taylance CRM, and selected client projects."
 
 const experienceMetaDescription =
   "Tayyab's full stack developer career timeline: freelance & Upwork contracts, Order AI LLC, and shipping Tillqorin POS, AuditBloc, and Taylance CRM."
@@ -190,7 +190,7 @@ const experienceFaq = [
   {
     question: "What do you do today?",
     answer:
-      "I work as a full stack developer — shipping production web products like Tillqorin POS, AuditBloc, and Taylance CRM while taking freelance contract work through agency partnerships and direct clients.",
+      "I work as a full stack developer, shipping production web products like Tillqorin POS, AuditBloc, and Taylance CRM while taking freelance contract work through agency partnerships and direct clients.",
   },
   {
     question: "When did you start working as a full stack developer?",
@@ -200,7 +200,7 @@ const experienceFaq = [
   {
     question: "Why is Order AI LLC not in Projects?",
     answer:
-      "It is confidential Upwork client work. I list my role here only — not the product, links, or screenshots.",
+      "It is confidential Upwork client work. I list my role here only, not the product, links, or screenshots.",
   },
   {
     question: "What is your main tech stack?",
@@ -214,7 +214,7 @@ const experienceFaq = [
 ] as const
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Experience | Full Stack Developer Career Roadmap — Tayyab",
+  title: "Experience | Full Stack Developer Career Roadmap | Tayyab",
   description: experienceMetaDescription,
   canonicalPath: "/experience",
   keywords: experienceKeywords,
@@ -223,7 +223,7 @@ export const metadata: Metadata = buildPageMetadata({
     description: experienceMetaDescription,
   },
   twitter: {
-    title: "Career Roadmap | Tayyab — React & Node.js Full Stack Developer",
+    title: "Career Roadmap | Tayyab | React & Node.js Full Stack Developer",
     description: experienceMetaDescription,
   },
 })
@@ -301,7 +301,7 @@ export default function ExperiencePage() {
               Professional experience roadmap
             </h2>
             <p className="text-sm leading-relaxed text-slate-400 sm:text-base sm:leading-[1.8]">
-              Newest roles first — current freelance and product work, then Upwork, client
+              Newest roles first, current freelance and product work, then Upwork, client
               contracts, and where it started in 2023.
             </p>
             <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Career summary stats">

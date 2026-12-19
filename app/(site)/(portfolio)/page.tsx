@@ -342,7 +342,7 @@ export default function HomePage() {
                 </h1>
               </HeroItem>
               <p className="sr-only">
-                Tayyab — full stack developer for hire. React, Next.js, Node.js, PostgreSQL, and
+                Tayyab, full stack developer for hire. React, Next.js, Node.js, PostgreSQL, and
                 REST APIs.
               </p>
 
@@ -356,7 +356,7 @@ export default function HomePage() {
                   <strong className="font-semibold text-[#28EBFF]">
                     fast, scalable web applications
                   </strong>{" "}
-                  that rank, perform, and convert — from pixel-perfect React frontends
+                  that rank, perform, and convert, from pixel-perfect React frontends
                   to production-grade Node.js backends.
                 </p>
               </HeroItem>
@@ -369,7 +369,7 @@ export default function HomePage() {
                 With <strong>3+ years shipping code that handles real traffic</strong>,
                 I&apos;ve turned product ideas into live applications using React, Next.js,
                 Node.js, and PostgreSQL. My engineering decisions are backed by deep
-                algorithmic practice — <strong>1,150+ LeetCode problems solved</strong>.
+                algorithmic practice, <strong>1,150+ LeetCode problems solved</strong>.
                 Whether you need a landing page, a SaaS dashboard, or a full backend API,
                 I deliver software that&apos;s built to last.
               </p>
@@ -436,7 +436,7 @@ export default function HomePage() {
                   <OptimizedPicture
                     src={PROFILE_IMAGE}
                     alt="Professional portrait of Tayyab, full stack developer"
-                    title="Tayyab — Full Stack Developer"
+                    title="Tayyab | Full Stack Developer"
                     width={540}
                     height={620}
                     priority
@@ -565,13 +565,13 @@ export default function HomePage() {
                 real products
               </span>
             </span>
-            <span className="block">— not just code</span>
+            <span className="block">not just code</span>
           </h2>
 
           <div className="mx-auto mb-8 h-px w-12 bg-white/15" aria-hidden="true" />
 
           <p className="mb-5 text-base leading-relaxed text-slate-400 sm:text-[1.05rem] sm:leading-[1.85]">
-            I&apos;m Tayyab — a{" "}
+            I&apos;m Tayyab, a{" "}
             <strong className="font-semibold text-slate-200">full stack web developer</strong>{" "}
             who partners with startups, SaaS teams, and growing businesses to turn product
             ideas into{" "}
@@ -582,8 +582,8 @@ export default function HomePage() {
 
           <p className="mb-5 text-base leading-relaxed text-slate-400 sm:text-[1.05rem] sm:leading-[1.85]">
             From responsive React interfaces and RESTful APIs to PostgreSQL data layers
-            and cloud deployments, I own the full delivery cycle. Every decision —
-            from component architecture to database indexing — is guided by a focus on{" "}
+            and cloud deployments, I own the full delivery cycle. Every decision,
+            from component architecture to database indexing, is guided by a focus on{" "}
             <strong className="font-semibold text-slate-200">
               performance, maintainability, and long-term value
             </strong>.{" "}
@@ -591,7 +591,7 @@ export default function HomePage() {
             <strong className="font-semibold text-slate-200">
               hire a developer who treats your product like their own
             </strong>{" "}
-            — let&apos;s talk.
+            let&apos;s talk.
           </p>
 
           <div className="mt-2 flex justify-center">
@@ -635,7 +635,7 @@ export default function HomePage() {
             <p className="text-base leading-relaxed text-slate-400 sm:text-[1.05rem] sm:leading-[1.85]">
               Deployed{" "}
               <strong className="font-semibold text-slate-200">production web applications</strong>{" "}
-              — including{" "}
+              including{" "}
               <Link
                 href="/projects/tillqorin"
                 className="font-semibold text-violet-300 underline decoration-violet-400/35 underline-offset-2 hover:text-violet-200"

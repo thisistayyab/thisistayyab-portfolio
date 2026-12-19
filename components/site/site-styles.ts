@@ -6,7 +6,7 @@ export type GlassRim = "default" | "nav" | "violet" | "purple" | "blue" | "pink"
 export const navGlassClassName =
   "bg-[rgba(8,12,26,0.72)] shadow-[0_10px_36px_rgba(0,0,0,0.45),0_0_32px_rgba(59,130,246,0.12),0_0_48px_rgba(139,92,246,0.08)] backdrop-blur-[24px] backdrop-saturate-[170%]"
 
-/** Experience / project cards — no backdrop-blur or hover lift (prevents hover jerk). */
+/** Experience / project cards, no backdrop-blur or hover lift (prevents hover jerk). */
 export const contentCardClassName = cn(
   "bg-[rgba(8,12,26,0.78)] shadow-[0_8px_32px_rgba(0,0,0,0.18)]",
   "transition-[border-color,box-shadow] duration-300 ease-out",
@@ -14,7 +14,7 @@ export const contentCardClassName = cn(
   "hover:shadow-[0_16px_48px_rgba(0,0,0,0.28),0_0_32px_rgba(59,130,246,0.1)]",
 )
 
-/** Floating nav capsule — deep obsidian frosted glass matching neon rim reference */
+/** Floating nav capsule, deep obsidian frosted glass matching neon rim reference */
 export const navCapsuleClassName = cn(
   "relative isolate rounded-full border-0",
   "bg-[rgba(4,7,24,0.54)] shadow-[0_14px_40px_rgba(0,0,0,0.68),-10px_0_30px_rgba(124,42,232,0.26),12px_0_36px_rgba(14,142,236,0.3),0_0_22px_rgba(24,166,238,0.14),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-[20px] backdrop-saturate-[185%]",

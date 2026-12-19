@@ -21,7 +21,7 @@ const pageLead =
   "Reach out to discuss full stack software, SaaS products, APIs, or AI automation. Share your goals, timeline, and any technical context so we can plan the right next step."
 
 const pageMetaDescription =
-  "Contact Tayyab for full stack work — SaaS, Next.js APIs, PostgreSQL, and AI automation. Pakistan-based, available remote worldwide."
+  "Contact Tayyab for full stack work, SaaS, Next.js APIs, PostgreSQL, and AI automation. Pakistan-based, available remote worldwide."
 
 const contactKeywords = [
   "contact full stack developer",
@@ -41,7 +41,7 @@ const contactFaq = [
   {
     question: "Do you offer free discovery calls?",
     answer:
-      "Yes. After you submit the form or reach out by email, we can schedule a brief discovery call to confirm fit, technical scope, and how you prefer to work — fixed milestones or hourly.",
+      "Yes. After you submit the form or reach out by email, we can schedule a brief discovery call to confirm fit, technical scope, and how you prefer to work, fixed milestones or hourly.",
   },
   {
     question: "What is your typical availability?",
@@ -51,7 +51,7 @@ const contactFaq = [
 ] as const
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact | Hire Tayyab — Full Stack Developer",
+  title: "Contact | Hire Tayyab | Full Stack Developer",
   description: pageMetaDescription,
   canonicalPath: "/contact",
   keywords: contactKeywords,

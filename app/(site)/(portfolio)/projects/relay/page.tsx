@@ -33,7 +33,7 @@ export const dynamic = "force-static"
 
 const highlights = [
   "Instant peer-to-peer file transfer up to 100 MB directly between browser tabs using WebRTC",
-  "Zero accounts or logins required — no phone numbers, personal credentials, or passwords",
+  "Zero accounts or logins required, no phone numbers, personal credentials, or passwords",
   "Real-time shared notepad with live keystroke synchronization powered by Socket.IO",
   "True privacy: files flow directly device-to-device and never get saved on any server database",
   "Leave no trace: closing the browser tab leaves zero active sessions or cached personal data on public computers",
@@ -72,7 +72,7 @@ export const metadata: Metadata = buildPageMetadata({
   canonicalPath: "/projects/relay",
   keywords: relaySeoKeywords,
   openGraph: {
-    title: "Relay — Real-Time Text & P2P File Transfer | Built by Tayyab",
+    title: "Relay: Real-Time Text & P2P File Transfer | Built by Tayyab",
     description: relayPageDescription,
   },
   ogImage: {
@@ -83,7 +83,7 @@ export const metadata: Metadata = buildPageMetadata({
     type: "image/jpeg",
   },
   twitter: {
-    title: "Relay — Built by Tayyab",
+    title: "Relay: Built by Tayyab",
     description: relayPageDescription,
   },
 })
@@ -117,7 +117,7 @@ export default function RelayProjectPage() {
             "@type": "WebSite",
             "@id": `${SITE_URL}/#website`,
             url: SITE_URL,
-            name: "Tayyab — Full Stack Developer",
+            name: "Tayyab | Full Stack Developer",
           },
           about: { "@id": `${SITE_URL}/projects/relay` },
           mainEntity: { "@id": `${SITE_URL}/projects/relay` },
@@ -143,7 +143,7 @@ export default function RelayProjectPage() {
         </p>
 
         <h1 className="mt-3 text-[clamp(1.85rem,5vw,2.75rem)] font-bold tracking-tight text-white">
-          Relay — Real-Time Text &amp; P2P File Sharing
+          Relay: Real-Time Text &amp; P2P File Sharing
         </h1>
 
         <p className="mt-5 text-base leading-relaxed text-slate-400 sm:text-lg sm:leading-[1.85]">
@@ -296,7 +296,7 @@ export default function RelayProjectPage() {
         <div className="mt-12">
           <FaqSection
             headingId="relay-faq-heading"
-            title="Relay — WebRTC & Real-Time FAQ"
+            title="Relay: WebRTC & Real-Time FAQ"
             description="How browser-to-browser file transfer works under the hood."
             items={relayFaq}
           />

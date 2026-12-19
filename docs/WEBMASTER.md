@@ -13,7 +13,7 @@ Sitemap (submit in Search Console): **https://thisistayyab.dev/sitemap.xml**
 3. Or choose **HTML file**:
    - Set `GOOGLE_SITE_VERIFICATION_FILE=googleXXXXXXXX.html` (exact filename)
    - Set `GOOGLE_SITE_VERIFICATION` to the same token Google shows
-   - Redeploy — file is served at `https://thisistayyab.dev/googleXXXXXXXX.html`
+   - Redeploy, file is served at `https://thisistayyab.dev/googleXXXXXXXX.html`
 4. Verify → **Sitemaps** → submit `sitemap.xml` → **URL inspection** → request indexing for `/`, `/about`, `/services`, `/contact`
 
 ## Bing Webmaster Tools
@@ -24,7 +24,7 @@ Sitemap (submit in Search Console): **https://thisistayyab.dev/sitemap.xml**
 3. In Bing, choose the XML file verification method and confirm that URL
 4. Submit the same sitemap URL
 
-Optional: use a meta tag instead — set `BING_SITE_VERIFICATION` in Vercel and remove `public/BingSiteAuth.xml` (only one method needed).
+Optional: use a meta tag instead, set `BING_SITE_VERIFICATION` in Vercel and remove `public/BingSiteAuth.xml` (only one method needed).
 
 ## After verification
 

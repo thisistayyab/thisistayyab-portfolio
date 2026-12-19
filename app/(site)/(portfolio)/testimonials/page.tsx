@@ -18,12 +18,12 @@ import { SITE_URL } from "@/lib/site"
 export const dynamic = "force-static"
 
 const pageIntro =
-  "Client feedback from freelance and contract web development work — communication, delivery, and production-ready builds."
+  "Client feedback from freelance and contract web development work, communication, delivery, and production-ready builds."
 
 export const testimonials: HomeTestimonial[] = [
   {
     name: "Upwork Client",
-    role: "Platform Migration · Dec 2025 – Sep 2026",
+    role: "Platform Migration · Dec 2025 - Sep 2026",
     via: "an Upwork contract",
     rating: 5,
     quote:
@@ -39,7 +39,7 @@ export const testimonials: HomeTestimonial[] = [
 ]
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Testimonials | Client Reviews — Tayyab",
+  title: "Testimonials | Client Reviews | Tayyab",
   description:
     "Read what clients say about working with Tayyab on React, Next.js, and full stack web development projects.",
   canonicalPath: "/testimonials",
@@ -53,7 +53,7 @@ export const metadata: Metadata = buildPageMetadata({
     "Upwork developer feedback",
   ],
   openGraph: {
-    title: "Client Testimonials | Tayyab — Full Stack Developer",
+    title: "Client Testimonials | Tayyab | Full Stack Developer",
     description: pageIntro,
   },
 })

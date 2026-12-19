@@ -25,7 +25,7 @@ export const taylanceCrmProject: PortfolioProject = {
   image: "/images/projects/taylance-crm.webp",
   imageAlt:
     "Taylance CRM dashboard for managing clients, leads, and projects, built by full stack developer Tayyab with React, Express.js, and Material UI",
-  imageTitle: "Taylance CRM — Clients, Leads & Projects Dashboard",
+  imageTitle: "Taylance CRM: Clients, Leads & Projects Dashboard",
   link: TAYLANCE_CRM_URL,
   detailPath: "/projects/taylance-crm",
   alternateName: ["Taylance CRM Dashboard", "Taylance Lead & Project CRM"],
@@ -46,7 +46,7 @@ export const taylanceCrmProject: PortfolioProject = {
 }
 
 export const taylanceCrmPageTitle =
-  "Taylance CRM — B2B Leads & Projects Dashboard | Tayyab"
+  "Taylance CRM: B2B Leads & Projects Dashboard | Tayyab"
 
 export const taylanceCrmPageDescription =
   "Case study of Taylance CRM: a B2B client, lead pipeline, and project management web app built by Tayyab with React, Node.js, Express, and MUI."

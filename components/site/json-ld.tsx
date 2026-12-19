@@ -3,7 +3,7 @@ type JsonLdProps = {
 }
 
 /**
- * JSON-LD must not contain raw `<` — CMS-authored strings (blog posts) could close
+ * JSON-LD must not contain raw `<`, CMS-authored strings (blog posts) could close
  * the script tag early and inject markup. Escaping `<` as \u003c is the approach
  * recommended by the Next.js JSON-LD guide.
  */

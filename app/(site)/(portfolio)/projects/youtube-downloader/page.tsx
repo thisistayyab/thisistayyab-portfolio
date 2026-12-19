@@ -82,7 +82,7 @@ export const metadata: Metadata = buildPageMetadata({
   canonicalPath: "/projects/youtube-downloader",
   keywords: youtubeDownloaderSeoKeywords,
   openGraph: {
-    title: "YouTube Video Downloader — Private Tool Built by Tayyab",
+    title: "YouTube Video Downloader: Private Tool Built by Tayyab",
     description: youtubeDownloaderPageDescription,
   },
   ogImage: {
@@ -93,7 +93,7 @@ export const metadata: Metadata = buildPageMetadata({
     type: "image/jpeg",
   },
   twitter: {
-    title: "YouTube Video Downloader — Built by Tayyab",
+    title: "YouTube Video Downloader: Built by Tayyab",
     description: youtubeDownloaderPageDescription,
   },
 })
@@ -127,7 +127,7 @@ export default function YoutubeDownloaderProjectPage() {
             "@type": "WebSite",
             "@id": `${SITE_URL}/#website`,
             url: SITE_URL,
-            name: "Tayyab — Full Stack Developer",
+            name: "Tayyab | Full Stack Developer",
           },
           about: { "@id": `${SITE_URL}/projects/youtube-downloader` },
           mainEntity: { "@id": `${SITE_URL}/projects/youtube-downloader` },
@@ -251,7 +251,7 @@ export default function YoutubeDownloaderProjectPage() {
                 <Zap className="mt-0.5 size-4 shrink-0 text-cyan-400" />
                 <p>
                   <strong className="text-white">Made for personal use and backups:</strong>{" "}
-                  This tool is meant for personal backups — like saving copies of my own uploaded
+                  This tool is meant for personal backups, like saving copies of my own uploaded
                   videos, public domain content, or educational research under fair use.
                 </p>
               </div>

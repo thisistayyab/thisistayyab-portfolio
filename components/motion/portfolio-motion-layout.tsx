@@ -6,7 +6,7 @@ import { ReactNode } from "react"
 
 /**
  * Light page enter on navigation. Skipped on `/` (home has its own hero motion).
- * Used by the (portfolio) layout and explicitly on `/blog` — not on `/blog/[slug]` posts.
+ * Used by the (portfolio) layout and explicitly on `/blog`, not on `/blog/[slug]` posts.
  */
 export function PortfolioMotionLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname()

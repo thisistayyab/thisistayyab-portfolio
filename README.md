@@ -1,8 +1,8 @@
-[![Tayyab — Full Stack Developer | React, Next.js & Node.js](./public/images/og.jpg)](https://thisistayyab.dev)
+[![Tayyab | Full Stack Developer | React, Next.js & Node.js](./public/images/og.jpg)](https://thisistayyab.dev)
 
-# Tayyab — Full Stack Developer Portfolio
+# Tayyab | Full Stack Developer Portfolio
 
-Production source code for [**thisistayyab.dev**](https://thisistayyab.dev) — a statically prerendered **Next.js 16**, **React 19**, **TypeScript**, and **Tailwind CSS v4** developer portfolio paired with a typed, file-based engineering blog and structured technical SEO.
+Production source code for [**thisistayyab.dev**](https://thisistayyab.dev), a statically prerendered **Next.js 16**, **React 19**, **TypeScript**, and **Tailwind CSS v4** developer portfolio paired with a typed, file-based engineering blog and structured technical SEO.
 
 [![Live Site](https://img.shields.io/badge/Live_Site-thisistayyab.dev-0f172a?style=flat-square&logo=vercel&logoColor=white)](https://thisistayyab.dev)
 [![Next.js 16.2](https://img.shields.io/badge/Next.js-16.2-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
@@ -17,7 +17,7 @@ Production source code for [**thisistayyab.dev**](https://thisistayyab.dev) — 
 
 Most developer portfolios are fragile templates bolted to a slow CMS, or showcase mockups that break the moment you click a link. **thisistayyab.dev** takes a leaner approach: every page is statically prerendered on the Next.js 16 App Router, articles live as typed TSX modules verified at build time, and there is no runtime database, no CMS, and no authentication attack surface.
 
-I'm **Tayyab (Tayyab Aslam)** — a Full Stack Developer with **3+ years** of production experience shipping web apps across **React**, **Next.js**, **TypeScript**, **Node.js**, **Express**, **FastAPI**, **PostgreSQL**, and **Supabase**. This site documents **5 live products**, **15+ projects shipped**, and **1,150+ LeetCode problems solved in C++** — and I'm available for freelance, contract, and remote engineering work worldwide.
+I'm **Tayyab (Tayyab Aslam)**, a Full Stack Developer with **3+ years** of production experience shipping web apps across **React**, **Next.js**, **TypeScript**, **Node.js**, **Express**, **FastAPI**, **PostgreSQL**, and **Supabase**. This site documents **5 live products**, **15+ projects shipped**, and **1,150+ LeetCode problems solved in C++**, and I'm available for freelance, contract, and remote engineering work worldwide.
 
 ## Shipped Products & Case Studies
 
@@ -28,22 +28,22 @@ Every flagship product on the site has a dedicated engineering breakdown alongsi
 | **Tillqorin POS** | Retail commerce OS with invoicing, barcode scanning, 80mm/58mm thermal receipts, transactional stock locking, and sales analytics | `React` · `Vite` · `Express.js` · `Supabase` | [Case Study](https://thisistayyab.dev/projects/tillqorin) · [Live App](https://pos.taylancetech.com) · [Product Page](https://taylancetech.com/products/tillqorin) |
 | **AuditBloc** | Automated WCAG 2.1 AA accessibility, GDPR cookie banner, and AI content disclosure scanner | `Next.js 16` · `FastAPI` · `Playwright` · `axe-core` · `Supabase` · `Docker` | [Case Study](https://thisistayyab.dev/projects/auditbloc) · [Live Scanner](https://auditbloc.taylancetech.com) |
 | **Taylance CRM** | B2B workspace for client management, sales pipelines, lead tracking, and project delivery with RBAC | `React` · `Node.js` · `Express.js` · `Material UI` | [Case Study](https://thisistayyab.dev/projects/taylance-crm) · [Live App](https://crm.taylancetech.com/) |
-| **Relay** | Privacy-first real-time shared notepad and DTLS-encrypted WebRTC P2P file transfer (up to 100 MB) — zero accounts, zero server storage | `React` · `Node.js` · `Express` · `Socket.IO` · `WebRTC` | [Case Study](https://thisistayyab.dev/projects/relay) · [Live App](https://relay.thisistayyab.dev/) · [GitHub](https://github.com/thisistayyab/relay-real-time-communication) |
+| **Relay** | Privacy-first real-time shared notepad and DTLS-encrypted WebRTC P2P file transfer (up to 100 MB), zero accounts, zero server storage | `React` · `Node.js` · `Express` · `Socket.IO` · `WebRTC` | [Case Study](https://thisistayyab.dev/projects/relay) · [Live App](https://relay.thisistayyab.dev/) · [GitHub](https://github.com/thisistayyab/relay-real-time-communication) |
 | **YouTube Video Downloader** | Private, password-locked MP4/MP3 archival tool up to 4K with live progress and zero files kept on the server | `Next.js 16` · `TypeScript` · `yt-dlp` · `FFmpeg` | [Case Study](https://thisistayyab.dev/projects/youtube-downloader) · [GitHub](https://github.com/thisistayyab/youtube-downloader) *(private deployment)* |
 
 In addition to public products, three white-label client systems delivered under NDA (**7Opportunity**, **7Options**, and **7TalentHub**) are summarized on [thisistayyab.dev/projects](https://thisistayyab.dev/projects).
 
 ## Engineering Blog & Technical Guides
 
-Articles are authored as typed React modules with compile-time checking, structured FAQ blocks, and local 1200×675 WebP cover art — no external database queries required:
+Articles are authored as typed React modules with compile-time checking, structured FAQ blocks, and local 1200×675 WebP cover art, no external database queries required:
 
-1. [**ADA Title II Web Accessibility: The Deadline Moved to April 2027**](https://thisistayyab.dev/blog/ada-title-ii-web-accessibility-deadline-2027) — *Accessibility, Compliance · 14 min*
-2. [**AI Overviews Cut Clicks 58%: What Small Sites Should Publish Instead**](https://thisistayyab.dev/blog/ai-overviews-cut-clicks-what-small-sites-should-publish-instead) — *SEO & Performance, AI Search · 13 min*
-3. [**How to Hire a Full Stack Developer for Your Startup in 2026**](https://thisistayyab.dev/blog/how-to-hire-full-stack-developer-startup-2026) — *Full Stack, Hiring · 18 min*
-4. [**Case Study: Building Tillqorin POS — a Web Commerce OS for Retail**](https://thisistayyab.dev/blog/how-i-built-tillqorin-pos-commerce-os) — *Case Study, Full Stack · 13 min*
-5. [**Automated Web Accessibility Testing with axe-core and Playwright**](https://thisistayyab.dev/blog/automated-accessibility-testing-axe-core-playwright) — *Accessibility, SEO & Performance · 13 min*
-6. [**WebRTC Peer-to-Peer File Transfer: How to Build It (Relay Case Study)**](https://thisistayyab.dev/blog/webrtc-peer-to-peer-file-transfer-tutorial) — *Real-Time & WebRTC, Case Study · 14 min*
-7. [**Core Web Vitals & Technical SEO for Next.js: The Complete Guide**](https://thisistayyab.dev/blog/core-web-vitals-optimization-nextjs-guide) — *SEO & Performance, Next.js · 25 min*
+1. [**ADA Title II Web Accessibility: The Deadline Moved to April 2027**](https://thisistayyab.dev/blog/ada-title-ii-web-accessibility-deadline-2027), *Accessibility, Compliance · 14 min*
+2. [**AI Overviews Cut Clicks 58%: What Small Sites Should Publish Instead**](https://thisistayyab.dev/blog/ai-overviews-cut-clicks-what-small-sites-should-publish-instead), *SEO & Performance, AI Search · 13 min*
+3. [**How to Hire a Full Stack Developer for Your Startup in 2026**](https://thisistayyab.dev/blog/how-to-hire-full-stack-developer-startup-2026), *Full Stack, Hiring · 18 min*
+4. [**Case Study: Building Tillqorin POS: a Web Commerce OS for Retail**](https://thisistayyab.dev/blog/how-i-built-tillqorin-pos-commerce-os), *Case Study, Full Stack · 13 min*
+5. [**Automated Web Accessibility Testing with axe-core and Playwright**](https://thisistayyab.dev/blog/automated-accessibility-testing-axe-core-playwright), *Accessibility, SEO & Performance · 13 min*
+6. [**WebRTC Peer-to-Peer File Transfer: How to Build It (Relay Case Study)**](https://thisistayyab.dev/blog/webrtc-peer-to-peer-file-transfer-tutorial), *Real-Time & WebRTC, Case Study · 14 min*
+7. [**Core Web Vitals & Technical SEO for Next.js: The Complete Guide**](https://thisistayyab.dev/blog/core-web-vitals-optimization-nextjs-guide), *SEO & Performance, Next.js · 25 min*
 
 Subscribe via RSS at [**thisistayyab.dev/feed.xml**](https://thisistayyab.dev/feed.xml).
 
@@ -137,13 +137,13 @@ Open [http://localhost:3000](http://localhost:3000) (blog at `/blog`).
 1. Add the article body component in `lib/blog/content/<slug>.tsx`.
 2. Register the component in [`lib/blog/content/index.ts`](./lib/blog/content/index.ts).
 3. Add its metadata, tags, SEO fields, and optional FAQ entries in [`lib/blog/posts.ts`](./lib/blog/posts.ts).
-4. Commit and deploy — build-time validation fails if any entry in `BLOG_POSTS` lacks a matching body component.
+4. Commit and deploy, build-time validation fails if any entry in `BLOG_POSTS` lacks a matching body component.
 5. To retire a post, remove it from both files and add a permanent redirect in [`next.config.ts`](./next.config.ts) so the old URL keeps its ranking equity instead of soft-404ing.
 
 ### Images & crawler-safe share URLs
 
 - Portfolio photos and project shots are served as **AVIF + WebP** pairs under `public/images/` for fast loads and SEO.
-- The hero / Open Graph portrait (`public/images/about.avif` + `about.webp`) is a stylized cutout — do not overwrite it casually.
+- The hero / Open Graph portrait (`public/images/about.avif` + `about.webp`) is a stylized cutout, do not overwrite it casually.
 - `imageSeoUrl` in [`lib/image.ts`](./lib/image.ts) never emits AVIF URLs for social or crawler metadata, because X/Twitter, LinkedIn, Slack, iMessage, and Mastodon crawlers do not reliably parse AVIF share previews. It maps to `.jpg` for the assets in `JPG_SIBLINGS` (`og`, `projects/auditbloc`, `projects/relay`, `projects/tillqorin`, `projects/youtube-downloader`) and `.webp` for everything else. When adding a project image, ship a `.jpg` sibling at the same dimensions (`ffmpeg -i x.webp -frames:v 1 -q:v 3 x.jpg`) before adding it to `JPG_SIBLINGS`.
 - Alternate/unused files live under `public/assets-archive/` (`noindex` listing; direct asset URLs remain reachable).
 

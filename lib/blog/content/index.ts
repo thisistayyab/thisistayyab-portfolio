@@ -5,6 +5,7 @@ import { BLOG_POSTS } from "@/lib/blog/posts"
 import { AdaTitleIiWebAccessibilityDeadline2027Body } from "./ada-title-ii-web-accessibility-deadline-2027"
 import { AiOverviewsCutClicksWhatSmallSitesShouldPublishInsteadBody } from "./ai-overviews-cut-clicks-what-small-sites-should-publish-instead"
 import { AutomatedAccessibilityTestingAxeCorePlaywrightBody } from "./automated-accessibility-testing-axe-core-playwright"
+import { CompetitiveProgrammingLeetcodeJourney2027Body } from "./competitive-programming-leetcode-journey-2027"
 import { CoreWebVitalsOptimizationNextjsGuideBody } from "./core-web-vitals-optimization-nextjs-guide"
 import { HowIBuiltTillqorinPosCommerceOsBody } from "./how-i-built-tillqorin-pos-commerce-os"
 import { HowToHireFullStackDeveloperStartup2026Body } from "./how-to-hire-full-stack-developer-startup-2026"
@@ -18,6 +19,7 @@ const BLOG_POST_BODIES: Record<string, ComponentType> = {
   "ada-title-ii-web-accessibility-deadline-2027": AdaTitleIiWebAccessibilityDeadline2027Body,
   "ai-overviews-cut-clicks-what-small-sites-should-publish-instead": AiOverviewsCutClicksWhatSmallSitesShouldPublishInsteadBody,
   "automated-accessibility-testing-axe-core-playwright": AutomatedAccessibilityTestingAxeCorePlaywrightBody,
+  "competitive-programming-leetcode-journey-2027": CompetitiveProgrammingLeetcodeJourney2027Body,
   "core-web-vitals-optimization-nextjs-guide": CoreWebVitalsOptimizationNextjsGuideBody,
   "how-i-built-tillqorin-pos-commerce-os": HowIBuiltTillqorinPosCommerceOsBody,
   "how-to-hire-full-stack-developer-startup-2026": HowToHireFullStackDeveloperStartup2026Body,

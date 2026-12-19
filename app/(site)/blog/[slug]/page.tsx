@@ -9,6 +9,7 @@ import { BlogShareButtons } from "@/components/blog/blog-share-buttons"
 import { MotionSection, PageHeaderItem, PageHeaderStagger } from "@/components/motion/page-motion"
 import { CtaLink } from "@/components/site/cta-link"
 import { buildFaqJsonLd } from "@/components/site/faq-json-ld"
+import { FaqSection } from "@/components/site/faq-section"
 import { GlassSurface } from "@/components/site/glass-surface"
 import { HeaderGraphBackground } from "@/components/site/header-graph-background"
 import { JsonLd } from "@/components/site/json-ld"
@@ -175,6 +176,16 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </MotionSection>
       </article>
 
+      {post.faq && post.faq.length > 0 ? (
+        <MotionSection className="mx-auto max-w-3xl px-5 pb-16 sm:px-6 lg:px-4">
+          <FaqSection
+            headingId="post-faq-heading"
+            description="Quick answers to common questions about this topic."
+            items={post.faq}
+          />
+        </MotionSection>
+      ) : null}
+
       {related.length > 0 ? (
         <MotionSection
           className="relative mx-auto max-w-[1200px] border-t border-white/10 px-5 py-16 sm:px-6 lg:px-4"
@@ -204,7 +215,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <h2 className="text-xl font-bold text-white sm:text-2xl">Building something similar?</h2>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base">
             I help startups and engineering teams ship SaaS platforms, REST APIs, accessibility
-            tooling, and full stack web products — from architecture to production.
+            tooling, and full stack web products, from architecture to production.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-4">
             <CtaLink href="/contact" title="Contact Tayyab for your project">

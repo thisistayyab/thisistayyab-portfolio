@@ -22,7 +22,7 @@ export const youtubeDownloaderProject: PortfolioProject = {
   image: "/images/projects/youtube-downloader.webp",
   imageAlt:
     "YouTube Video Downloader web app interface built with Next.js, yt-dlp, and FFmpeg",
-  imageTitle: "YouTube Video Downloader — Private Archival Tool",
+  imageTitle: "YouTube Video Downloader: Private Archival Tool",
   link: YOUTUBE_DOWNLOADER_URL,
   detailPath: "/projects/youtube-downloader",
   githubUrl: YOUTUBE_DOWNLOADER_REPO,
@@ -51,7 +51,7 @@ export const youtubeDownloaderProject: PortfolioProject = {
 }
 
 export const youtubeDownloaderPageTitle =
-  "YouTube Video & Audio Downloader — Next.js Tool | Tayyab"
+  "YouTube Video & Audio Downloader: Next.js Tool | Tayyab"
 
 export const youtubeDownloaderPageDescription =
   "A private YouTube video and audio downloader built with Next.js, yt-dlp, and FFmpeg. Deployed on Render with password protection and zero server storage."

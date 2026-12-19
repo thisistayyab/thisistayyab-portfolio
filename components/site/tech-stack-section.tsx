@@ -432,7 +432,7 @@ export function TechStackSection({ className }: TechStackSectionProps) {
           </h2>
           <div className="mx-auto mt-6 mb-6 h-px w-12 bg-white/10" aria-hidden="true" />
           <p className="text-base leading-relaxed text-slate-400 sm:text-[1.05rem] sm:leading-[1.85]">
-            Depth across frontend, backend, real-time systems, databases, cloud DevOps, and AI —
+            Depth across frontend, backend, real-time systems, databases, cloud DevOps, and AI,
             proven across production SaaS platforms, client deliveries, and 1,150+ algorithmic
             challenges.
           </p>

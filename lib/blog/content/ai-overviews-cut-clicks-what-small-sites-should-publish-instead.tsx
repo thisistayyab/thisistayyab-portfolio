@@ -9,13 +9,13 @@ export function AiOverviewsCutClicksWhatSmallSitesShouldPublishInsteadBody() {
         signaling,&quot; &quot;React vs Next.js,&quot; &quot;how to structure a PostgreSQL
         schema&quot;), write a clear 1,500-word explainer, rank in the top three, and collect steady
         organic traffic. In 2026, that playbook is upside down. Your page can still rank at position
-        one in Google Search Console — impressions flat or even climbing — while actual clicks to
+        one in Google Search Console, impressions flat or even climbing, while actual clicks to
         your site fall by more than half.
       </p>
       <p>
-        Here is what the 2025–2026 search data actually shows on{" "}
+        Here is what the 2025-2026 search data actually shows on{" "}
         <strong>Google AI Overviews</strong>, <strong>AI referral traffic</strong>, and{" "}
-        <code>llms.txt</code> — and what small sites, developer portfolios, and boutique SaaS
+        <code>llms.txt</code>, and what small sites, developer portfolios, and boutique SaaS
         products should ship instead of another generic tutorial.
       </p>
 
@@ -35,19 +35,19 @@ export function AiOverviewsCutClicksWhatSmallSitesShouldPublishInsteadBody() {
         </thead>
         <tbody>
           <tr>
-            <td>Ahrefs (Dec 2025 – Q1 2026)</td>
+            <td>Ahrefs (Dec 2025 - Q1 2026)</td>
             <td>300,000 informational &amp; commercial keywords</td>
             <td>
               Position-one organic CTR averaged <strong>3.9%</strong> without an AI Overview vs.{" "}
-              <strong>1.6%</strong> when an AI Overview appeared — a <strong>58% drop</strong>.
+              <strong>1.6%</strong> when an AI Overview appeared, a <strong>58% drop</strong>.
             </td>
           </tr>
           <tr>
-            <td>Seer Interactive (2025–2026)</td>
+            <td>Seer Interactive (2025-2026)</td>
             <td>Cross-client GSC + paid search cohort</td>
             <td>
               Organic CTR on queries triggering AI Overviews fell by roughly{" "}
-              <strong>61% year-over-year</strong>, even when rankings held steady in positions 1–3.
+              <strong>61% year-over-year</strong>, even when rankings held steady in positions 1-3.
             </td>
           </tr>
           <tr>
@@ -106,7 +106,7 @@ export function AiOverviewsCutClicksWhatSmallSitesShouldPublishInsteadBody() {
           </strong>{" "}
           Clean JSON-LD helps search engines and AI systems connect an author entity to live
           software products without ambiguity. Keep your schema accurate and aligned with visible
-          page content — just recognize that structured data makes <em>original</em> work easier to
+          page content, just recognize that structured data makes <em>original</em> work easier to
           cite, rather than making commodity summaries worth clicking.
         </li>
       </ul>
@@ -125,7 +125,7 @@ export function AiOverviewsCutClicksWhatSmallSitesShouldPublishInsteadBody() {
         </li>
         <li>
           <strong>Crawl and authority dilution:</strong> Fifty thin explainer articles dilute
-          internal link equity away from the pages that actually convert clients — your live product
+          internal link equity away from the pages that actually convert clients, your live product
           case studies, interactive tools, and service pages.
         </li>
         <li>
@@ -159,7 +159,7 @@ export function AiOverviewsCutClicksWhatSmallSitesShouldPublishInsteadBody() {
       <h3>2. Production Architecture Case Studies With Real Constraints</h3>
       <p>
         Instead of writing &quot;React vs Next.js,&quot; write the engineering post-mortem of a real
-        system you put into production — with the exact schema trade-offs, failure modes, and lines
+        system you put into production, with the exact schema trade-offs, failure modes, and lines
         of code that broke under load:
       </p>
       <ul>
@@ -195,9 +195,9 @@ export function AiOverviewsCutClicksWhatSmallSitesShouldPublishInsteadBody() {
 
       <h3>4. Opinionated Buyer and Hiring Playbooks</h3>
       <p>
-        Decision-makers who are about to spend money still read deep, experience-backed guides —
+        Decision-makers who are about to spend money still read deep, experience-backed guides,
         like <Link href="/blog/how-to-hire-full-stack-developer-startup-2026">how to hire a full stack developer for a startup</Link>{" "}
-        — when the article includes concrete screening questions, red-flag checklists, and real
+        when the article includes concrete screening questions, red-flag checklists, and real
         milestone structures rather than generic HR advice.
       </p>
 
@@ -230,29 +230,6 @@ export function AiOverviewsCutClicksWhatSmallSitesShouldPublishInsteadBody() {
         </li>
       </ol>
 
-      <h2 id="faq">Frequently Asked Questions</h2>
-      <p>
-        <strong>How much do AI Overviews reduce click-through rate?</strong>
-        <br />
-        Across 300,000 informational keywords studied by Ahrefs, the average position-one organic
-        click-through rate dropped from 3.9% on queries without an AI Overview to 1.6% on queries
-        with one — a 58% reduction.
-      </p>
-      <p>
-        <strong>Does llms.txt improve rankings in ChatGPT or Perplexity?</strong>
-        <br />
-        On its own, <code>llms.txt</code> is a lightweight machine-readability index rather than a
-        ranking booster. It helps document site structure alongside <code>sitemap.xml</code> and
-        JSON-LD, but real search and AI citations come from original data, live tools, and
-        production case studies.
-      </p>
-      <p>
-        <strong>Should a developer portfolio or small SaaS stop writing blog posts?</strong>
-        <br />
-        Stop publishing generic definitional essays that summarize existing documentation. Keep
-        publishing original engineering case studies, dated regulatory or benchmark analysis, and
-        interactive tools that require a visit to use.
-      </p>
 
       <p>
         Want to build a high-performance Next.js product, interactive web tool, or technical SEO

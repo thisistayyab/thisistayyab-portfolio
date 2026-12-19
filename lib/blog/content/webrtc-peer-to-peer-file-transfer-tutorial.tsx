@@ -15,7 +15,7 @@ export function WebrtcPeerToPeerFileTransferTutorialBody() {
         <a href="https://relay.thisistayyab.dev" target="_blank" rel="noopener noreferrer">
           relay.thisistayyab.dev
         </a>
-        ) — a zero-signup, privacy-first real-time workspace that pairs an instant collaborative
+        ), a zero-signup, privacy-first real-time workspace that pairs an instant collaborative
         room notepad with <strong>browser-to-browser WebRTC peer-to-peer file transfer</strong>. Once
         two devices join the same short room code, files stream directly between the two browsers
         over a DTLS-encrypted <code>RTCDataChannel</code>. No file bytes are ever uploaded to S3,
@@ -39,7 +39,7 @@ export function WebrtcPeerToPeerFileTransferTutorialBody() {
         <li>
           <strong>Signaling (How peers find each other):</strong> Two browsers on the internet
           cannot open a socket to each other out of thin air. They need a lightweight rendezvous
-          channel — in Relay&apos;s case, a <strong>Node.js + Express + Socket.IO</strong> server —
+          channel, in Relay&apos;s case, a <strong>Node.js + Express + Socket.IO</strong> server,
           solely to exchange session descriptions (SDP offer and answer) and network path candidates
           (ICE candidates). Signaling carries ~2 KB of JSON handshake metadata; it never touches
           your files.
@@ -49,7 +49,7 @@ export function WebrtcPeerToPeerFileTransferTutorialBody() {
           know its own public IP and port mapping behind your home or office router. A{" "}
           <strong>STUN</strong> server is a tiny echo service that tells each browser &quot;here is
           the public IP:port your router assigned you,&quot; allowing the two browsers to punch a
-          direct UDP path to each other. On the ~10–15% of enterprise or cellular networks with
+          direct UDP path to each other. On the ~10-15% of enterprise or cellular networks with
           strict symmetric NATs where direct hole-punching is blocked, a <strong>TURN</strong> relay
           forwards the encrypted packets without ever having the keys to decrypt them.
         </li>
@@ -107,7 +107,7 @@ export function createPeerConnection(socket: Socket, targetPeerId: string) {
       </p>
 
       <h2 id="chunking-and-backpressure">
-        Step 2: Why Naive File Sending Fails — Chunking &amp; Backpressure
+        Step 2: Why Naive File Sending Fails, Chunking &amp; Backpressure
       </h2>
       <p>
         A naive WebRTC send implementation reads a file into an <code>ArrayBuffer</code> and calls{" "}
@@ -225,28 +225,6 @@ export async function sendFileOverChannel(
         </li>
       </ul>
 
-      <h2 id="faq">Frequently Asked Questions</h2>
-      <p>
-        <strong>Are WebRTC data channels encrypted by default?</strong>
-        <br />
-        Yes. Every WebRTC data channel is mandatorily encrypted end-to-end between the two browsers
-        using DTLS (Datagram Transport Layer Security). Neither the signaling server nor STUN
-        servers can read the payload.
-      </p>
-      <p>
-        <strong>Why do you need backpressure control when sending files over WebRTC?</strong>
-        <br />
-        Reading a multi-hundred-megabyte file from disk is much faster than network upload speed.
-        Monitoring <code>RTCDataChannel.bufferedAmountLowThreshold</code> prevents the sender&apos;s
-        SCTP buffer from overflowing and dropping the channel.
-      </p>
-      <p>
-        <strong>What happens when two peers are behind strict symmetric NATs?</strong>
-        <br />
-        Direct peer-to-peer hole punching via STUN fails on symmetric NATs (roughly 10% to 15% of
-        enterprise or cellular networks), requiring a TURN relay server that forwards the
-        DTLS-encrypted packets without decrypting them.
-      </p>
 
       <p>
         Try <Link href="/projects/relay">Relay</Link> live across two devices at{" "}

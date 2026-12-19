@@ -13,7 +13,7 @@ export function imageWebpPath(path: string) {
 
 /**
  * Static assets that also ship a .jpg sibling under /public.
- * Only these may be mapped to .jpg for crawler-facing URLs — guessing would 404.
+ * Only these may be mapped to .jpg for crawler-facing URLs, guessing would 404.
  */
 const JPG_SIBLINGS = new Set([
   "/images/og",

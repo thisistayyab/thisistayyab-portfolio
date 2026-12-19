@@ -46,7 +46,7 @@ export function getRelatedPosts(currentSlug: string, tags: string[], limit = 3):
   return [...ranked, ...filler].slice(0, limit)
 }
 
-/** Most recent content change across all posts — used for blog index lastmod and the feed. */
+/** Most recent content change across all posts, used for blog index lastmod and the feed. */
 export function getLatestPostUpdate(): string | null {
   return PUBLISHED_POSTS.reduce<string | null>(
     (latest, post) => (!latest || post.updatedAt > latest ? post.updatedAt : latest),

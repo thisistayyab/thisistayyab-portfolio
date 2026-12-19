@@ -1,4 +1,4 @@
-/** Shared motion tokens — CSS-driven; no runtime animation library. */
+/** Shared motion tokens, CSS-driven; no runtime animation library. */
 
 export const REVEAL_STAGGER_MS = 80
 export const REVEAL_DURATION_MS = 650
