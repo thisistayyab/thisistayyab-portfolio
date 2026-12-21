@@ -14,13 +14,9 @@ import {
 import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
-  title: "404: Page Not Found | Tayyab",
+  title: { absolute: "404: Page Not Found | Tayyab" },
   description:
     "The page you requested could not be found. Explore Tayyab's full stack web development projects, engineering articles, and services.",
-  robots: {
-    index: false,
-    follow: true,
-  },
 }
 
 const quickDestinations: readonly {

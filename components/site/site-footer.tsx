@@ -5,6 +5,7 @@ import { SiLeetcode } from "react-icons/si"
 import Link from "next/link"
 
 import { SocialIcon } from "@/components/site/social-icon"
+import { CookieSettingsLink } from "@/components/site/cookie-settings-link"
 import { NavCtaLink } from "@/components/site/cta-link"
 import { NavOrb } from "@/components/site/nav-orb"
 import {
@@ -12,6 +13,7 @@ import {
   contentCardClassName,
   statIconClassName,
 } from "@/components/site/site-styles"
+import { isAdSenseEnabled } from "@/lib/adsense"
 import { letsTalkDescription, letsTalkHref, navItems, profileEmail, SITE_NAME } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -79,11 +81,20 @@ export function SiteFooter() {
                 {SITE_NAME}
               </Link>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-400 sm:text-[0.95rem]">
-                Full stack developer building fast, reliable web products with React, Next.js, and
-                Node.js.
+                Full stack &amp; mobile developer building fast web and cross-platform apps with
+                React, Next.js, React Native, and Node.js. Founder of{" "}
+                <a
+                  href="https://taylancetech.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-300 underline decoration-white/25 underline-offset-4 transition-colors hover:text-cyan-300"
+                >
+                  Taylance Tech
+                </a>
+                .
               </p>
               <p className="mt-2 text-sm text-slate-500">
-                Available for freelance &amp; contract full stack projects worldwide.
+                Available for freelance web &amp; mobile projects worldwide.
               </p>
             </div>
 
@@ -187,7 +198,7 @@ export function SiteFooter() {
       <div className="border-t border-white/8 bg-[rgba(4,6,14,0.65)]">
         <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-3 px-5 py-5 text-center sm:flex-row sm:px-6 sm:text-left lg:px-4">
           <p className="text-xs text-slate-500 sm:text-sm">
-            &copy; {year} Tayyab. All rights reserved.
+            &copy; {year} Tayyab Aslam. All rights reserved.
           </p>
           <nav
             className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-500 sm:text-sm"
@@ -210,6 +221,7 @@ export function SiteFooter() {
             >
               Terms
             </Link>
+            <CookieSettingsLink enabled={isAdSenseEnabled()} />
             <span className="hidden text-slate-700 sm:inline" aria-hidden="true">
               ·
             </span>

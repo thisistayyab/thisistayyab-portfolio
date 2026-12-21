@@ -6,9 +6,9 @@ import {
   Database,
   Download,
   Globe,
-  Laptop,
   Link2,
   Rocket,
+  Smartphone,
   Star,
   Trophy,
   type LucideIcon,
@@ -39,7 +39,7 @@ import { buildTestimonialsItemListJsonLd } from "@/components/site/testimonials-
 import { TestimonialsSection } from "@/components/site/testimonials-section"
 import { careerRoadmapMilestones } from "@/app/(site)/(portfolio)/experience/page"
 import { portfolioServices } from "@/app/(site)/(portfolio)/services/page"
-import { testimonials as homeTestimonials } from "@/app/(site)/(portfolio)/testimonials/page"
+import { clientTestimonials } from "@/lib/data/testimonials"
 import {
   glassBadgeClassName,
   type GlassRim,
@@ -53,7 +53,7 @@ import {
 } from "@/components/site/site-styles"
 import { buildPageMetadata } from "@/lib/site-metadata"
 import { auditblocProject } from "@/lib/data/auditbloc-project"
-import { relayProject } from "@/lib/data/relay-project"
+import { sufficeProject } from "@/lib/data/suffice-project"
 import { tillqorinProject } from "@/lib/data/tillqorin-project"
 import { projectPortfolioUrl } from "@/lib/portfolio-project-json-ld"
 import { buildPersonJsonLd } from "@/lib/person-json-ld"
@@ -92,7 +92,7 @@ const homeTestimonialsIntro =
   "Client feedback from freelance and contract full stack web development work delivered by Tayyab."
 
 const homeServicesIntro =
-  "Full stack software development services by Tayyab: SaaS product development, custom web applications, Node.js REST APIs, AI automation, PostgreSQL database architecture, cloud deployment, and technical SEO."
+  "Full stack web and mobile app development services by Tayyab: SaaS product development, React Native / Expo mobile apps, custom web applications, Node.js REST APIs, AI automation, PostgreSQL architecture, cloud deployment, and technical SEO."
 
 type HeroTagItem = {
   label: string
@@ -141,9 +141,9 @@ const heroTags: readonly HeroTagItem[] = [
     rimTone: "violet-quiet",
   },
   {
-    label: "Freelance Dev",
-    icon: Laptop,
-    iconClassName: "size-[0.88rem] shrink-0 text-purple-300 fill-purple-400/20",
+    label: "React Native / Expo",
+    icon: Smartphone,
+    iconClassName: "size-[0.88rem] shrink-0 text-sky-300",
     rimTone: "violet-diag",
   },
   {
@@ -157,25 +157,25 @@ const heroTags: readonly HeroTagItem[] = [
 
 const homeFeaturedProjects: PortfolioProject[] = [
   tillqorinProject,
+  sufficeProject,
   auditblocProject,
-  relayProject,
 ]
 
 const homeFaq = [
   {
     question: "Who is Tayyab and what is his current role?",
     answer:
-      "Tayyab (Tayyab Aslam) works full-time as an independent Full Stack Developer and contract software engineer with 3+ years of experience specializing in React, Next.js (App Router), TypeScript, Node.js, Express, FastAPI, and PostgreSQL. He builds production-grade SaaS platforms, AI applications, real-time WebRTC/WebSocket tools, and REST APIs for global startups and businesses.",
+      "Tayyab Aslam works as a Full Stack & Mobile App Developer and Founder of Taylance Tech with 3+ years of production experience specializing in React, Next.js (App Router), React Native, Expo, TypeScript, Node.js, Express, FastAPI, PostgreSQL, and SQLite. He builds production SaaS platforms, offline-first mobile apps, AI applications, and REST APIs for global startups and businesses.",
   },
   {
     question: "What are Tayyab's featured production projects?",
     answer:
-      "Tayyab's flagship projects include Tillqorin POS (a retail commerce OS and web billing platform at pos.taylancetech.com), AuditBloc (an automated web accessibility WCAG, GDPR cookie, and AI disclosure scanner at auditbloc.taylancetech.com), Taylance CRM (a B2B clients, leads, and projects dashboard at crm.taylancetech.com), and Relay (a privacy-first real-time text notepad and WebRTC peer-to-peer file transfer tool at relay.thisistayyab.dev).",
+      "Tayyab's flagship work includes Tillqorin POS (a retail commerce OS at pos.taylancetech.com), Suffice (an offline-first React Native & SQLite expense tracker in Google Play testing), AuditBloc (an automated web accessibility WCAG and compliance scanner at auditbloc.taylancetech.com), Taylance CRM (at crm.taylancetech.com), and Relay (a privacy-first WebRTC P2P file transfer app at relay.thisistayyab.dev).",
   },
   {
-    question: "Is Tayyab available for freelance, contract, or full-time roles?",
+    question: "Is Tayyab available for freelance, contract, or mobile app projects?",
     answer:
-      "Yes. Tayyab is actively available for freelance software projects, contract development, and technical consulting for startups and companies worldwide. He takes projects from initial concept through architecture, design, and cloud deployment.",
+      "Yes. Tayyab is available for freelance web and mobile software projects, contract engineering, and technical consulting worldwide through direct 1-on-1 engagements and founder-led delivery at Taylance Tech (taylancetech.com).",
   },
   {
     question: "What is Tayyab's background in Data Structures and Algorithms?",
@@ -214,10 +214,10 @@ export default function HomePage() {
       <JsonLd data={buildPersonJsonLd(SITE_URL)} />
       <JsonLd data={buildExperienceItemListJsonLd(careerRoadmapMilestones, SITE_URL, "/")} />
 
-      {homeTestimonials.length > 0 && (
+      {clientTestimonials.length > 0 && (
         <JsonLd
           data={buildTestimonialsItemListJsonLd(
-            homeTestimonials,
+            clientTestimonials,
             SITE_URL,
             "/",
             homeTestimonialsIntro,
@@ -253,8 +253,8 @@ export default function HomePage() {
           about: {
             "@type": "Person",
             "@id": personId(SITE_URL),
-            name: "Tayyab",
-            jobTitle: "Full Stack Developer",
+            name: "Tayyab Aslam",
+            jobTitle: "Full Stack & Mobile App Developer",
             url: `${SITE_URL}/`,
           },
           primaryImageOfPage: {
@@ -269,7 +269,7 @@ export default function HomePage() {
         data={{
           "@context": "https://schema.org",
           "@type": "ItemList",
-          name: "Featured Web Development Projects by Tayyab",
+          name: "Featured Web & Mobile Development Projects by Tayyab",
           itemListElement: homeFeaturedProjects.map((project, index) => ({
             "@type": "ListItem",
             position: index + 1,
@@ -278,7 +278,9 @@ export default function HomePage() {
               "@id": projectPortfolioUrl(SITE_URL, project),
               name: project.name,
               description: project.description,
-              url: project.link || projectPortfolioUrl(SITE_URL, project),
+              url: project.detailPath
+                ? projectPortfolioUrl(SITE_URL, project)
+                : project.link || projectPortfolioUrl(SITE_URL, project),
               image: {
                 "@type": "ImageObject",
                 url: projectImageUrl(project.image),
@@ -288,7 +290,7 @@ export default function HomePage() {
                 description: project.imageAlt,
               },
               applicationCategory: project.applicationCategory ?? "WebApplication",
-              operatingSystem: "Web Browser",
+              operatingSystem: project.operatingSystem ?? "Web Browser",
               offers: {
                 "@type": "Offer",
                 price: "0",
@@ -342,8 +344,8 @@ export default function HomePage() {
                 </h1>
               </HeroItem>
               <p className="sr-only">
-                Tayyab, full stack developer for hire. React, Next.js, Node.js, PostgreSQL, and
-                REST APIs.
+                Tayyab Aslam, full stack and mobile app developer for hire. React, Next.js,
+                React Native, Expo, Node.js, PostgreSQL, SQLite, and REST APIs.
               </p>
 
               <HeroItem>
@@ -354,10 +356,10 @@ export default function HomePage() {
                   />
                   I design and build{" "}
                   <strong className="font-semibold text-[#28EBFF]">
-                    fast, scalable web applications
+                    fast, scalable web &amp; mobile applications
                   </strong>{" "}
-                  that rank, perform, and convert, from pixel-perfect React frontends
-                  to production-grade Node.js backends.
+                  that rank, perform, and convert, from pixel-perfect React and React Native
+                  interfaces to production-grade Node.js backends.
                 </p>
               </HeroItem>
 
@@ -367,11 +369,10 @@ export default function HomePage() {
                   itemProp="description"
                 >
                 With <strong>3+ years shipping code that handles real traffic</strong>,
-                I&apos;ve turned product ideas into live applications using React, Next.js,
-                Node.js, and PostgreSQL. My engineering decisions are backed by deep
-                algorithmic practice, <strong>1,150+ LeetCode problems solved</strong>.
-                Whether you need a landing page, a SaaS dashboard, or a full backend API,
-                I deliver software that&apos;s built to last.
+                I turn product ideas into live web and mobile apps using React, Next.js, React
+                Native (Expo), Node.js, and PostgreSQL/SQLite. My engineering decisions are backed
+                by <strong>1,150+ LeetCode problems solved</strong>, whether you need a SaaS
+                platform, mobile app, or backend API.
               </p>
               </HeroItem>
 
@@ -488,14 +489,14 @@ export default function HomePage() {
                       <span className="text-fuchsia-400">role</span>
                       <span className="text-slate-200">: </span>
                       <span className="text-emerald-300 [text-shadow:0_0_10px_rgba(110,231,183,0.28)]">
-                        &apos;Full Stack Developer&apos;
+                        &apos;Full Stack &amp; Mobile Dev&apos;
                       </span>
                       <span className="text-slate-200">,</span>
                       {"\n  "}
                       <span className="text-fuchsia-400">passion</span>
                       <span className="text-slate-200">: </span>
                       <span className="text-emerald-300 [text-shadow:0_0_10px_rgba(110,231,183,0.28)]">
-                        &apos;Building amazing things on{"\n  "}the web&apos;
+                        &apos;Building fast web &amp;{"\n  "}mobile products&apos;
                       </span>
                       {"\n"}
                       <span className="text-slate-100">{"}"}</span>
@@ -571,25 +572,35 @@ export default function HomePage() {
           <div className="mx-auto mb-8 h-px w-12 bg-white/15" aria-hidden="true" />
 
           <p className="mb-5 text-base leading-relaxed text-slate-400 sm:text-[1.05rem] sm:leading-[1.85]">
-            I&apos;m Tayyab, a{" "}
-            <strong className="font-semibold text-slate-200">full stack web developer</strong>{" "}
-            who partners with startups, SaaS teams, and growing businesses to turn product
-            ideas into{" "}
+            I&apos;m Tayyab Aslam, a{" "}
+            <strong className="font-semibold text-slate-200">
+              full stack &amp; mobile app developer
+            </strong>{" "}
+            and founder of{" "}
+            <a
+              href="https://taylancetech.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-violet-300 underline decoration-violet-400/35 underline-offset-2 hover:text-violet-200"
+            >
+              Taylance Tech
+            </a>
+            , partnering with startups, SaaS teams, and growing businesses to turn product ideas into{" "}
             <strong className="font-semibold text-slate-200">
               reliable, well-architected software
             </strong>.
           </p>
 
           <p className="mb-5 text-base leading-relaxed text-slate-400 sm:text-[1.05rem] sm:leading-[1.85]">
-            From responsive React interfaces and RESTful APIs to PostgreSQL data layers
-            and cloud deployments, I own the full delivery cycle. Every decision,
-            from component architecture to database indexing, is guided by a focus on{" "}
+            From responsive React websites and offline-first React Native apps to RESTful APIs,
+            PostgreSQL data layers, and cloud deployments, I own the full delivery cycle. Every
+            decision, from component architecture to database indexing, is guided by a focus on{" "}
             <strong className="font-semibold text-slate-200">
               performance, maintainability, and long-term value
             </strong>.{" "}
             If you&apos;re looking to{" "}
             <strong className="font-semibold text-slate-200">
-              hire a developer who treats your product like their own
+              hire an engineer who treats your product like their own
             </strong>{" "}
             let&apos;s talk.
           </p>
@@ -634,13 +645,22 @@ export default function HomePage() {
 
             <p className="text-base leading-relaxed text-slate-400 sm:text-[1.05rem] sm:leading-[1.85]">
               Deployed{" "}
-              <strong className="font-semibold text-slate-200">production web applications</strong>{" "}
+              <strong className="font-semibold text-slate-200">
+                production web &amp; mobile applications
+              </strong>{" "}
               including{" "}
               <Link
                 href="/projects/tillqorin"
                 className="font-semibold text-violet-300 underline decoration-violet-400/35 underline-offset-2 hover:text-violet-200"
               >
                 Tillqorin POS
+              </Link>
+              ,{" "}
+              <Link
+                href="/projects/suffice"
+                className="font-semibold text-violet-300 underline decoration-violet-400/35 underline-offset-2 hover:text-violet-200"
+              >
+                Suffice
               </Link>
               ,{" "}
               <Link
@@ -663,15 +683,8 @@ export default function HomePage() {
               >
                 Relay
               </Link>
-              ,{" "}
-              <Link
-                href="/projects/youtube-downloader"
-                className="font-semibold text-violet-300 underline decoration-violet-400/35 underline-offset-2 hover:text-violet-200"
-              >
-                YouTube Downloader
-              </Link>
-              , SaaS dashboards, REST APIs, Supabase backends, and client work built with React,
-              Next.js, Node.js, and PostgreSQL.
+              , SaaS dashboards, REST APIs, offline SQLite apps, and client work built with React,
+              Next.js, React Native, Node.js, and PostgreSQL.
             </p>
           </div>
 
@@ -700,7 +713,7 @@ export default function HomePage() {
       </FadeIn>
 
       <FadeIn>
-        <TestimonialsSection testimonials={homeTestimonials} variant="home" />
+        <TestimonialsSection testimonials={clientTestimonials} variant="home" />
       </FadeIn>
 
       <FadeIn>

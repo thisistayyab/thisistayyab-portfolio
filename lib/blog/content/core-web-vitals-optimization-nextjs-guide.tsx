@@ -1,264 +1,323 @@
+import Image from "next/image"
 import Link from "next/link"
 
 export function CoreWebVitalsOptimizationNextjsGuideBody() {
   return (
     <>
       <p>
-        A Next.js site can score 99 in a local Lighthouse run on a MacBook Pro and still fail Google
-        Search Console&apos;s <strong>Core Web Vitals</strong> assessment in the real world, or sit
-        unindexed for weeks because a subtle canonical, sitemap, or redirect mistake split its crawl
-        signals in half. Performance and technical SEO are not two separate checklists; in the
-        Next.js App Router, they are governed by the exact same rendering, asset-loading, and HTTP
-        response decisions.
+        A Next.js site can score 99 in a local Lighthouse audit and still fail Google Search
+        Console&apos;s{" "}
+        <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener noreferrer">
+          Core Web Vitals
+        </a>{" "}
+        assessment in the field, or struggle to index cleanly because a canonical, sitemap, or
+        redirect mistake split crawl signals. Performance and technical SEO are governed by the
+        same rendering, asset-loading, and HTTP response choices in the Next.js App Router.
       </p>
       <p>
-        This guide combines the exact <strong>Core Web Vitals (LCP, INP, CLS)</strong> fixes and the{" "}
-        <strong>production technical SEO architecture</strong> I use on{" "}
-        <Link href="/">thisistayyab.dev</Link> and client Next.js applications into a single
-        engineering reference.
+        This guide walks through the concrete <strong>LCP, INP, and CLS optimizations</strong> and{" "}
+        <strong>production technical SEO checks</strong> used on{" "}
+        <Link href="/">thisistayyab.dev</Link> and client Next.js builds.
       </p>
 
       <h2 id="lab-vs-field-data">
-        Part 1: Why Lab Scores Lie, Field Data (CrUX) and the 75th Percentile Rule
+        Part 1: Lab Scores vs. Field Data (CrUX and the 75th Percentile)
       </h2>
       <p>
-        Google does not rank pages based on what Lighthouse reports on your developer machine. Search
-        ranking signals use <strong>Chrome User Experience Report (CrUX)</strong> field data
-        evaluated at the <strong>75th percentile (p75)</strong> of real user loads over a rolling
-        28-day window:
+        Google evaluates search performance using real-user{" "}
+        <a href="https://developer.chrome.com/docs/crux" target="_blank" rel="noopener noreferrer">
+          Chrome User Experience Report (CrUX)
+        </a>{" "}
+        telemetry at the <strong>75th percentile (p75)</strong> of page loads over a rolling 28-day
+        window:
       </p>
       <ul>
         <li>
-          <strong>Largest Contentful Paint (LCP):</strong> Must be <strong>&le; 2.5 seconds</strong>{" "}
-          at p75. Measures how quickly the main hero image or headline block renders on screen.
-        </li>
-        <li>
-          <strong>Interaction to Next Paint (INP):</strong> Must be{" "}
-          <strong>&le; 200 milliseconds</strong> at p75. Replaced First Input Delay (FID) and
-          measures the worst-case main-thread latency across <em>every</em> click, tap, and key
-          press during the entire page visit.
-        </li>
-        <li>
-          <strong>Cumulative Layout Shift (CLS):</strong> Must be <strong>&le; 0.1</strong> at p75.
-          Measures unexpected visual movement of visible elements after initial paint.
-        </li>
-      </ul>
-      <p>
-        Because Google evaluates the 75th percentile, if 70% of your visitors are on fast desktop
-        connections (LCP 1.1s) and 30% are on mid-tier Android phones over 4G (LCP 3.4s), your URL
-        group fails. Every optimization below targets that p75 mobile tail.
-      </p>
-
-      <h2 id="fixing-lcp-in-nextjs">
-        Part 2: Fixing Largest Contentful Paint (LCP) in Next.js App Router
-      </h2>
-      <p>
-        An LCP budget of 2,500ms breaks down into four sub-phases: <strong>TTFB</strong> (Time to
-        First Byte), <strong>Resource Load Delay</strong>, <strong>Resource Load Duration</strong>,
-        and <strong>Element Render Delay</strong>. When LCP exceeds 2.5s in Next.js, one of these
-        four mistakes is almost always the culprit:
-      </p>
-
-      <h3>1. Missing Priority and Sizes on the Hero Image</h3>
-      <p>
-        By default, images may wait until layout completes before the browser discovers their
-        priority. On your above-the-fold hero image (whether using <code>next/image</code> or a
-        static <code>&lt;picture&gt;</code> element serving AVIF + WebP), always set explicit{" "}
-        <code>priority</code> (which injects a <code>&lt;link rel=&quot;preload&quot;&gt;</code>{" "}
-        hint and <code>fetchPriority=&quot;high&quot;</code>), never set{" "}
-        <code>loading=&quot;lazy&quot;</code> on an above-the-fold image, and always provide an
-        accurate <code>sizes</code> attribute:
-      </p>
-      <pre>
-        <code>{`<Image
-  src="/images/projects/tillqorin.webp"
-  alt="Tillqorin POS retail register and inventory dashboard"
-  width={1280}
-  height={800}
-  priority
-  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 720px"
-  className="h-auto w-full object-cover"
-/>`}</code>
-      </pre>
-      <p>
-        If you use <code>fill</code> without <code>sizes</code>, the browser assumes{" "}
-        <code>100vw</code> and downloads a desktop-sized image on a 390px phone screen, adding
-        hundreds of milliseconds to Resource Load Duration on mobile networks.
-      </p>
-
-      <h3>2. Accidental Dynamic Rendering Inflating TTFB</h3>
-      <p>
-        If your page reads <code>cookies()</code>, <code>headers()</code>, or uncached{" "}
-        <code>searchParams</code> at the top of a Server Component when the content is actually
-        static, every visitor waits for a cold server render instead of receiving a CDN-cached HTML
-        response in 30ms. Keep marketing pages, project case studies, and blog articles statically
-        prerendered at build time (or cached via ISR) so TTFB stays under 100ms globally.
-      </p>
-
-      <h3>3. Client-Rendered Hero Text Hidden Behind Motion Libraries</h3>
-      <p>
-        A classic portfolio anti-pattern is wrapping the hero <code>&lt;h1&gt;</code> and lead
-        paragraph in a client animation wrapper that initializes with{" "}
-        <code>style=&#123;&#123; opacity: 0 &#125;&#125;</code> until React hydrates and Framer
-        Motion runs its <code>useEffect</code>. Chrome does not count an element with{" "}
-        <code>opacity: 0</code> as painted for LCP! Even if your HTML arrives in 40ms, your LCP is
-        delayed until JavaScript downloads, parses, hydrates, and finishes the fade-in animation.
-        Keep your hero heading and primary image visible in the initial SSR paint or use CSS-driven
-        animations that do not block initial visibility.
-      </p>
-
-      <h2 id="fixing-inp-in-nextjs">
-        Part 3: Fixing Interaction to Next Paint (INP), Taming the Main Thread
-      </h2>
-      <p>
-        INP measures the time from a user interaction (clicking a filter pill, opening the mobile
-        navigation drawer, typing into a search box) to the moment the browser actually paints the
-        next visual frame. To keep INP well under 200ms:
-      </p>
-      <ol>
-        <li>
-          <strong>Keep components Server Components by default:</strong> Every kilobyte of JavaScript
-          shipped via <code>&quot;use client&quot;</code> must be parsed and hydrated on the main
-          thread. Push <code>&quot;use client&quot;</code> down to the smallest interactive leaf
-          (the search input, the mobile sheet trigger, the share button) rather than marking entire
-          page templates as client components.
-        </li>
-        <li>
-          <strong>Yield or defer heavy work on input events:</strong> If a search input filters a
-          large list AND updates analytics or URL state, update the controlled input value
-          immediately and wrap non-urgent filtering in React 19&apos;s{" "}
-          <code>useTransition</code> or <code>useDeferredValue</code> so typing never stutters.
-        </li>
-        <li>
-          <strong>Avoid layout thrashing inside scroll and pointer listeners:</strong> Never read{" "}
-          <code>getBoundingClientRect()</code> and write DOM styles in an unthrottled{" "}
-          <code>mousemove</code> or <code>scroll</code> handler. Prefer CSS transforms (
-          <code>transform</code>, <code>opacity</code>) that run on the compositor thread without
-          blocking main-thread input handling.
-        </li>
-      </ol>
-
-      <h2 id="fixing-cls-in-nextjs">
-        Part 4: Fixing Cumulative Layout Shift (CLS), Zero Unexpected Movement
-      </h2>
-      <p>CLS is the easiest Core Web Vital to lock at <code>0.00</code> once you enforce three rules:</p>
-      <ul>
-        <li>
-          <strong>Reserve aspect-ratio boxes for every media element:</strong> Always pass explicit{" "}
-          <code>width</code> and <code>height</code> props on images, or wrap responsive cards in a
-          fixed aspect-ratio container (<code>aspect-[16/9]</code> or <code>aspect-[16/10]</code>) so
-          the browser reserves exact vertical space before a single byte of the image loads.
+          <strong>
+            <a
+              href="https://web.dev/articles/optimize-lcp"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Largest Contentful Paint (LCP)
+            </a>
+            :
+          </strong>{" "}
+          <strong>&le; 2.5 seconds</strong> at p75 (how fast the hero image or main headline paints).
         </li>
         <li>
           <strong>
-            Self-host fonts with <code>next/font/local</code> and metric overrides:
+            <a
+              href="https://web.dev/articles/optimize-inp"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Interaction to Next Paint (INP)
+            </a>
+            :
           </strong>{" "}
-          External Google Font stylesheets require extra DNS/TLS handshakes and often swap in with
-          different line heights. Loading local variable WOFF2 fonts via{" "}
-          <code>next/font/local</code> with <code>display: &quot;swap&quot;</code> and matching
-          fallback metrics prevents late font reflows.
+          <strong>&le; 200 milliseconds</strong> at p75 (worst-case interaction latency across the
+          full session lifecycle).
         </li>
         <li>
-          <strong>Never inject banners or dynamic cards above existing content:</strong> If a status
-          toast, cookie prompt, or async widget loads after initial paint, render it as a fixed
-          overlay or reserve a minimum height (<code>min-h-[260px]</code>) in the skeleton slot.
+          <strong>
+            <a
+              href="https://web.dev/articles/optimize-cls"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Cumulative Layout Shift (CLS)
+            </a>
+            :
+          </strong>{" "}
+          <strong>&le; 0.1</strong> at p75 (unexpected visual movement after initial paint).
+        </li>
+      </ul>
+
+      <p>
+        Because Google evaluates the 75th percentile across a 28-day window, if 70% of sessions run
+        on desktop fiber (LCP 1.1s) while 30% run on mid-tier mobile connections (LCP 3.4s), the
+        URL group fails assessment. Every optimization below targets that slower p75 mobile tail.
+      </p>
+
+      <h2 id="fixing-lcp-in-nextjs">
+        Part 2: Fixing LCP in Next.js App Router (Images, Fonts &amp; TTFB)
+      </h2>
+      <p>
+        An LCP budget of 2,500ms breaks into four sub-phases: Time to First Byte (TTFB), Resource
+        Load Delay, Resource Load Duration, and Element Render Delay. Most LCP regressions in App
+        Router happen when one of three mistakes sneaks into a layout or hero section:
+      </p>
+      <ul>
+        <li>
+          <strong>Delayed hero discovery:</strong> Omitting <code>priority</code> on the primary
+          hero{" "}
+          <a
+            href="https://nextjs.org/docs/app/getting-started/images"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <code>next/image</code>
+          </a>{" "}
+          or omitting accurate <code>sizes</code> with <code>fill</code> causes mobile browsers to
+          fetch desktop-sized bundles late in layout.
+        </li>
+        <li>
+          <strong>Accidental dynamic opt-in inflating TTFB:</strong> Calling <code>cookies()</code>{" "}
+          or <code>headers()</code> in a root layout or marketing Server Component forces cold
+          per-request rendering instead of serving CDN-cached HTML in ~30ms.
+        </li>
+        <li>
+          <strong>Motion wrappers hiding hero paint:</strong> Initializing a hero{" "}
+          <code>&lt;h1&gt;</code> or featured visual at <code>opacity: 0</code> until client
+          hydration finishes blocks Chrome&apos;s LCP candidate timestamp until JavaScript downloads,
+          parses, and animates.
+        </li>
+      </ul>
+      <p>
+        Pair self-hosted variable fonts via <code>next/font/local</code> with{" "}
+        <code>display: &quot;swap&quot;</code> and explicit <code>priority</code> +{" "}
+        <code>fetchPriority=&quot;high&quot;</code> on above-the-fold media:
+      </p>
+      <pre>
+        <code>{`import localFont from "next/font/local"
+import Image from "next/image"
+
+export const outfit = localFont({
+  src: "./fonts/outfit-latin.woff2",
+  variable: "--font-outfit",
+  weight: "100 900",
+  display: "swap",
+})
+
+export function HeroBanner() {
+  return (
+    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl">
+      <Image
+        src="/images/projects/tillqorin.webp"
+        alt="Tillqorin POS retail register and inventory workspace"
+        width={1280}
+        height={800}
+        priority
+        fetchPriority="high"
+        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 720px"
+        className="h-full w-full object-cover"
+      />
+    </div>
+  )
+}`}</code>
+      </pre>
+      <figure className="my-8 overflow-hidden rounded-xl border border-white/10 bg-[#050818]">
+        <Image
+          src="/images/projects/tillqorin.webp"
+          alt="Tillqorin POS interface framed with explicit width and height for zero CLS"
+          width={1280}
+          height={800}
+          className="!my-0 h-auto w-full object-cover"
+        />
+        <figcaption className="border-t border-white/10 px-4 py-2.5 text-xs text-slate-400">
+          Explicit dimensions and aspect-ratio containers lock layout geometry before image bytes
+          finish downloading, holding CLS near zero.
+        </figcaption>
+      </figure>
+
+      <h2 id="fixing-inp-in-nextjs">
+        Part 3: Keeping INP Under 200ms with Server Components and <code>useTransition</code>
+      </h2>
+      <p>
+        Every module marked <code>&quot;use client&quot;</code> adds JavaScript parse, bundle, and
+        hydration overhead on mobile CPUs, and synchronous analytics or third-party scripts loaded too
+        aggressively can block clicks on hydration. Keep page shells as Server Components, push client
+        boundaries down to interactive leaves, defer non-critical third-party scripts using{" "}
+        <code>afterInteractive</code> or <code>lazyOnload</code> strategies via <code>next/script</code>,
+        and wrap non-urgent filtering or tab transitions in React 19&apos;s{" "}
+        <code>useTransition</code> so typing and button clicks paint on the very next frame:
+      </p>
+      <pre>
+        <code>{`"use client"
+
+import { useState, useTransition } from "react"
+
+export function FilterableList({ items }: { items: { id: string; title: string }[] }) {
+  const [query, setQuery] = useState("")
+  const [filtered, setFiltered] = useState(items)
+  const [, startTransition] = useTransition()
+
+  function handleChange(nextQuery: string) {
+    setQuery(nextQuery) // Immediate input echo
+    startTransition(() => {
+      const normalized = nextQuery.trim().toLowerCase()
+      setFiltered(items.filter((item) => item.title.toLowerCase().includes(normalized)))
+    })
+  }
+
+  return (
+    <input
+      type="search"
+      value={query}
+      onChange={(e) => handleChange(e.target.value)}
+      aria-label="Filter items"
+      data-count={filtered.length}
+    />
+  )
+}`}</code>
+      </pre>
+
+      <h2 id="fixing-cls-in-nextjs">
+        Part 4: Locking CLS Near Zero
+      </h2>
+      <ul>
+        <li>
+          <strong>Explicit dimensions everywhere:</strong> Set <code>width</code>,{" "}
+          <code>height</code>, or fixed <code>aspect-[16/9]</code> containers on every image and
+          card preview.
+        </li>
+        <li>
+          <strong>Reserve space for consent banners and async slots:</strong> Never inject dynamic
+          banners into normal document flow above existing copy after hydration; overlay fixed
+          prompts cleanly instead.
+        </li>
+        <li>
+          <strong>Composite-only motion:</strong> Animate <code>transform</code> and{" "}
+          <code>opacity</code> rather than mutating layout-triggering properties like{" "}
+          <code>height</code> or <code>margin</code> on scroll.
         </li>
       </ul>
 
       <h2 id="technical-seo-checklist-for-nextjs">
-        Part 5: The Production Technical SEO Checklist for Next.js
+        Part 5: Production Technical SEO Checklist for Next.js
       </h2>
       <p>
-        Fast Core Web Vitals get crawlers and users through the door; clean technical SEO ensures
-        search engines and AI retrieval systems index the right URLs and consolidate authority onto
-        your canonical domain.
+        Aligning canonical tags, trailing slashes, sitemaps, and Schema.org graphs ensures Google
+        crawls and consolidates authority onto the right URLs. Notice how{" "}
+        <a
+          href="https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Next.js&apos;s <code>app/sitemap.ts</code> API
+        </a>{" "}
+        and{" "}
+        <a
+          href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Google&apos;s sitemap guidelines
+        </a>{" "}
+        work together:
       </p>
+      <pre>
+        <code>{`// app/sitemap.ts: match canonical host & omit build-time fake lastmod stamps
+import type { MetadataRoute } from "next"
+import { getPublishedPosts } from "@/lib/blog/queries"
+import { SITE_URL } from "@/lib/site"
 
-      <h3>1. Canonical URLs and Single-Hop Redirect Hygiene</h3>
-      <p>
-        Every indexable route should export a deterministic canonical URL via Next.js&apos;s{" "}
-        <code>Metadata</code> API (<code>alternates.canonical</code>). Enforce a single canonical
-        host and trailing-slash policy (`trailingSlash: false` in `next.config.ts`), and strip
-        tracking query parameters (`utm_*`, `fbclid`, `gclid`) in your proxy/middleware layer when
-        appropriate so marketing links never create duplicate cache entries or split ranking signals.
-        When retiring or merging older URLs (as we cover in our{" "}
-        <Link href="/blog/ai-overviews-cut-clicks-what-small-sites-should-publish-instead">
-          analysis of AI Overviews and content consolidation
-        </Link>
-        ), always map retired paths to their closest topical destination with a permanent{" "}
-        <code>301</code> / <code>308</code> redirect in <code>next.config.ts</code>.
-      </p>
+const STATIC_UPDATED = "2026-12-21"
 
-      <h3>2. Honest Sitemaps (`app/sitemap.ts`) and `robots.txt` (`app/robots.ts`)</h3>
-      <p>
-        Two sitemap mistakes silently hurt Next.js sites:
-      </p>
-      <ul>
+export default function sitemap(): MetadataRoute.Sitemap {
+  const staticPages: MetadataRoute.Sitemap = [
+    { url: SITE_URL, lastModified: STATIC_UPDATED, priority: 1 },
+    { url: \`\${SITE_URL}/projects\`, lastModified: STATIC_UPDATED, priority: 0.9 },
+    { url: \`\${SITE_URL}/services\`, lastModified: STATIC_UPDATED, priority: 0.9 },
+  ]
+
+  const blogPages: MetadataRoute.Sitemap = getPublishedPosts().map((post) => ({
+    url: \`\${SITE_URL}/blog/\${post.slug}\`,
+    lastModified: post.updatedAt.slice(0, 10),
+    priority: 0.7,
+  }))
+
+  return [...staticPages, ...blogPages]
+}`}</code>
+      </pre>
+      <ol>
         <li>
-          <strong>
-            Setting <code>lastModified: new Date()</code> on every build:
-          </strong>{" "}
-          If every deploy stamps today&apos;s timestamp onto every static page, Googlebot quickly
-          learns your <code>lastmod</code> dates are noise and ignores them. Store real{" "}
-          <code>updatedAt</code> timestamps per post and bump static route freshness dates only when
-          page content meaningfully changes.
+          <strong>Match canonicals and sitemap URLs byte-for-byte:</strong> With{" "}
+          <code>trailingSlash: false</code> in <code>next.config.ts</code>, ensure the root URL in{" "}
+          <code>app/sitemap.ts</code> matches <code>alternates.canonical</code> (
+          <code>https://thisistayyab.dev</code> without trailing slash mismatch), and use{" "}
+          <code>.webp</code> or <code>.jpg</code> URLs (never <code>.avif</code>) in social Open
+          Graph and sitemap <code>&lt;image:loc&gt;</code> tags.
         </li>
         <li>
-          <strong>
-            Using <code>.avif</code> URLs inside sitemap <code>&lt;image:loc&gt;</code> or OpenGraph
-            tags:
-          </strong>{" "}
-          While browsers love AVIF inside <code>&lt;picture&gt;</code> tags, several social
-          unfurlers and
-          image crawlers only reliably index WebP, PNG, or JPEG URLs in metadata and sitemaps.
-          Serve AVIF + WebP in the DOM, and point <code>og:image</code>, JSON-LD{" "}
-          <code>ImageObject</code>, and sitemap image entries to <code>.webp</code> or{" "}
-          <code>.jpg</code>.
-        </li>
-      </ul>
-
-      <h3>3. Connected Entity Graph with Schema.org JSON-LD</h3>
-      <p>
-        Instead of pasting isolated snippets of JSON-LD on random pages, connect your site&apos;s
-        entities with stable <code>@id</code> URIs:
-      </p>
-      <ul>
-        <li>
-          Define your canonical <code>Person</code> (or <code>Organization</code>) entity once with a
-          stable <code>@id</code> (e.g., <code>https://thisistayyab.dev/#person</code>), complete
-          with <code>sameAs</code> links to GitHub and LinkedIn.
+          <strong>Enforce single-hop 301 redirects for retired paths:</strong> When pruning or
+          consolidating older articles (see our{" "}
+          <Link href="/blog/ai-overviews-cut-clicks-what-small-sites-should-publish-instead">
+            AI Overviews &amp; content consolidation guide
+          </Link>
+          ), configure <code>permanent: true</code> redirects directly in{" "}
+          <code>next.config.ts</code>.
         </li>
         <li>
-          Reference that exact <code>@id</code> as the <code>author</code> and{" "}
-          <code>publisher</code> on every <code>BlogPosting</code>, the <code>author</code>/
-          <code>creator</code> on every <code>SoftwareApplication</code> case study (like{" "}
-          <Link href="/projects/tillqorin">Tillqorin POS</Link> and{" "}
-          <Link href="/projects/auditbloc">AuditBloc</Link>), and the <code>provider</code> on your
-          services list.
+          <strong>Use honest timestamps and connect Schema.org <code>@id</code> entities:</strong>{" "}
+          Keep <code>app/robots.ts</code> open to search and ad crawlers, and connect your{" "}
+          <code>Person</code> <code>@id</code> cleanly across <code>BlogPosting</code>,{" "}
+          <code>SoftwareApplication</code> (like <Link href="/projects/tillqorin">Tillqorin</Link>{" "}
+          and <Link href="/projects/auditbloc">AuditBloc</Link>), and <code>BreadcrumbList</code>{" "}
+          blocks:
         </li>
-        <li>
-          Add <code>BreadcrumbList</code> and <code>FAQPage</code> JSON-LD where visible breadcrumbs
-          and FAQ sections exist on the page.
-        </li>
-      </ul>
+      </ol>
+      <pre>
+        <code>{`// Connected Schema.org entity graph pattern (used across thisistayyab.dev)
+export function buildArticleGraph(url: string, headline: string, dateModified: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": url,
+    url,
+    headline,
+    dateModified,
+    author: { "@type": "Person", "@id": "https://thisistayyab.dev/about", name: "Tayyab Aslam" },
+    isPartOf: { "@id": "https://thisistayyab.dev/#website" },
+  }
+}`}</code>
+      </pre>
 
-      <h3>4. Machine-Readable Context (`llms.txt` and Semantic HTML)</h3>
       <p>
-        Alongside <code>/sitemap.xml</code>, <code>/robots.txt</code>, and <code>/feed.xml</code>,
-        serving a concise <code>/llms.txt</code> file at the domain root provides AI search engines
-        and retrieval agents with a structured summary of your primary pages, live applications, and
-        contact endpoints. Pair that with semantic HTML landmarks (<code>&lt;header&gt;</code>,{" "}
-        <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>,{" "}
-        <code>&lt;footer&gt;</code>) and server-rendered prose (see the performance half of this
-        guide above) so crawlers never have to execute heavy client bundles just to read your copy.
-      </p>
-
-
-      <p>
-        Need help optimizing Core Web Vitals, fixing Next.js App Router performance bottlenecks, or
-        architecting technical SEO for a high-traffic product? Check out my{" "}
-        <Link href="/services">Next.js and full stack engineering services</Link> or{" "}
-        <Link href="/contact">get in touch</Link> for a technical audit.
+        Need help optimizing Core Web Vitals, fixing App Router performance bottlenecks, or auditing
+        Next.js technical SEO? Check out my <Link href="/services">engineering services</Link> or{" "}
+        <Link href="/contact">get in touch</Link>.
       </p>
     </>
   )

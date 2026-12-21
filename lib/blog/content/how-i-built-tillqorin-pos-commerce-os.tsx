@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 
 export function HowIBuiltTillqorinPosCommerceOsBody() {
@@ -80,8 +81,38 @@ export function HowIBuiltTillqorinPosCommerceOsBody() {
       </p>
       <p>
         In Tillqorin, the entire checkout executes inside a single{" "}
-        <strong>PostgreSQL transactional RPC function</strong> called by the Express API:
+        <strong>
+          <a
+            href="https://supabase.com/docs/guides/database/functions"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            PostgreSQL transactional RPC function
+          </a>
+        </strong>{" "}
+        using row-level{" "}
+        <a
+          href="https://www.postgresql.org/docs/current/explicit-locking.html"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <code>SELECT ... FOR UPDATE</code> locking
+        </a>{" "}
+        called by the Express API:
       </p>
+      <figure className="my-8 overflow-hidden rounded-xl border border-white/10 bg-[#050818]">
+        <Image
+          src="/images/projects/tillqorin.webp"
+          alt="Tillqorin POS retail checkout register, item search, and inventory dashboard"
+          width={1280}
+          height={800}
+          className="!my-0 h-auto w-full object-cover"
+        />
+        <figcaption className="border-t border-white/10 px-4 py-2.5 text-xs text-slate-400">
+          Tillqorin POS register and inventory workspace running transactional stock deductions over
+          Express and Supabase PostgreSQL.
+        </figcaption>
+      </figure>
       <pre>
         <code>{`CREATE OR REPLACE FUNCTION complete_pos_sale(
   p_store_id UUID,
@@ -234,8 +265,18 @@ $$;`}</code>
         Retailers use thermal receipt printers (Epson TM-T20, Star TSP100, Xprinter) connected via
         USB, Ethernet, or Bluetooth. For a web POS that needs to run on any Windows PC, Mac, or
         Android tablet without forcing the shop owner to install native driver bridges,{" "}
-        <strong>dedicated print CSS targeting 80mm / 58mm roll widths</strong> is the most reliable
-        universal baseline:
+        <strong>
+          dedicated print CSS using{" "}
+          <a
+            href="https://developer.mozilla.org/en-US/docs/Web/CSS/@page"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <code>@page</code> rules
+          </a>{" "}
+          targeting 80mm / 58mm roll widths
+        </strong>{" "}
+        is the most reliable universal baseline:
       </p>
       <pre>
         <code>{`@media print {
@@ -287,9 +328,10 @@ $$;`}</code>
         </li>
         <li>
           <strong>Underestimating CSV import messiness:</strong> Real shopkeepers migrate from Excel
-          sheets full of duplicate barcodes, currency symbols inside price cells (`$12.50`), and
-          mixed character encodings. Building a forgiving staging importer with row-by-row validation
-          previews before committing to the database saved hours of onboarding support.
+          sheets full of duplicate barcodes, currency symbols inside price cells (
+          <code>$12.50</code>), and mixed character encodings. Building a forgiving staging importer
+          with row-by-row validation previews before committing to the database saved hours of
+          onboarding support.
         </li>
       </ul>
 

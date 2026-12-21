@@ -3,7 +3,7 @@ import { personId } from "@/lib/json-ld-ids"
 import { PROFILE_IMAGE, profileEmail, profileSameAs } from "@/lib/site"
 
 export const DEFAULT_PERSON_DESCRIPTION =
-  "Tayyab (Tayyab Aslam) is a Full Stack Developer and AI Software Engineer specializing in production React, Next.js, TypeScript, Node.js, FastAPI, PostgreSQL, and Supabase web applications for global startups and businesses."
+  "Tayyab Aslam (Tayyab) is a Full Stack & Mobile App Developer and Founder of Taylance Tech, specializing in production React, Next.js, React Native, Expo, TypeScript, Node.js, FastAPI, PostgreSQL, SQLite, and Supabase applications for global startups and businesses."
 
 /** Canonical Person entity emitted on / and /about with consistent @id and jobTitle. */
 export function buildPersonJsonLd(siteUrl: string, description: string = DEFAULT_PERSON_DESCRIPTION) {
@@ -11,14 +11,20 @@ export function buildPersonJsonLd(siteUrl: string, description: string = DEFAULT
     "@context": "https://schema.org",
     "@type": "Person",
     "@id": personId(siteUrl),
-    name: "Tayyab",
-    alternateName: ["Tayyab Aslam", "thisistayyab", "Tayyab Full Stack Developer"],
-    jobTitle: "Full Stack Developer",
+    name: "Tayyab Aslam",
+    alternateName: ["Tayyab", "thisistayyab", "Tayyab Full Stack Developer"],
+    jobTitle: "Full Stack & Mobile App Developer",
+    worksFor: {
+      "@type": "Organization",
+      name: "Taylance Tech",
+      url: "https://taylancetech.com",
+    },
     hasOccupation: {
       "@type": "Occupation",
-      name: "Full Stack Developer",
+      name: "Full Stack & Mobile App Developer",
       occupationalCategory: "15-1252.00",
-      skills: "React, Next.js, TypeScript, Node.js, FastAPI, PostgreSQL, Supabase, SaaS Architecture, AI Integration",
+      skills:
+        "React, Next.js, React Native, Expo, TypeScript, Node.js, FastAPI, PostgreSQL, SQLite, Supabase, SaaS Architecture, AI Integration",
     },
     alumniOf: {
       "@type": "CollegeOrUniversity",
@@ -36,6 +42,10 @@ export function buildPersonJsonLd(siteUrl: string, description: string = DEFAULT
     sameAs: [...profileSameAs],
     knowsAbout: [
       "Full Stack Web Development",
+      "Mobile App Development",
+      "React Native",
+      "Expo",
+      "Offline-First SQLite Architecture",
       "SaaS Architecture",
       "React",
       "Next.js",
@@ -55,6 +65,8 @@ export function buildPersonJsonLd(siteUrl: string, description: string = DEFAULT
       "CRM & Enterprise Dashboards",
       "Tillqorin POS",
       "AuditBloc",
+      "Suffice",
+      "KhabarDo",
       "Taylance CRM",
       "Relay",
     ],

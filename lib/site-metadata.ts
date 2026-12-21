@@ -18,6 +18,18 @@ const OPEN_GRAPH_SITE_DEFAULTS = {
   locale: "en_US",
 } as const
 
+export const DEFAULT_ROBOTS_METADATA: Metadata["robots"] = {
+  index: true,
+  follow: true,
+  googleBot: {
+    index: true,
+    follow: true,
+    "max-image-preview": "large",
+    "max-video-preview": -1,
+    "max-snippet": -1,
+  },
+}
+
 type OgImage = {
   url: string
   alt: string

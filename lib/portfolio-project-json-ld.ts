@@ -41,7 +41,7 @@ export function buildPortfolioProjectSoftwareApplicationJsonLd(
       description: project.imageAlt,
     },
     applicationCategory: project.applicationCategory ?? "BusinessApplication",
-    operatingSystem: "Web Browser",
+    operatingSystem: project.operatingSystem ?? "Web Browser",
     offers: {
       "@type": "Offer",
       price: "0",
@@ -51,14 +51,14 @@ export function buildPortfolioProjectSoftwareApplicationJsonLd(
     author: {
       "@type": "Person",
       "@id": personId(siteUrl),
-      name: "Tayyab",
+      name: "Tayyab Aslam",
       url: personId(siteUrl),
-      jobTitle: "Full Stack Web Developer",
+      jobTitle: "Full Stack & Mobile App Developer",
     },
     creator: {
       "@type": "Person",
       "@id": personId(siteUrl),
-      name: "Tayyab",
+      name: "Tayyab Aslam",
       url: personId(siteUrl),
     },
     ...(project.publisher

@@ -4,14 +4,14 @@ import { getLatestPostUpdate, getPublishedPosts } from "@/lib/blog/queries"
 import { blogImageUrl, formatSitemapDate } from "@/lib/blog/utils"
 import { auditblocProject } from "@/lib/data/auditbloc-project"
 import { relayProject } from "@/lib/data/relay-project"
+import { sufficeProject } from "@/lib/data/suffice-project"
 import { taylanceCrmProject } from "@/lib/data/taylance-crm-project"
 import { tillqorinProject } from "@/lib/data/tillqorin-project"
-import { youtubeDownloaderProject } from "@/lib/data/youtube-downloader-project"
 import { imageSeoUrl } from "@/lib/image"
 import { featuredOgImageUrl, PROFILE_IMAGE, projectImageUrl, SITE_URL } from "@/lib/site"
 
 /** Bump when static page content meaningfully changes. */
-const SITEMAP_FRESHNESS_DATE = "2026-10-25"
+const SITEMAP_FRESHNESS_DATE = "2026-12-22"
 
 /**
  * Update these dates whenever the page content meaningfully changes.
@@ -19,7 +19,7 @@ const SITEMAP_FRESHNESS_DATE = "2026-10-25"
  */
 const staticRoutes: MetadataRoute.Sitemap = [
   {
-    url: `${SITE_URL}/`,
+    url: SITE_URL,
     lastModified: SITEMAP_FRESHNESS_DATE,
     changeFrequency: "weekly",
     priority: 1,
@@ -54,6 +54,13 @@ const staticRoutes: MetadataRoute.Sitemap = [
     images: [projectImageUrl(auditblocProject.image)],
   },
   {
+    url: `${SITE_URL}/projects/suffice`,
+    lastModified: SITEMAP_FRESHNESS_DATE,
+    changeFrequency: "monthly",
+    priority: 0.85,
+    images: [projectImageUrl(sufficeProject.image)],
+  },
+  {
     url: `${SITE_URL}/projects/taylance-crm`,
     lastModified: SITEMAP_FRESHNESS_DATE,
     changeFrequency: "monthly",
@@ -68,24 +75,10 @@ const staticRoutes: MetadataRoute.Sitemap = [
     images: [projectImageUrl(relayProject.image)],
   },
   {
-    url: `${SITE_URL}/projects/youtube-downloader`,
-    lastModified: SITEMAP_FRESHNESS_DATE,
-    changeFrequency: "monthly",
-    priority: 0.85,
-    images: [projectImageUrl(youtubeDownloaderProject.image)],
-  },
-  {
     url: `${SITE_URL}/experience`,
     lastModified: SITEMAP_FRESHNESS_DATE,
     changeFrequency: "monthly",
     priority: 0.9,
-    images: [featuredOgImageUrl()],
-  },
-  {
-    url: `${SITE_URL}/testimonials`,
-    lastModified: SITEMAP_FRESHNESS_DATE,
-    changeFrequency: "monthly",
-    priority: 0.8,
     images: [featuredOgImageUrl()],
   },
   {

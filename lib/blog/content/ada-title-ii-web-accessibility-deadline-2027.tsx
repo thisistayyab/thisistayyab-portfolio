@@ -1,27 +1,52 @@
+import Image from "next/image"
 import Link from "next/link"
 
 export function AdaTitleIiWebAccessibilityDeadline2027Body() {
   return (
     <>
       <p>
-        Four days before the original compliance date, the Department of Justice moved the
-        goalposts. On April 20, 2026, the Attorney General signed an interim final rule pushing the{" "}
-        <strong>ADA Title II web and mobile app accessibility deadline</strong> back by one year,
-        to <strong>April 26, 2027</strong> for larger public entities and{" "}
-        <strong>April 26, 2028</strong> for smaller ones. The technical standard (WCAG 2.1 Level
-        AA) did not change. The five narrow exceptions did not change. What changed is the clock,
-        and for engineering and compliance teams that were either mid-remediation or quietly hoping
-        the rule would be watered down, the next twelve months are the entire window.
+        Four days before the original compliance date, the U.S. Department of Justice moved the
+        deadline. On April 20, 2026, the DOJ issued an interim final rule under{" "}
+        <a
+          href="https://www.ecfr.gov/current/title-28/chapter-I/part-35"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <code>28 CFR Part 35</code>
+        </a>{" "}
+        pushing the <strong>ADA Title II web and mobile app accessibility deadline</strong> back by
+        one year, to <strong>April 26, 2027</strong> for larger public entities and{" "}
+        <strong>April 26, 2028</strong> for smaller ones. The technical standard (
+        <a href="https://www.w3.org/TR/WCAG21/" target="_blank" rel="noopener noreferrer">
+          WCAG 2.1 Level AA
+        </a>
+        ) did not change. The five narrow exceptions did not change. What changed is the clock,
+        and for engineering and compliance teams that were either mid-remediation or hoping the rule
+        would be watered down, the next twelve months are the remaining remediation runway.
       </p>
 
       <h2 id="what-changed-and-what-did-not">What Changed on April 20, 2026 - and What Did Not</h2>
       <p>
-        The original final rule, published in the Federal Register on April 24, 2024 under{" "}
-        <code>28 CFR Part 35</code>, gave state and local governments two years (or three, for
-        smaller jurisdictions) to bring every public-facing website and mobile app into conformance
-        with the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA. On April 20, 2026, the
-        DOJ issued an interim final rule extending both compliance dates by one year while it
-        conducts an additional rulemaking review on implementation costs for small entities.
+        The original final rule, published in the Federal Register on April 24, 2024 (
+        <a
+          href="https://www.federalregister.gov/documents/2024/04/24/2024-07758/nondiscrimination-on-the-basis-of-disability-accessibility-of-web-information-and-services-of-state"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          89 FR 31320
+        </a>
+        ) and summarized on the{" "}
+        <a
+          href="https://www.ada.gov/law-and-regs/regulations/title-ii-regulations/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ADA.gov Title II Regulations hub
+        </a>
+        , gave state and local governments two years (or three, for smaller jurisdictions) to bring
+        public-facing websites and mobile apps into conformance with WCAG 2.1 Level AA. On April 20,
+        2026, the DOJ extended both compliance dates by one year while reviewing implementation
+        costs for smaller entities.
       </p>
 
       <table>
@@ -62,28 +87,26 @@ export function AdaTitleIiWebAccessibilityDeadline2027Body() {
       </table>
 
       <p>
-        Two details in the interim rule matter for anyone writing code or signing vendor contracts:
+        Two details in the rule matter for anyone writing code or signing vendor contracts:
       </p>
       <ul>
         <li>
           <strong>The underlying obligation under Title II did not pause.</strong> Public entities
-          have had a general nondiscrimination obligation under the ADA since 1990. The 2024 rule
-          codified <em>WCAG 2.1 Level AA</em> as the specific technical benchmark; pushing the automatic
-          enforcement date to 2027 does not immunize a public agency from individual complaints,
-          OCR investigations, or private lawsuits filed today.
+          have had a general nondiscrimination obligation under the ADA since 1990. Moving the
+          rule&apos;s compliance deadline to 2027 does not immunize a public agency from individual
+          complaints or investigations today.
         </li>
         <li>
           <strong>Third-party vendor deliverables are explicitly in scope.</strong> Under{" "}
           <code>28 CFR § 35.200(b)</code>, a state or local government must ensure that web content
           and mobile apps provided through contractual, licensing, or other arrangements also
-          conform to WCAG 2.1 AA. That clause is why private SaaS companies, agencies, and
-          independent developers who sell to cities, counties, public universities, school
-          districts, or transit authorities are already seeing WCAG 2.1 AA indemnification clauses
-          in RFPs and renewal contracts.
+          conform to WCAG 2.1 AA. That clause is why SaaS companies, agencies, and freelance
+          engineers selling to cities, counties, public universities, school districts, or transit
+          authorities increasingly see WCAG 2.1 AA requirements inside RFPs and renewal contracts.
         </li>
       </ul>
 
-      <h2 id="who-is-covered">Who Is Actually Covered (Including Private Vendors)</h2>
+      <h2 id="who-is-covered">Who Is Covered (Including Private Vendors)</h2>
       <p>
         ADA Title II applies directly to state and local government entities: state agencies,
         cities, counties, townships, public K-12 school districts, public universities and
@@ -91,220 +114,273 @@ export function AdaTitleIiWebAccessibilityDeadline2027Body() {
         transit authorities.
       </p>
       <p>
-        If you run a private software company or agency, Title II reaches you through procurement.
-        A city cannot outsource its utility billing portal, parking permit app, court scheduling
-        system, or LMS and point at the vendor when a screen-reader user cannot pay a bill. The
-        public entity remains legally liable to the citizen, so its procurement office passes that
-        liability downstream in the Master Services Agreement:
+        For private software companies and agencies, Title II reaches your engineering team
+        through public procurement. A city cannot outsource its utility billing portal, parking
+        permit app, or LMS and blame the contractor when a screen-reader user cannot pay a bill.
+        Procurement teams pass that risk into the Master Services Agreement through:
       </p>
       <ul>
         <li>
-          <strong>VPAT / ACR requirement:</strong> An Accessibility Conformance Report based on the
-          ITI VPAT 2.5 template, filled out against actual WCAG 2.1 Level A and Level AA success
-          criteria, not a one-page marketing statement.
+          <strong>VPAT / ACR documentation:</strong> An Accessibility Conformance Report built on the{" "}
+          <a
+            href="https://www.itic.org/policy/accessibility/vpat"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ITI VPAT 2.5 template
+          </a>
+          , evaluated against actual WCAG 2.1 Level A and AA success criteria rather than generic
+          claims.
         </li>
         <li>
-          <strong>Remediation SLA:</strong> Contract language requiring critical accessibility
-          blockers (keyboard traps, unlabeled checkout or payment inputs, broken screen-reader
-          announcements) to be fixed within a defined window, often 30 to 90 days.
+          <strong>Remediation SLAs:</strong> Contract language requiring critical accessibility
+          blockers (keyboard traps, unlabeled payment inputs, missing focus indicators) to be
+          resolved within a fixed window, typically 30 to 90 days.
         </li>
         <li>
-          <strong>Automated + manual audit evidence:</strong> Proof that the application is tested
-          against both automated DOM rules (such as{" "}
+          <strong>Automated and manual test evidence:</strong> CI regression proof via tools like{" "}
           <Link href="/blog/automated-accessibility-testing-axe-core-playwright">
-            Playwright + axe-core in CI
-          </Link>
-          ) and manual assistive-technology workflows.
+            Playwright + axe-core
+          </Link>{" "}
+          paired with keyboard and screen-reader verification.
         </li>
       </ul>
-      <p>
-        Meanwhile, purely private businesses (e-commerce, SaaS, hospitality, healthcare, fintech)
-        remain governed by <strong>ADA Title III</strong> and state laws such as California&apos;s
-        Unruh Civil Rights Act and New York State Human Rights Law. Over 4,000 federal and state
-        ADA web lawsuits were filed in 2025 alone, and plaintiffs&apos; firms universally cite WCAG
-        2.1 AA, the exact standard codified in the Title II rule, as the benchmark for settlement
-        consent decrees.
-      </p>
 
-      <h2 id="what-wcag-21-aa-requires">What WCAG 2.1 Level AA Actually Requires in Code</h2>
+      <h2 id="what-wcag-21-aa-requires">What WCAG 2.1 Level AA Requires in Engineering Terms</h2>
       <p>
-        WCAG 2.1 Level AA comprises <strong>50 success criteria</strong> (30 at Level A plus 20 at
-        Level AA). In real engineering audits, including scans I run through{" "}
-        <Link href="/projects/auditbloc">AuditBloc</Link>, the WCAG and GDPR compliance scanner I
-        built, roughly 80% of failures cluster around eight concrete engineering mistakes:
+        <a href="https://www.w3.org/TR/WCAG21/" target="_blank" rel="noopener noreferrer">
+          WCAG 2.1 Level AA
+        </a>{" "}
+        comprises <strong>50 success criteria</strong> (30 at Level A and 20 at Level AA). Across
+        real production audits run in <Link href="/projects/auditbloc">AuditBloc</Link>, most
+        remediable defects fall into eight concrete categories:
       </p>
       <ol>
         <li>
-          <strong>Insufficient color contrast (WCAG 1.4.3 &amp; 1.4.11):</strong> Body text needs a
-          contrast ratio of at least <code>4.5:1</code> against its background; large text (18pt or
-          14pt bold) and interactive UI boundaries/icons need at least <code>3:1</code>. Low-contrast
-          muted gray text on light cards and pale placeholder text inside form inputs fail more
-          audits than any other single rule.
+          <strong>Insufficient color contrast (WCAG 1.4.3 &amp; 1.4.11):</strong> Normal body text
+          needs at least a <code>4.5:1</code> contrast ratio against its rendered background; large
+          text (18pt or 14pt bold) and interactive UI boundaries need <code>3:1</code>.
         </li>
         <li>
-          <strong>Missing programmatic form labels (WCAG 1.3.1 &amp; 3.3.2):</strong> A{" "}
-          <code>placeholder</code> attribute is not an accessible name. Every{" "}
-          <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, and <code>&lt;textarea&gt;</code>{" "}
-          must be paired with a visible <code>&lt;label htmlFor=&quot;...&quot;&gt;</code> or an
-          explicit <code>aria-label</code> / <code>aria-labelledby</code> reference, and validation
-          errors must be linked via <code>aria-describedby</code> and{" "}
-          <code>aria-invalid=&quot;true&quot;</code>.
+          <strong>Missing programmatic form labels (WCAG 1.3.1 &amp; 3.3.2):</strong> Visual
+          placeholders disappear on input and are not valid accessible names. Every input needs a
+          explicit <code>&lt;label htmlFor&gt;</code>, linked error text via{" "}
+          <code>aria-describedby</code>, and <code>aria-invalid=&quot;true&quot;</code> on invalid
+          submission.
         </li>
         <li>
-          <strong>Keyboard traps and missing focus management (WCAG 2.1.1, 2.1.2, 2.4.3, 2.4.7):</strong>{" "}
-          Every interactive control must be reachable and operable with <code>Tab</code>,{" "}
-          <code>Shift+Tab</code>, <code>Enter</code>, <code>Space</code>, and arrow keys, with a
-          visible <code>:focus-visible</code> outline. Custom modals and drawers must move focus
-          inside when opened, trap <code>Tab</code> within the dialog while open, close on{" "}
-          <code>Escape</code>, and restore focus to the trigger button on close.
+          <strong>Keyboard traps and focus loss (WCAG 2.1.1, 2.1.2, 2.4.3, 2.4.7):</strong> Custom
+          dialogs and mobile navigation sheets must move focus inside on open, trap <code>Tab</code>
+          /<code>Shift+Tab</code> while open, close on <code>Escape</code>, and return focus to the
+          trigger button on close.
         </li>
         <li>
-          <strong>Clickable divs and spans without semantics (WCAG 4.1.2):</strong> A{" "}
-          <code>&lt;div onClick=&#123;...&#125;&gt;</code> has no role, no keyboard tab stop, and no{" "}
-          <code>Enter</code>/<code>Space</code> handler. Use a native{" "}
-          <code>&lt;button type=&quot;button&quot;&gt;</code> for actions and an{" "}
-          <code>&lt;a href=&quot;...&quot;&gt;</code> for navigation.
+          <strong>Non-semantic clickable containers (WCAG 4.1.2):</strong> Replace clickable{" "}
+          <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code> triggers with native{" "}
+          <code>&lt;button type=&quot;button&quot;&gt;</code> actions and native{" "}
+          <code>&lt;a href&gt;</code> links.
         </li>
         <li>
-          <strong>Icon-only buttons and links without accessible names (WCAG 1.1.1 &amp; 4.1.2):</strong>{" "}
-          Hamburger menu buttons, close buttons, pagination arrows, and social icon links must have
-          either an <code>aria-label</code> or visually hidden <code>.sr-only</code> text, with{" "}
-          <code>aria-hidden=&quot;true&quot;</code> on the decorative SVG.
+          <strong>Icon-only controls without labels (WCAG 1.1.1 &amp; 4.1.2):</strong> Provide an{" "}
+          <code>aria-label</code> or visually hidden <code>.sr-only</code> label on icon buttons and
+          mark decorative SVGs <code>aria-hidden=&quot;true&quot;</code>.
         </li>
         <li>
-          <strong>Broken heading hierarchy and missing landmarks (WCAG 1.3.1 &amp; 2.4.1):</strong>{" "}
-          Screen-reader users navigate pages by landmark regions (<code>&lt;header&gt;</code>,{" "}
-          <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>) and by
-          heading levels (<code>h1</code> → <code>h2</code> → <code>h3</code>). Skipping from{" "}
-          <code>h1</code> to <code>h4</code> for visual sizing breaks the document outline, and
-          every page needs a &quot;Skip to main content&quot; link as its first focusable element.
+          <strong>Broken heading hierarchy and landmarks (WCAG 1.3.1 &amp; 2.4.1):</strong> Use
+          single <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>,
+          and <code>&lt;footer&gt;</code> regions and monotonic heading levels (<code>h1</code> to{" "}
+          <code>h2</code> to <code>h3</code>).
         </li>
         <li>
-          <strong>Reflow and text resizing up to 200% / 400% (WCAG 1.4.4 &amp; 1.4.10):</strong> At
-          a <code>320px</code> CSS viewport width (equivalent to a <code>1280px</code> desktop
-          monitor zoomed to 400%), content must reflow into a single column without requiring
-          two-dimensional scrolling, except for data tables, maps, and diagrams. Fixed pixel
-          heights (<code>height: 48px; overflow: hidden</code>) that clip wrapped text are a common
-          violation.
+          <strong>Reflow at 320px / 400% zoom (WCAG 1.4.4 &amp; 1.4.10):</strong> Layouts must wrap
+          cleanly without horizontal scrolling or clipped fixed-height boxes when zoomed to 400%.
         </li>
         <li>
-          <strong>Untagged PDFs and missing video captions (WCAG 1.2.2, 1.2.5, 1.3.1):</strong> Under
-          Title II, active PDFs, forms, agendas, fee schedules, policy packets, must be properly
-          tagged with reading order, headings, table headers, and alt text, or replaced with
-          accessible HTML pages. Pre-recorded video with audio requires synchronized captions, not
-          unedited auto-captions.
+          <strong>Untagged PDFs and uncaptioned media (WCAG 1.2.2, 1.3.1):</strong> Convert
+          frequently used public forms into semantic HTML or ensure PDFs contain real reading-order
+          tags and table headers.
         </li>
       </ol>
+
+      <figure className="my-8 overflow-hidden rounded-xl border border-white/10 bg-[#050818]">
+        <Image
+          src="/images/projects/auditbloc.webp"
+          alt="AuditBloc accessibility scanner interface displaying WCAG 2.1 AA violation checks"
+          width={1280}
+          height={800}
+          className="!my-0 h-auto w-full object-cover"
+        />
+        <figcaption className="border-t border-white/10 px-4 py-2.5 text-xs text-slate-400">
+          Automated baseline scanning in AuditBloc surfaces WCAG 2.1 AA DOM defects before manual
+          keyboard and screen-reader testing.
+        </figcaption>
+      </figure>
+
+      <h2 id="remediation-code-patterns">
+        Two Production React &amp; TypeScript Patterns That Eliminate Common Violations
+      </h2>
+      <p>
+        Before buying tooling or writing compliance reports, standardize your form inputs and
+        interactive dialogs at the component library level. First, a form field component that
+        guarantees accessible labels and error announcements across every page:
+      </p>
+      <pre>
+        <code>{`type AccessibleFieldProps = {
+  id: string
+  label: string
+  error?: string
+  type?: "text" | "email" | "tel"
+  value: string
+  onChange: (value: string) => void
+}
+
+export function AccessibleField({
+  id,
+  label,
+  error,
+  type = "text",
+  value,
+  onChange,
+}: AccessibleFieldProps) {
+  const errorId = \`\${id}-error\`
+
+  return (
+    <div className="space-y-1.5">
+      <label htmlFor={id} className="block text-sm font-medium text-slate-100">
+        {label}
+      </label>
+      <input
+        id={id}
+        type={type}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        aria-invalid={error ? "true" : undefined}
+        aria-describedby={error ? errorId : undefined}
+        className="w-full rounded-lg border border-white/20 bg-slate-950 px-3 py-2 text-white"
+      />
+      {error ? (
+        <p id={errorId} role="alert" className="text-xs text-rose-300">
+          {error}
+        </p>
+      ) : null}
+    </div>
+  )
+}`}</code>
+      </pre>
+      <p>
+        Second, a small focus-restoration hook for custom drawers and modals that enforces{" "}
+        <code>Escape</code> dismissal and returns keyboard focus to the trigger control when the
+        panel closes:
+      </p>
+      <pre>
+        <code>{`import { useEffect, type RefObject } from "react"
+
+export function useDialogFocusRestore(
+  isOpen: boolean,
+  onClose: () => void,
+  triggerRef: RefObject<HTMLButtonElement | null>,
+  panelRef: RefObject<HTMLElement | null>,
+) {
+  useEffect(() => {
+    if (!isOpen) return
+    panelRef.current?.focus()
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault()
+        onClose()
+        triggerRef.current?.focus()
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [isOpen, onClose, panelRef, triggerRef])
+}`}</code>
+      </pre>
 
       <h2 id="the-five-exceptions">The Five Exceptions, and Where Teams Misread Them</h2>
       <p>
-        The DOJ rule includes five narrow exceptions in <code>28 CFR § 35.204</code> where content
-        does not need to meet WCAG 2.1 AA unless an individual with a disability specifically
-        requests an accessible version:
+        Under <code>28 CFR § 35.204</code>, five narrow categories do not require proactive WCAG 2.1
+        AA remediation unless an individual with a disability requests an accessible version:
       </p>
       <ol>
         <li>
-          <strong>Archived web content:</strong> Content created before the compliance date that is
-          kept exclusively for reference, research, or recordkeeping, stored in a dedicated archive
-          area, and <em>never</em> modified or used to apply for or access a current service.
+          <strong>Archived web content:</strong> Legacy content created before the compliance date,
+          kept strictly for reference/recordkeeping in a clear archive area, and never modified or
+          used for current services.
         </li>
         <li>
-          <strong>Preexisting conventional electronic documents:</strong> PDFs, Word documents,
-          spreadsheets, and presentations posted before the compliance date, <em>unless</em> they
-          are currently used to apply for, gain access to, or participate in the public entity&apos;s
-          services, programs, or activities. An old 2019 council budget PDF qualifies; a PDF building
-          permit application used today does <strong>not</strong>.
+          <strong>Preexisting conventional electronic documents:</strong> Older PDFs, spreadsheets,
+          and slides posted before the compliance date, <em>unless</em> currently required to apply
+          for or access an active public service (an active permit form PDF is <strong>not</strong>{" "}
+          exempt).
         </li>
         <li>
-          <strong>Content posted by a third party:</strong> User-generated comments or public
-          submissions posted by unaffiliated third parties, when the third party is not acting under
-          contract with the public entity.
+          <strong>Third-party user submissions:</strong> Content posted by unaffiliated third
+          parties not acting under contract with the public entity.
         </li>
         <li>
-          <strong>Individualized, password-protected documents:</strong> Account-specific PDFs (such
-          as a single resident&apos;s water bill or tax statement) behind a login portal. The portal
-          itself must still meet WCAG 2.1 AA, and the entity must provide an accessible version of
-          the individual document upon request.
+          <strong>Individualized, password-protected documents:</strong> Account-specific billing or
+          tax PDFs inside an authenticated portal (the portal itself must still conform).
         </li>
         <li>
-          <strong>Preexisting social media posts:</strong> Social media posts published before the
-          compliance date. New posts published after the deadline must include alt text on images
-          and captions on videos.
+          <strong>Preexisting social media posts:</strong> Social posts published before the
+          compliance deadline (new posts still need alt text and video captions).
         </li>
       </ol>
 
-      <h2 id="why-overlays-fail">Why Accessibility Overlays Are a Liability, Not a Fix</h2>
+      <h2 id="why-overlays-fail">Why Accessibility Overlays Are a Liability</h2>
       <p>
-        Whenever a deadline approaches, vendors selling one-line JavaScript &quot;accessibility
-        overlay&quot; widgets flood inboxes promising instant ADA and WCAG conformance for $49 a
-        month. Do not install them:
+        One-line JavaScript &quot;accessibility overlay&quot; plugins do not repair underlying DOM
+        semantics, missing labels, keyboard traps, or untagged PDFs. In 2025, the Federal Trade
+        Commission issued a{" "}
+        <a href="https://www.ftc.gov/accessiBe" target="_blank" rel="noopener noreferrer">
+          $1 million settlement order regarding accessiBe&apos;s accessWidget
+        </a>{" "}
+        over deceptive claims that its automated plug-in could make any site WCAG-compliant on its
+        own. Fix defects in your components and templates rather than bolting a toolbar script on
+        top of broken markup.
       </p>
-      <ul>
-        <li>
-          <strong>Regulatory enforcement:</strong> In 2025, the Federal Trade Commission ordered one
-          of the largest overlay vendors to pay <strong>$1 million</strong> for falsely claiming its
-          AI widget could make any website WCAG-compliant.
-        </li>
-        <li>
-          <strong>Litigation target:</strong> More than 20% of federal ADA web lawsuits filed in
-          2024 and 2025 targeted websites that already had an accessibility overlay widget
-          installed. Plaintiffs&apos; attorneys specifically scan for overlay script tags because an
-          overlay does not fix broken keyboard navigation, unlabeled form controls, or untagged
-          PDFs.
-        </li>
-        <li>
-          <strong>Assistive-technology interference:</strong> Blind and low-vision users who already
-          run NVDA, JAWS, or VoiceOver regularly report that overlay toolbars override their native
-          screen-reader shortcuts and degrade page usability.
-        </li>
-      </ul>
 
-      <h2 id="twelve-month-roadmap">A Practical 12-Month Remediation Plan Before April 2027</h2>
-      <p>
-        If you own a public-sector site, a university property, or a SaaS product sold into
-        government and education, treat the one-year extension as four concrete engineering
-        quarters:
-      </p>
+      <h2 id="twelve-month-roadmap">A 12-Month Remediation Plan Before April 2027</h2>
       <ul>
         <li>
-          <strong>Quarter 1 (Months 1-3), Inventory &amp; Automated Baseline:</strong> Crawl every
-          public domain, subdomain, authenticated portal, and PDF directory. Archive obsolete PDFs
-          into a clearly labeled archive route so they qualify for the archived-content exception.
-          Wire automated accessibility scanning into CI using{" "}
+          <strong>Months 1-3 (Inventory &amp; Automated Baseline):</strong> Crawl domains, portals,
+          and PDF routes; archive obsolete documents cleanly; wire{" "}
           <Link href="/blog/automated-accessibility-testing-axe-core-playwright">
-            Playwright and axe-core
+            Playwright + axe-core
           </Link>{" "}
-          (or run an initial baseline scan with <Link href="/projects/auditbloc">AuditBloc</Link>)
-          to surface every machine-detectable violation across key templates.
+          and <Link href="/projects/auditbloc">AuditBloc</Link> baseline scans into CI.
         </li>
         <li>
-          <strong>Quarter 2 (Months 4-6), Design System &amp; Shared Components:</strong> Fix
-          accessibility at the component layer first. Remediate your shared navigation header,
-          mobile drawer, modal dialog, form input wrapper, select dropdown, date picker, and data
-          table components. Fixing 15 shared React/Next.js primitives typically resolves 70%+ of
-          page-level findings across the entire site.
+          <strong>Months 4-6 (Shared Design System Primitives):</strong> Remediate headers, mobile
+          menus, form fields, selects, dialogs, and tables once so fixes propagate site-wide.
         </li>
         <li>
-          <strong>Quarter 3 (Months 7-9), Critical User Journeys &amp; PDF Replacement:</strong>{" "}
-          Manually test your top 10 user flows (login, search, checkout/payment, form submission,
-          appointment booking) using only a keyboard and a screen reader (NVDA on Windows or
-          VoiceOver on macOS/iOS). Convert high-traffic fillable PDFs into accessible HTML forms.
+          <strong>Months 7-9 (Keyboard, Screen-Reader &amp; PDF Replacement):</strong> Audit core
+          user journeys with keyboard navigation plus NVDA or VoiceOver, and convert active PDFs into
+          semantic HTML forms.
         </li>
         <li>
-          <strong>Quarter 4 (Months 10-12), VPAT Documentation &amp; Regression Gates:</strong>{" "}
-          Publish an Accessibility Statement with a direct feedback channel, prepare an updated VPAT
-          2.5 Accessibility Conformance Report for procurement teams, and block pull requests in
-          GitHub Actions when new critical or serious axe-core violations are introduced.
+          <strong>Months 10-12 (VPAT Documentation &amp; PR Gates):</strong> Publish an
+          accessibility statement, complete your{" "}
+          <a
+            href="https://www.itic.org/policy/accessibility/vpat"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            VPAT 2.5 report
+          </a>
+          , and fail pull requests on critical or serious WCAG regressions.
         </li>
       </ul>
 
-
       <p>
-        Need to audit or remediate a React, Next.js, or full stack web application for WCAG 2.1 AA
-        compliance? Explore <Link href="/projects/auditbloc">AuditBloc</Link>, review my{" "}
+        Need help auditing or remediating a React, Next.js, or SaaS application ahead of 2027?
+        Explore <Link href="/projects/auditbloc">AuditBloc</Link>, review my{" "}
         <Link href="/services">full stack engineering services</Link>, or{" "}
-        <Link href="/contact">get in touch</Link> to scope an accessibility audit and remediation
-        sprint.
+        <Link href="/contact">get in touch</Link> to scope a remediation sprint.
       </p>
     </>
   )

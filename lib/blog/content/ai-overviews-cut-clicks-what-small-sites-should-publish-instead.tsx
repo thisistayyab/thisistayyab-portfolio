@@ -1,242 +1,248 @@
+import Image from "next/image"
 import Link from "next/link"
 
 export function AiOverviewsCutClicksWhatSmallSitesShouldPublishInsteadBody() {
   return (
     <>
       <p>
-        For fifteen years, the playbook for a small software company, agency, or independent
-        developer blog was simple: find a long-tail informational keyword (&quot;what is WebRTC
-        signaling,&quot; &quot;React vs Next.js,&quot; &quot;how to structure a PostgreSQL
-        schema&quot;), write a clear 1,500-word explainer, rank in the top three, and collect steady
-        organic traffic. In 2026, that playbook is upside down. Your page can still rank at position
-        one in Google Search Console, impressions flat or even climbing, while actual clicks to
-        your site fall by more than half.
+        For years, the reliable organic growth formula for a small SaaS, engineering agency, or
+        independent developer blog was straightforward: pick an informational query, write a clear
+        1,500-word explainer, rank in the top three, and collect steady search clicks. Today, a page
+        can hold position one in Google Search Console with rising impressions while actual organic
+        clicks drop steeply.
       </p>
       <p>
-        Here is what the 2025-2026 search data actually shows on{" "}
-        <strong>Google AI Overviews</strong>, <strong>AI referral traffic</strong>, and{" "}
-        <code>llms.txt</code>, and what small sites, developer portfolios, and boutique SaaS
-        products should ship instead of another generic tutorial.
+        Here is what published click-through telemetry shows about{" "}
+        <strong>Google AI Overviews</strong>, zero-click search, and <code>llms.txt</code>, plus
+        the concrete technical artifacts small sites and developer portfolios should ship instead of
+        commodity explainer essays.
       </p>
 
-      <h2 id="the-2026-numbers">The 2026 Numbers: Impressions Up, Clicks Down 58%</h2>
+      <h2 id="the-2026-numbers">The Search Telemetry: Rising Impressions, Fewer Top-Position Clicks</h2>
       <p>
-        Multiple large-scale telemetry studies published across late 2025 and early 2026 converged
-        on the same structural shift in informational search:
+        Independent studies from Ahrefs, Seer Interactive, and Similarweb documented the same
+        directional trend across informational queries:
       </p>
 
       <table>
         <thead>
           <tr>
             <th>Study / Source</th>
-            <th>Dataset scope</th>
+            <th>Dataset &amp; methodology</th>
             <th>Key finding</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Ahrefs (Dec 2025 - Q1 2026)</td>
-            <td>300,000 informational &amp; commercial keywords</td>
             <td>
-              Position-one organic CTR averaged <strong>3.9%</strong> without an AI Overview vs.{" "}
-              <strong>1.6%</strong> when an AI Overview appeared, a <strong>58% drop</strong>.
+              <a
+                href="https://ahrefs.com/blog/update-ai-overviews-reduce-clicks/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ahrefs (Feb 2026 update)
+              </a>
+            </td>
+            <td>300,000 keywords (150k AI Overview vs. 150k control, Dec 2023 vs. Dec 2025 desktop)</td>
+            <td>
+              Position-one organic CTR dropped by <strong>58%</strong> when an AI Overview appeared
+              compared with baseline keywords without an AI Overview.
             </td>
           </tr>
           <tr>
-            <td>Seer Interactive (2025-2026)</td>
-            <td>Cross-client GSC + paid search cohort</td>
             <td>
-              Organic CTR on queries triggering AI Overviews fell by roughly{" "}
-              <strong>61% year-over-year</strong>, even when rankings held steady in positions 1-3.
+              <a href="https://www.seerinteractive.com/" target="_blank" rel="noopener noreferrer">
+                Seer Interactive
+              </a>
+            </td>
+            <td>3,100+ informational queries across 42 client organizations</td>
+            <td>
+              Informational queries triggering AI Overviews saw organic CTR fall by{" "}
+              <strong>61% year-over-year</strong>, though sites directly cited in AI Overviews
+              earned significantly higher click share than uncited pages.
             </td>
           </tr>
           <tr>
-            <td>Similarweb (Global Web Index, 2026)</td>
-            <td>Top 1,000 news &amp; informational domains</td>
             <td>
-              Zero-click searches rose above <strong>65%</strong> on informational queries; AI
-              chatbot referrals grew rapidly in percentage terms but replaced less than{" "}
-              <strong>1% to 2%</strong> of lost search clicks for most publishers.
+              <a href="https://www.similarweb.com/" target="_blank" rel="noopener noreferrer">
+                Similarweb Global Insights
+              </a>
+            </td>
+            <td>Top global news and informational domains</td>
+            <td>
+              Zero-click searches continue expanding across definitional queries while AI assistant
+              referrals still replace only a small fraction of lost organic search volume for most
+              publishers.
             </td>
           </tr>
         </tbody>
       </table>
 
       <p>
-        Notice the mechanism. Google did not de-index those pages. In fact, being cited inside the
-        AI Overview counts as a high-ranking impression in Google Search Console, which is why so
-        many site owners see the classic &quot;crocodile jaw&quot; chart in GSC: the purple
-        impressions line tilts up while the blue clicks line tilts down. When a searcher asks a
-        question that can be answered in six bullet points (&quot;what is the difference between SSR
-        and CSR&quot;), the synthesized answer at the top of the SERP satisfies the query on the
-        spot.
+        As explained in{" "}
+        <a
+          href="https://developers.google.com/search/docs/appearance/ai-features"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Google Search Central&apos;s AI Features documentation
+        </a>
+        , being referenced inside AI features still records standard Search Console impressions and
+        links, which is why many small sites see rising impressions alongside falling clicks. When a
+        searcher only needs a quick summary, the SERP answers them immediately.
       </p>
 
       <h2 id="what-about-llms-txt-and-aeo">
-        What About <code>llms.txt</code>, Schema, and &quot;Answer Engine Optimization&quot;?
+        What About <code>llms.txt</code> and Structured Data?
       </h2>
       <p>
-        As organic click-through rates dropped, a wave of &quot;AEO&quot; and &quot;GEO&quot; advice
-        promised that adding an <code>/llms.txt</code> file or sprinkling extra schema markup would
-        make ChatGPT, Perplexity, and Claude send floods of high-intent traffic. It helps to
-        separate <strong>good technical hygiene</strong> from <strong>wishful thinking</strong>:
+        Separating <strong>clean technical hygiene</strong> from <strong>hype</strong> keeps your
+        roadmap grounded:
       </p>
       <ul>
         <li>
           <strong>
-            <code>llms.txt</code> is documentation hygiene, not a ranking lever.
+            <code>llms.txt</code> is a lightweight index, not a shortcut to rankings.
           </strong>{" "}
-          I serve a clean <code>/llms.txt</code> file on this site (and cover how it fits alongside{" "}
-          <code>sitemap.xml</code> and <code>robots.txt</code> in my{" "}
+          Following the open{" "}
+          <a href="https://llmstxt.org/" target="_blank" rel="noopener noreferrer">
+            <code>llms.txt</code> specification
+          </a>{" "}
+          takes minutes and documents your primary pages, live software, and feeds cleanly alongside{" "}
+          <code>sitemap.xml</code> and <code>robots.txt</code>. However, publishing an{" "}
+          <code>llms.txt</code> file cannot compensate for thin or derivative content.
+        </li>
+        <li>
+          <strong>
+            Connected Schema.org JSON-LD clarifies entities; original artifacts earn clicks.
+          </strong>{" "}
+          Pair clean <code>Person</code>, <code>SoftwareApplication</code>, and{" "}
+          <code>BlogPosting</code> structured data (detailed in our{" "}
           <Link href="/blog/core-web-vitals-optimization-nextjs-guide">
             Core Web Vitals &amp; Technical SEO for Next.js guide
           </Link>
-          ) because it costs twenty lines of Markdown and gives LLM retrieval agents a concise map
-          of who I am and what software I have shipped. However, log-file studies across sites that
-          adopted <code>llms.txt</code> show that model crawlers (<code>GPTBot</code>,{" "}
-          <code>ClaudeBot</code>, <code>PerplexityBot</code>) still discover and rank pages primarily
-          through standard HTML links, sitemaps, and search indexes. Treating <code>llms.txt</code>{" "}
-          as a growth strategy while publishing generic content does nothing.
-        </li>
-        <li>
-          <strong>
-            Structured data (<code>Person</code>, <code>SoftwareApplication</code>,{" "}
-            <code>BlogPosting</code>, <code>FAQPage</code>) clarifies entities; it does not rescue
-            commodity prose.
-          </strong>{" "}
-          Clean JSON-LD helps search engines and AI systems connect an author entity to live
-          software products without ambiguity. Keep your schema accurate and aligned with visible
-          page content, just recognize that structured data makes <em>original</em> work easier to
-          cite, rather than making commodity summaries worth clicking.
+          ) with pages people actually have to open in order to use.
         </li>
       </ul>
 
-      <h2 id="why-more-articles-make-it-worse">Why Publishing More Generic Articles Makes It Worse</h2>
-      <p>
-        When traffic dips, the reflex is to increase publishing velocity: two posts a week instead
-        of two a month, often drafted with an LLM. For a small site, that makes the problem worse in
-        three ways:
-      </p>
-      <ol>
-        <li>
-          <strong>Zero information gain:</strong> If an article can be written by prompting a model
-          with no proprietary code, no benchmark table, and no production telemetry, then Google&apos;s
-          AI Overview can synthesize the exact same answer without sending the user to your domain.
-        </li>
-        <li>
-          <strong>Crawl and authority dilution:</strong> Fifty thin explainer articles dilute
-          internal link equity away from the pages that actually convert clients, your live product
-          case studies, interactive tools, and service pages.
-        </li>
-        <li>
-          <strong>Trust erosion with technical buyers:</strong> Founders, CTOs, and engineering
-          managers can spot generic AI-generated filler in three seconds. One shallow &quot;Top 10
-          React Hooks in 2026&quot; post actively damages the credibility of a senior engineer&apos;s
-          portfolio.
-        </li>
-      </ol>
-
       <h2 id="what-to-publish-instead">What Small Sites Should Publish Instead: Artifacts Over Essays</h2>
       <p>
-        An AI Overview can summarize an explanation, but it cannot execute a workflow, run a live
-        scanner against a user&apos;s URL, transfer a file over WebRTC, or replicate first-hand
-        production architecture notes. Every piece of content on a small site in 2026 should fall
-        into one of four categories:
+        A search summary can condense documentation, but it cannot execute a live workflow against a
+        user&apos;s URL, open a direct peer-to-peer WebRTC channel, or replicate real production
+        database constraints. Focus editorial effort on four durable formats:
       </p>
 
-      <h3>1. Free Interactive Tools and Utilities</h3>
+      <h3>1. Free Interactive Web Tools</h3>
       <p>
-        A user cannot run a headless Chromium accessibility audit inside a Google AI Overview. Look
-        at the difference in user intent between an article titled &quot;What is WCAG 2.1&quot; and
-        a live scanner like <Link href="/projects/auditbloc">AuditBloc</Link> that runs Playwright +
-        axe-core + GDPR cookie inspection against a real URL, or a zero-signup browser utility like{" "}
-        <Link href="/projects/relay">Relay</Link> for peer-to-peer WebRTC file transfers, or{" "}
-        <Link href="/projects/youtube-downloader">YouTube Video &amp; Audio Downloader</Link>. Tools
-        earn bookmarks, direct repeat visits, organic backlinks, and high-intent clicks that no
-        SERP summary can intercept.
+        Users still visit domains directly when software performs work for them. Compare a static
+        definition article with live utilities such as{" "}
+        <Link href="/projects/auditbloc">AuditBloc</Link> (running Playwright + axe-core + cookie
+        inspections on live URLs) or <Link href="/projects/relay">Relay</Link> (establishing a
+        zero-account WebRTC file transfer room between two devices). Interactive tools earn repeat
+        direct traffic and natural references that summaries cannot intercept.
       </p>
 
-      <h3>2. Production Architecture Case Studies With Real Constraints</h3>
+      <figure className="my-8 overflow-hidden rounded-xl border border-white/10 bg-[#050818]">
+        <Image
+          src="/images/projects/auditbloc.webp"
+          alt="AuditBloc interactive accessibility and cookie scanner running against a live website URL"
+          width={1280}
+          height={800}
+          className="!my-0 h-auto w-full object-cover"
+        />
+        <figcaption className="border-t border-white/10 px-4 py-2.5 text-xs text-slate-400">
+          Interactive tools like AuditBloc require an actual visit to run browser-level checks,
+          making them resilient to SERP zero-click summaries.
+        </figcaption>
+      </figure>
+
+      <h3>2. Production Engineering Case Studies With Real Trade-Offs</h3>
       <p>
-        Instead of writing &quot;React vs Next.js,&quot; write the engineering post-mortem of a real
-        system you put into production, with the exact schema trade-offs, failure modes, and lines
-        of code that broke under load:
+        Instead of generic framework comparisons, document real constraints from production systems:
       </p>
       <ul>
         <li>
-          How <Link href="/projects/tillqorin">Tillqorin POS</Link> handles atomic multi-table
-          retail checkouts, 80mm thermal receipt CSS, and barcode-scanner keyboard loops (read the{" "}
-          <Link href="/blog/how-i-built-tillqorin-pos-commerce-os">Tillqorin POS case study</Link>).
+          How <Link href="/projects/tillqorin">Tillqorin POS</Link> enforces atomic multi-table
+          inventory locks and 80mm thermal receipt CSS (
+          <Link href="/blog/how-i-built-tillqorin-pos-commerce-os">read the POS case study</Link>).
         </li>
         <li>
-          How <Link href="/projects/relay">Relay</Link> streams multi-hundred-megabyte files
-          browser-to-browser over DTLS-encrypted WebRTC data channels using{" "}
-          <code>bufferedAmountLowThreshold</code> backpressure (read the{" "}
+          How <Link href="/projects/relay">Relay</Link> handles 64 KB SCTP chunking and{" "}
+          <code>bufferedAmountLowThreshold</code> backpressure over DTLS-encrypted channels (
           <Link href="/blog/webrtc-peer-to-peer-file-transfer-tutorial">
-            WebRTC P2P file transfer case study
+            read the WebRTC tutorial
           </Link>
           ).
         </li>
         <li>
-          How <Link href="/projects/taylance-crm">Taylance CRM</Link> structures multi-workspace B2B
-          lead pipelines, role-based access, and revenue analytics.
+          How <Link href="/projects/taylance-crm">Taylance CRM</Link> structures multi-workspace
+          B2B sales pipelines and role-based workflows.
         </li>
       </ul>
 
-      <h3>3. Dated Regulatory, Specification, and Benchmark Reference Pages</h3>
+      <h3>3. Dated Regulatory and Technical References</h3>
       <p>
-        Searchers click through when accuracy and exact dates carry legal or financial risk. Our{" "}
+        When exact dates, thresholds, or CFR citations carry compliance weight (such as our{" "}
         <Link href="/blog/ada-title-ii-web-accessibility-deadline-2027">
-          ADA Title II April 2027 deadline analysis
-        </Link>{" "}
-        maps exact CFR citations, population tiers, and procurement clauses into comparison tables
-        and remediation checklists that compliance teams copy into internal planning docs.
+          ADA Title II April 2027 deadline guide
+        </Link>
+        ), readers click through to verify tables, procurement clauses, and code implementations.
       </p>
 
-      <h3>4. Opinionated Buyer and Hiring Playbooks</h3>
+      <h3>4. Clear Technical Scoping &amp; Architecture Pages</h3>
       <p>
-        Decision-makers who are about to spend money still read deep, experience-backed guides,
-        like <Link href="/blog/how-to-hire-full-stack-developer-startup-2026">how to hire a full stack developer for a startup</Link>{" "}
-        when the article includes concrete screening questions, red-flag checklists, and real
-        milestone structures rather than generic HR advice.
+        Decision-makers evaluating vendors click transparent{" "}
+        <Link href="/services">engineering service scopes</Link> and live product architecture
+        pages over generic hiring checklists filled with filler advice.
       </p>
 
-      <h2 id="the-prune-and-consolidate-audit">How to Audit and Prune an Existing Blog in One Afternoon</h2>
+      <h2 id="the-prune-and-consolidate-audit">Pruning and Redirecting Low-Value Posts in Next.js</h2>
       <p>
-        If your site already has dozens of older informational posts losing clicks to AI Overviews,
-        run this four-step consolidation pass:
+        If your site accumulated overlapping tutorials or thin informational articles, consolidate
+        them cleanly so authority flows to your canonical references and live products via permanent{" "}
+        <code>301</code> redirects in <code>next.config.ts</code>:
       </p>
+      <pre>
+        <code>{`// next.config.ts: consolidate retired blog slugs cleanly with single-hop 301 redirects
+import type { NextConfig } from "next"
+
+const nextConfig: NextConfig = {
+  trailingSlash: false,
+  async redirects() {
+    return [
+      {
+        source: "/blog/old-thin-checklist-post",
+        destination: "/services",
+        permanent: true,
+      },
+      {
+        source: "/blog/overlapping-lcp-notes",
+        destination: "/blog/core-web-vitals-optimization-nextjs-guide",
+        permanent: true,
+      },
+    ]
+  },
+}
+
+export default nextConfig`}</code>
+      </pre>
       <ol>
         <li>
-          <strong>Export 16 months of Google Search Console query + page data.</strong> Flag every
-          article where impressions are flat/rising, CTR is below 1.5%, and conversions or assisted
-          contact visits are zero.
+          <strong>Audit in Search Console:</strong> Identify pages with zero conversions, declining
+          CTR, and overlapping search intent.
         </li>
         <li>
-          <strong>Merge overlapping tutorials into one canonical reference guide.</strong> If you
-          have separate posts on Next.js LCP, image optimization, and technical SEO checklists,
-          combine the strongest code examples into a single comprehensive guide and <code>301</code>{" "}
-          redirect the retired URLs to the canonical post so backlink equity consolidates.
-        </li>
-        <li>
-          <strong>Retire zero-gain definitional posts with permanent 301 redirects.</strong> Never
-          delete a URL into a <code>404</code>; map every retired slug in <code>next.config.ts</code>{" "}
-          to the closest relevant case study, tool, or category index.
-        </li>
-        <li>
-          <strong>Pair every remaining article with a live proof artifact.</strong> Every technical
-          article should link directly to a live deployed application, a reproducible code pattern,
-          or a downloadable checklist.
+          <strong>Merge or remove:</strong> Fold unique code examples into a flagship guide and
+          redirect retired URLs with single-hop <code>301</code> rules rather than leaving orphaned{" "}
+          <code>404</code>s or thin pages in your sitemap.
         </li>
       </ol>
 
-
       <p>
-        Want to build a high-performance Next.js product, interactive web tool, or technical SEO
-        architecture that earns real users and conversions? Explore my{" "}
-        <Link href="/projects">live deployed projects</Link>, review my{" "}
-        <Link href="/services">full stack development services</Link>, or{" "}
-        <Link href="/contact">get in touch</Link> to discuss your build.
+        Building a Next.js product, interactive tool, or clean technical SEO architecture? Explore my{" "}
+        <Link href="/projects">live projects</Link>, review my{" "}
+        <Link href="/services">development services</Link>, or{" "}
+        <Link href="/contact">get in touch</Link>.
       </p>
     </>
   )

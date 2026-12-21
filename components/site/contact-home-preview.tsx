@@ -52,7 +52,7 @@ const quickLinks: QuickLink[] = [
 ]
 
 const hiringHighlights = [
-  "Direct 1-on-1 engineering, no agency middlemen",
+  "Work directly with the engineer building your product",
   "Clear milestone-based scope before writing code",
   "Full source code, database & deployment handoff",
 ] as const

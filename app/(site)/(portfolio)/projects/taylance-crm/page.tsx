@@ -250,11 +250,11 @@ export default function TaylanceCrmProjectPage() {
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
           <CtaLink
-            href="/blog/how-to-hire-full-stack-developer-startup-2026"
+            href="/services"
             variant="secondary"
-            title="Read the founder's guide to hiring a full stack developer for SaaS and internal tools"
+            title="Explore custom CRM, dashboard, and full stack software development services"
           >
-            Startup hiring &amp; scoping guide
+            Custom CRM &amp; SaaS services
             <ArrowRight className="size-4" aria-hidden="true" />
           </CtaLink>
         </div>

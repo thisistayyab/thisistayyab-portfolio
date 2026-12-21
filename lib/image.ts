@@ -19,8 +19,8 @@ const JPG_SIBLINGS = new Set([
   "/images/og",
   "/images/projects/auditbloc",
   "/images/projects/relay",
+  "/images/projects/suffice",
   "/images/projects/tillqorin",
-  "/images/projects/youtube-downloader",
 ])
 
 function normalize(path: string) {

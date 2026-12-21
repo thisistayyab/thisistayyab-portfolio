@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 
 export function WebrtcPeerToPeerFileTransferTutorialBody() {
@@ -22,10 +23,39 @@ export function WebrtcPeerToPeerFileTransferTutorialBody() {
         written to a database, or buffered on our backend server.
       </p>
       <p>
-        This guide explains how WebRTC data channels work under the hood, how to build signaling
-        with <strong>Socket.IO</strong>, why a naive file-send loop crashes on files over a few
-        megabytes, and how to implement chunking and backpressure control in production.
+        This guide explains how{" "}
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WebRTC data channels
+        </a>{" "}
+        work under the hood (defined in{" "}
+        <a
+          href="https://datatracker.ietf.org/doc/html/rfc8831"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          IETF RFC 8831
+        </a>
+        ), how to build signaling with <strong>Socket.IO</strong>, why a naive file-send loop
+        crashes on files over a few megabytes, and how to implement chunking, backpressure control,
+        and clean receiver reassembly in production.
       </p>
+      <figure className="my-8 overflow-hidden rounded-xl border border-white/10 bg-[#050818]">
+        <Image
+          src="/images/projects/relay.webp"
+          alt="Relay privacy-first WebRTC peer-to-peer file transfer and live room workspace"
+          width={1280}
+          height={800}
+          className="!my-0 h-auto w-full object-cover"
+        />
+        <figcaption className="border-t border-white/10 px-4 py-2.5 text-xs text-slate-400">
+          Relay streaming files directly between two browser tabs over DTLS-encrypted{" "}
+          <code>RTCDataChannel</code> connections without server storage.
+        </figcaption>
+      </figure>
 
       <h2 id="how-webrtc-data-channels-work">
         How WebRTC Data Channels Work (Without the Jargon Fog)
@@ -58,9 +88,10 @@ export function WebrtcPeerToPeerFileTransferTutorialBody() {
             <code>RTCDataChannel</code> (SCTP over DTLS over UDP):
           </strong>{" "}
           Once the peer connection opens, an <code>RTCDataChannel</code> gives you a bidirectional
-          binary/string pipe with a WebSocket-like API (`channel.send()`, `channel.onmessage`). Under
-          the hood, it runs <strong>SCTP</strong> (for framing, ordering, and congestion control) on
-          top of <strong>DTLS</strong> (mandatory end-to-end encryption) over UDP.
+          binary/string pipe with a WebSocket-like API (<code>channel.send()</code>,{" "}
+          <code>channel.onmessage</code>). Under the hood, it runs <strong>SCTP</strong> (for
+          framing, ordering, and congestion control) on top of <strong>DTLS</strong> (mandatory
+          end-to-end encryption) over UDP.
         </li>
       </ol>
 
@@ -133,7 +164,15 @@ export function createPeerConnection(socket: Socket, targetPeerId: string) {
       </ol>
       <p>
         The fix is <strong>event-driven backpressure</strong> using{" "}
-        <code>channel.bufferedAmount</code> and <code>channel.bufferedAmountLowThreshold</code>:
+        <code>channel.bufferedAmount</code> and{" "}
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/bufferedAmountLowThreshold"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <code>channel.bufferedAmountLowThreshold</code>
+        </a>
+        :
       </p>
       <pre>
         <code>{`const CHUNK_SIZE = 64 * 1024 // 64 KB per SCTP message
@@ -161,7 +200,7 @@ export async function sendFileOverChannel(
   let offset = 0
 
   while (offset < file.size) {
-    // Wait for bufferedAmountlow event if the outbound queue is full
+    // Wait for bufferedamountlow event if the outbound queue is full
     if (channel.bufferedAmount > HIGH_WATER_MARK) {
       await new Promise<void>((resolve, reject) => {
         const onLow = () => {
@@ -198,6 +237,59 @@ export async function sendFileOverChannel(
         <code>bufferedamountlow</code> listener paces the read loop to the exact speed of the
         recipient&apos;s network connection.
       </p>
+
+      <h2 id="receiver-reassembly-and-cleanup">
+        Step 3: Receiving Chunks, Byte Verification &amp; Blob Cleanup
+      </h2>
+      <p>
+        On the receiving browser, treat string frames as control headers and binary{" "}
+        <code>ArrayBuffer</code> frames as sequential chunks, verify total received bytes before
+        assembling the <code>Blob</code>, and release the object URL after triggering download so
+        large transfers do not leak memory:
+      </p>
+      <pre>
+        <code>{`type FileHeader = { type: "file-meta"; name: string; size: number; mimeType: string }
+
+export function attachFileReceiver(
+  channel: RTCDataChannel,
+  onOffer: (meta: FileHeader) => Promise<boolean>,
+  onComplete: (blobUrl: string, fileName: string) => void,
+) {
+  channel.binaryType = "arraybuffer"
+  let activeMeta: FileHeader | null = null
+  let accepted = false
+  let receivedBytes = 0
+  let chunks: ArrayBuffer[] = []
+
+  channel.onmessage = async (event) => {
+    if (typeof event.data === "string") {
+      const msg = JSON.parse(event.data) as FileHeader | { type: "file-complete" }
+      if (msg.type === "file-meta") {
+        activeMeta = msg
+        chunks = []
+        receivedBytes = 0
+        accepted = await onOffer(msg)
+      } else if (msg.type === "file-complete" && activeMeta && accepted) {
+        if (receivedBytes !== activeMeta.size) {
+          throw new Error(\`Size mismatch: expected \${activeMeta.size}, got \${receivedBytes}\`)
+        }
+        const blob = new Blob(chunks, { type: activeMeta.mimeType })
+        const url = URL.createObjectURL(blob)
+        onComplete(url, activeMeta.name)
+        setTimeout(() => URL.revokeObjectURL(url), 60_000)
+        chunks = []
+        activeMeta = null
+      }
+      return
+    }
+
+    if (accepted && event.data instanceof ArrayBuffer) {
+      chunks.push(event.data)
+      receivedBytes += event.data.byteLength
+    }
+  }
+}`}</code>
+      </pre>
 
       <h2 id="privacy-by-design">Why Privacy-by-Design Beats Privacy Policy Promises</h2>
       <p>

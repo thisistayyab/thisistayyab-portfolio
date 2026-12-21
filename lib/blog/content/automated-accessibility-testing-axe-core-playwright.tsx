@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 
 export function AutomatedAccessibilityTestingAxeCorePlaywrightBody() {
@@ -17,25 +18,64 @@ export function AutomatedAccessibilityTestingAxeCorePlaywrightBody() {
         When I built <Link href="/projects/auditbloc">AuditBloc</Link>, a web accessibility and
         compliance scanner that evaluates live URLs for WCAG 2.1 Level A/AA violations, GDPR cookie
         behaviors, and AI disclosure signals, the core scanning engine was built on{" "}
-        <strong>Playwright</strong> and Deque&apos;s <strong>axe-core</strong>. This guide walks
-        through how to wire that same stack into your own test suite, how to scan interactive UI
-        states that naive URL crawlers miss, what automated tools genuinely cannot catch, and how we
-        combined accessibility and privacy checks in AuditBloc.
+        <a
+          href="https://playwright.dev/docs/accessibility-testing"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <strong>Playwright</strong>
+        </a>{" "}
+        and Deque&apos;s{" "}
+        <a
+          href="https://github.com/dequelabs/axe-core"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <strong>axe-core</strong>
+        </a>
+        . This guide walks through how to wire that same stack into your own test suite, how to
+        scan interactive UI states that naive URL crawlers miss, what automated tools genuinely
+        cannot catch, and how we combined accessibility and privacy checks in AuditBloc.
       </p>
+      <figure className="my-8 overflow-hidden rounded-xl border border-white/10 bg-[#050818]">
+        <Image
+          src="/images/projects/auditbloc.webp"
+          alt="AuditBloc Playwright and axe-core web accessibility and GDPR audit report view"
+          width={1280}
+          height={800}
+          className="!my-0 h-auto w-full object-cover"
+        />
+        <figcaption className="border-t border-white/10 px-4 py-2.5 text-xs text-slate-400">
+          AuditBloc running headless Chromium scans with Playwright and axe-core to group WCAG 2.1
+          AA violations and pre-consent cookies by severity.
+        </figcaption>
+      </figure>
 
       <h2 id="what-automation-catches-vs-what-it-cannot">
         What Automated Accessibility Testing Catches (and What It Cannot)
       </h2>
       <p>
         Let&apos;s start with an honest number, because the accessibility tooling market is full of
-        dishonest ones. Deque&apos;s own research on millions of axe-core scans shows that{" "}
-        <strong>
-          automated testing catches roughly 30-40% of WCAG success criteria by count, and up to ~50%
-          of actual issue volume
-        </strong>{" "}
-        found in real-world audits (because the rules automation <em>can</em> check, contrast,
-        missing labels, missing alt text, invalid ARIA, happen to be the mistakes developers repeat
-        hundreds of times per site).
+        dishonest ones.{" "}
+        <a
+          href="https://www.deque.com/blog/automated-testing-identifies-57-digital-accessibility-issues/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Deque&apos;s coverage research on millions of axe-core audits
+        </a>{" "}
+        shows that automated testing identifies roughly 57% of issue volume found in real-world
+        audits (covering roughly 30-40% of the{" "}
+        <a
+          href="https://www.w3.org/WAI/WCAG21/quickref/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WCAG 2.1 success criteria
+        </a>{" "}
+        by count, because rules automation <em>can</em> check, such as contrast, missing labels, missing
+        alt text, and invalid ARIA, happen to be the mistakes developers repeat hundreds of times per
+        site).
       </p>
       <p>Why can&apos;t automation catch 100%? Because WCAG criteria fall into three buckets:</p>
       <ol>
@@ -203,11 +243,12 @@ for (const route of PUBLIC_ROUTES) {
           <strong>
             <code>color-contrast</code> (Serious):
           </strong>{" "}
-          Tailwind classes like <code>text-slate-500</code> on a dark card (`bg-slate-900`) or{" "}
-          <code>text-slate-400</code> on a white background often land around <code>3.2:1</code>,
-          failing the <code>4.5:1</code> AA requirement for body text. Bump secondary body copy on
-          dark surfaces to <code>text-slate-300</code> or <code>text-slate-400</code> against near-black
-          (`#020106`), and reserve dimmer shades strictly for decorative borders.
+          Tailwind classes like <code>text-slate-500</code> on a dark card (<code>bg-slate-900</code>
+          ) or <code>text-slate-400</code> on a white background often land around{" "}
+          <code>3.2:1</code>, failing the <code>4.5:1</code> AA requirement for body text. Bump
+          secondary body copy on dark surfaces to <code>text-slate-300</code> or{" "}
+          <code>text-slate-400</code> against near-black (<code>#020106</code>), and reserve dimmer
+          shades strictly for decorative borders.
         </li>
         <li>
           <strong>

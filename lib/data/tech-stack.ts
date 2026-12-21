@@ -4,6 +4,11 @@ export type TechStackIconKey =
   | "framer"
   | "mui"
   | "vite"
+  | "expo"
+  | "mobile"
+  | "sqlite"
+  | "biometric"
+  | "store"
   | "rest"
   | "webrtc"
   | "webhooks"
@@ -57,6 +62,20 @@ export const techStackCategories: readonly TechStackCategory[] = [
       { name: "HTML5", icon: "html.svg", proficiency: 96 },
       { name: "CSS3", icon: "css.svg", proficiency: 92 },
       { name: "Bootstrap", icon: "bootstrap.svg", proficiency: 86 },
+    ],
+  },
+  {
+    id: "mobile",
+    label: "Mobile Apps",
+    shortLabel: "Mobile",
+    rim: "blue",
+    items: [
+      { name: "React Native", icon: "react.svg", proficiency: 88 },
+      { name: "Expo SDK & EAS Build", iconKey: "expo", proficiency: 88 },
+      { name: "Expo Router & Reanimated", iconKey: "mobile", proficiency: 85 },
+      { name: "SQLite (Offline-First)", iconKey: "sqlite", proficiency: 88 },
+      { name: "Biometric Auth & Local APIs", iconKey: "biometric", proficiency: 86 },
+      { name: "Google Play & iOS Delivery", iconKey: "store", proficiency: 84 },
     ],
   },
   {

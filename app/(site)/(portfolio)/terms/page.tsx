@@ -41,7 +41,7 @@ export default function TermsOfServicePage() {
     <LegalPageShell
       eyebrow="Legal"
       title="Terms of Service"
-      lead={`These terms apply to ${LEGAL_SITE_URL}, ${LEGAL_OPERATOR_NAME}'s personal portfolio. Any paid software development work is agreed with me directly in writing after an inquiry, and is not purchased through this portfolio.`}
+      lead={`These terms apply to ${LEGAL_SITE_URL}, ${LEGAL_OPERATOR_NAME}'s personal web and mobile engineering portfolio. Paid software engagements are agreed in writing directly with me or through Taylance Tech as specified in your signed agreement, and are not purchased automatically through this website.`}
     >
       <h2 id="acceptance">Agreement</h2>
       <p>
@@ -52,15 +52,15 @@ export default function TermsOfServicePage() {
 
       <h2 id="about-the-site">About this website</h2>
       <p>
-        {LEGAL_SITE_URL} is <strong>{LEGAL_OPERATOR_NAME}&apos;s</strong> personal full stack
-        developer portfolio, projects, blog, and contact. It has no checkout or visitor accounts;
-        development services are agreed directly with me after you inquire here. Content may change
-        without notice.
+        {LEGAL_SITE_URL} is <strong>{LEGAL_OPERATOR_NAME}&apos;s</strong> personal full stack web
+        and mobile developer portfolio, case studies, blog, and inquiry site. It has no checkout or
+        visitor accounts; web and mobile development engagements are scoped and contracted in writing
+        after you inquire here. Content may change without notice.
       </p>
 
       <h2 id="services">Software services (after contact)</h2>
       <p>
-        Custom development, consulting, and related services are <strong>not</strong> purchased
+        Custom web, mobile, and SaaS development or consulting is <strong>not</strong> purchased
         directly through this website. Typical flow:
       </p>
       <ol>
@@ -72,7 +72,11 @@ export default function TermsOfServicePage() {
         <li>We discuss scope, timeline, and pricing.</li>
         <li>
           If we both agree to proceed, terms are set out in a written quote, proposal, SOW, and/or
-          contract directly with me (including payment schedule, deliverables, and revisions).
+          contract directly with {LEGAL_OPERATOR_NAME} or through{" "}
+          <a href="https://taylancetech.com" rel="noopener noreferrer" target="_blank">
+            Taylance Tech
+          </a>{" "}
+          as stated in your signed agreement (including payment schedule, deliverables, and revisions).
         </li>
       </ol>
       <p>

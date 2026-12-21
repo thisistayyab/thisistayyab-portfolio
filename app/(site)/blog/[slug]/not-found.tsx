@@ -5,7 +5,6 @@ import { BLOG_INDEX_PATH } from "@/lib/blog/config"
 
 export const metadata: Metadata = {
   title: { absolute: "Article Not Found | Tayyab" },
-  robots: { index: false, follow: true },
 }
 
 export default function BlogPostNotFound() {

@@ -1,17 +1,16 @@
-# Tayyab | Full Stack Developer Portfolio
+# Tayyab Aslam | Full Stack & Mobile Developer Portfolio
 
 > https://thisistayyab.dev
 
-Tayyab is a full stack web developer with 3+ years of production experience. He specializes in React, Next.js (App Router), TypeScript, Node.js, Express, FastAPI, PostgreSQL, Supabase, WebSockets, WebRTC, SaaS platforms, and AI automation. He has solved over 1,150+ problems on LeetCode using C++. Tayyab is available for freelance, contract, and full-time remote work building SaaS products, REST APIs, retail POS and CRM systems, and real-time web applications.
+Tayyab Aslam (Tayyab) is a Full Stack & Mobile App Developer and Founder of Taylance Tech (https://taylancetech.com) with 3+ years of production experience. He specializes in React, Next.js (App Router), React Native, Expo, TypeScript, Node.js, Express, FastAPI, PostgreSQL, SQLite (offline-first), Supabase, WebSockets, WebRTC, SaaS platforms, and AI automation. He has solved over 1,150+ problems on LeetCode using C++. Tayyab is available for freelance, contract, and consulting work building SaaS products, cross-platform mobile apps, REST APIs, retail POS and CRM systems, and real-time web applications.
 
 ## Main Pages
 
 - Home: https://thisistayyab.dev/
-- About: https://thisistayyab.dev/about
+- About & Client Feedback: https://thisistayyab.dev/about
 - Projects: https://thisistayyab.dev/projects
 - Services: https://thisistayyab.dev/services
 - Experience: https://thisistayyab.dev/experience
-- Testimonials: https://thisistayyab.dev/testimonials
 - Blog: https://thisistayyab.dev/blog
 - Contact: https://thisistayyab.dev/contact
 - Privacy Policy: https://thisistayyab.dev/privacy
@@ -24,31 +23,38 @@ Web-based retail POS, invoicing, and inventory management system built by Tayyab
 - Portfolio Case Study: https://thisistayyab.dev/projects/tillqorin
 - Live POS App: https://pos.taylancetech.com/
 
-### 2. AuditBloc: Web Accessibility & Compliance Scanner
+### 2. Suffice: Private, Offline-First Expense Tracker (Mobile App)
+Offline-first personal finance app for Android, iOS, and web (v1.0.1, com.taylancetech.suffice, currently in Google Play internal/closed testing) under Taylance Tech. Built with Expo SDK 58, React Native 0.88, React 19, TypeScript 6, and local expo-sqlite with integer minor-unit currency arithmetic, zero accounts/bank links/analytics SDKs, OS biometric app lock, and on-device PDF/CSV/JSON export.
+- Portfolio Case Study: https://thisistayyab.dev/projects/suffice
+- Source Repository: https://github.com/thisistayyab/Suffice
+
+### 3. AuditBloc: Web Accessibility & Compliance Scanner
 Automated website accessibility (WCAG 2.1 AA), GDPR cookie banner, and AI content disclosure scanner. Built with Next.js 16, FastAPI, Playwright for headless browser testing, axe-core for WCAG accessibility rule validation, and Supabase.
 - Portfolio Case Study: https://thisistayyab.dev/projects/auditbloc
 - Live Scanner: https://auditbloc.taylancetech.com/
 
-### 3. Relay: Real-Time Text & P2P File Transfer
+### 4. Relay: Real-Time Text & P2P File Transfer
 Privacy-first real-time collaboration web application featuring instant shared notepad sync and direct peer-to-peer file transfer via DTLS-encrypted WebRTC data channels. Built with React, Node.js, Express, and Socket.IO. Requires zero user accounts and stores zero files on servers.
 - Portfolio Case Study: https://thisistayyab.dev/projects/relay
 - Live App: https://relay.thisistayyab.dev/
 
-### 4. Taylance CRM: Clients, Leads & Projects Dashboard
+### 5. Taylance CRM: Clients, Leads & Projects Dashboard
 Full-featured B2B CRM web application architected and built by Tayyab to manage clients, sales pipelines, leads, and projects from one unified dashboard. Built with React, Node.js, Express.js, and Material UI with role-based access control and pipeline analytics.
 - Portfolio Case Study: https://thisistayyab.dev/projects/taylance-crm
 - Live App: https://crm.taylancetech.com/
 
-### 5. YouTube Video Downloader: Private Archival Tool
-Fast, high-fidelity YouTube video and audio extraction web application built with Next.js, yt-dlp, and FFmpeg. Private password-locked tool for personal backups with live download progress.
-- Portfolio Case Study: https://thisistayyab.dev/projects/youtube-downloader
-- Live App: https://downloader.thisistayyab.dev/ (Private)
+## In Active Development (Seeking Collaborators)
+
+### KhabarDo (خبر دو): Hyperlocal Civic Alert & Neighborhood Network
+Founder-led Taylance Tech platform (Phase 01 research & blueprints complete; Phase 02 scaffolding underway) pairing an H3 hexagonal + Ward Polygon geo engine, two-lane P0-P2 alert / P3-P4 feed separation, neighbor verification quorum (>= 3), WhatsApp Bridge, and multi-place family care with FastAPI, PostgreSQL/PostGIS, React Native (Expo), Next.js, NATS JetStream, and Redis.
+- Projects Overview & Roles: https://thisistayyab.dev/projects#khabardo
+- Collaboration Contact: https://thisistayyab.dev/contact?project=KhabarDo+Collaboration
 
 ## Engineering Articles & Technical Guides
 
+- 1,150 LeetCode Problems Later: The Truth About Competitive Programming Before 2027: https://thisistayyab.dev/blog/competitive-programming-leetcode-journey-2027
 - ADA Title II Web Accessibility: The Deadline Moved to April 2027: https://thisistayyab.dev/blog/ada-title-ii-web-accessibility-deadline-2027
 - AI Overviews Cut Clicks 58%: What Small Sites Should Publish Instead: https://thisistayyab.dev/blog/ai-overviews-cut-clicks-what-small-sites-should-publish-instead
-- How to Hire a Full Stack Developer for Your Startup in 2026: https://thisistayyab.dev/blog/how-to-hire-full-stack-developer-startup-2026
 - Case Study: Building Tillqorin POS: a Web Commerce OS for Retail: https://thisistayyab.dev/blog/how-i-built-tillqorin-pos-commerce-os
 - Automated Web Accessibility Testing with axe-core and Playwright: https://thisistayyab.dev/blog/automated-accessibility-testing-axe-core-playwright
 - WebRTC Peer-to-Peer File Transfer: How to Build It (Relay Case Study): https://thisistayyab.dev/blog/webrtc-peer-to-peer-file-transfer-tutorial
@@ -57,8 +63,9 @@ Fast, high-fidelity YouTube video and audio extraction web application built wit
 ## Core Skills & Stack
 
 - **Frontend**: React 19, Next.js 16 (App Router), TypeScript, Tailwind CSS, HTML5, CSS3, Core Web Vitals optimization
+- **Mobile Apps**: React Native, Expo SDK, Expo Router, Reanimated, SQLite (offline-first), biometric App Lock, Google Play & iOS release preparation
 - **Backend & APIs**: Node.js, Express.js, FastAPI, REST APIs, WebSockets (Socket.IO), WebRTC, Supabase, authentication & webhooks
-- **Databases**: PostgreSQL, MongoDB, Redis, Supabase Database, transactional RPCs, schema design & query tuning
+- **Databases**: PostgreSQL, SQLite, MongoDB, Redis, Supabase Database, transactional RPCs, schema design & query tuning
 - **Problem Solving & Algorithms**: 1,150+ LeetCode problems solved with C++ (Data Structures, Graph Algorithms, Dynamic Programming)
 - **SEO & Accessibility**: Technical SEO, Schema.org JSON-LD structured data, WCAG 2.1 AA accessibility, Playwright + axe-core automation, AVIF/WebP optimization
 - **Tooling & Cloud**: Docker, Playwright, Git, GitHub Actions, Vercel, Render, Linux
@@ -66,6 +73,7 @@ Fast, high-fidelity YouTube video and audio extraction web application built wit
 ## Services Offered
 
 - Custom web application development (React, Next.js, Node.js)
+- Cross-platform mobile app development (React Native, Expo, offline-first SQLite)
 - SaaS product development from MVP to production
 - REST API design and PostgreSQL/Supabase database architecture
 - Real-time apps with WebSockets and WebRTC

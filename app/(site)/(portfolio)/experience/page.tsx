@@ -26,28 +26,37 @@ export const careerRoadmapMilestones: CareerMilestone[] = [
     id: "freelance-fullstack",
     slug: "freelance-fullstack",
     kind: "freelance",
-    phase: "Freelance & product work",
+    phase: "Founder-led product & freelance work",
     roadmapYear: "2026",
-    roleTitle: "Full Stack Developer",
-    organization: "Freelance & Contract, Remote",
+    roleTitle: "Full Stack & Mobile Developer",
+    organization: "Founder, Taylance Tech · Freelance & Contract",
+    organizationUrl: "https://taylancetech.com",
     periodLabel: "Jan 2026 - Present",
     startDate: "2026-01-01",
     isCurrent: true,
-    platformLabel: "Global clients · Remote delivery",
+    platformLabel: "Global clients · Web & Mobile product studio",
     summary:
-      "Freelance and contract full stack delivery for web, mobile, SaaS, and AI products, alongside shipping production apps like Tillqorin POS, AuditBloc, and Taylance CRM.",
+      "Full stack web and mobile delivery across SaaS, React Native apps, and AI products, shipping Tillqorin POS, AuditBloc, Taylance CRM, and Suffice (Google Play testing) while building KhabarDo.",
     description:
-      "I work as a full stack developer on freelance and contract engagements, and I ship my own production web products, React and Next.js front ends, Node.js APIs, and deployments built to last.",
+      "I lead engineering at Taylance Tech alongside direct freelance and contract engagements, shipping React, Next.js, Node.js, and FastAPI web systems as well as offline-first React Native / Expo mobile applications like Suffice and R&D builds like KhabarDo.",
     responsibilities: [
-      "Product planning, architecture, and delivery.",
-      "React, Next.js, and Node.js development.",
-      "SEO, performance, and production launches.",
+      "Product planning, architecture, and full-cycle delivery.",
+      "React, Next.js, React Native / Expo, and Node.js / FastAPI builds.",
+      "SEO, Core Web Vitals, accessibility, and store/cloud releases.",
     ],
     outcomes: [
-      "Launched Tillqorin POS, AuditBloc, and Taylance CRM.",
-      "Delivered client and personal products end to end.",
+      "Launched Tillqorin POS, AuditBloc, and Taylance CRM; submitted Suffice v1.0.1 to Google Play testing.",
+      "Advancing KhabarDo from Phase 01 geo research into Phase 02 engineering.",
     ],
-    skills: ["Next.js", "React", "Node.js", "SaaS", "AI integration", "SEO", "Product delivery"],
+    skills: [
+      "Next.js",
+      "React",
+      "React Native",
+      "Expo",
+      "Node.js",
+      "SaaS",
+      "Product delivery",
+    ],
     rim: "violet",
     icon: "rocket",
   },
@@ -59,7 +68,6 @@ export const careerRoadmapMilestones: CareerMilestone[] = [
     roadmapYear: "2025",
     roleTitle: "Full Stack Developer",
     organization: "Upwork",
-    organizationUrl: "https://www.upwork.com/",
     periodLabel: "Dec 2025 - Present",
     startDate: "2025-12-09",
     isCurrent: true,
@@ -167,13 +175,15 @@ export const careerRoadmapMilestones: CareerMilestone[] = [
 ]
 
 const experiencePageIntro =
-  "Tayyab's career as a full stack developer, freelance and contract delivery for global clients, production web products including Tillqorin POS, AuditBloc, and Taylance CRM, and selected client projects."
+  "Tayyab Aslam's career as a full stack and mobile app developer, founder of Taylance Tech, freelance and contract delivery for global clients, and shipped products including Tillqorin POS, Suffice, AuditBloc, and Taylance CRM."
 
 const experienceMetaDescription =
-  "Tayyab's full stack developer career timeline: freelance & Upwork contracts, Order AI LLC, and shipping Tillqorin POS, AuditBloc, and Taylance CRM."
+  "Tayyab's full stack & mobile developer timeline: Taylance Tech, freelance & Upwork contracts, Order AI LLC, Tillqorin POS, Suffice mobile app, and AuditBloc."
 
 const experienceKeywords = [
   "Tayyab full stack developer experience",
+  "React Native mobile developer roadmap",
+  "Taylance Tech founder",
   "React developer career history",
   "Node.js freelance developer roadmap",
   "freelance full stack developer",
@@ -190,12 +200,12 @@ const experienceFaq = [
   {
     question: "What do you do today?",
     answer:
-      "I work as a full stack developer, shipping production web products like Tillqorin POS, AuditBloc, and Taylance CRM while taking freelance contract work through agency partnerships and direct clients.",
+      "I work as a Full Stack & Mobile App Developer and Founder of Taylance Tech, shipping web and mobile products like Tillqorin POS, AuditBloc, Taylance CRM, and Suffice (offline-first React Native app in Google Play testing), building KhabarDo, and taking freelance/contract engagements.",
   },
   {
     question: "When did you start working as a full stack developer?",
     answer:
-      "I started building full stack applications in 2023 and delivered client work through agency contracts before expanding into full-time freelance and product development in 2026.",
+      "I started building full stack applications in 2023 and delivered client work through agency contracts before expanding into founder-led web and mobile product development in 2026.",
   },
   {
     question: "Why is Order AI LLC not in Projects?",
@@ -204,7 +214,8 @@ const experienceFaq = [
   },
   {
     question: "What is your main tech stack?",
-    answer: "React, Next.js, TypeScript, Node.js, PostgreSQL, MongoDB, and Supabase.",
+    answer:
+      "React, Next.js, React Native, Expo, TypeScript, Node.js, FastAPI, PostgreSQL, SQLite, MongoDB, and Supabase.",
   },
   {
     question: "Do you work with clients remotely?",

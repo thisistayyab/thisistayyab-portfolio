@@ -45,7 +45,7 @@ export function GET() {
   <channel>
     <title>${escapeXml(SITE_BRAND)}</title>
     <link>${SITE_URL}${BLOG_INDEX_PATH}</link>
-    <description>Articles on full stack web development, React, Next.js, Node.js, and SaaS architecture by Tayyab.</description>
+    <description>Articles on full stack web development, React, Next.js, Node.js, and SaaS architecture by Tayyab Aslam.</description>
     <language>en-US</language>
     <lastBuildDate>${latestPostDate}</lastBuildDate>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>

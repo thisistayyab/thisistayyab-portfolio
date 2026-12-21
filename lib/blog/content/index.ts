@@ -8,7 +8,6 @@ import { AutomatedAccessibilityTestingAxeCorePlaywrightBody } from "./automated-
 import { CompetitiveProgrammingLeetcodeJourney2027Body } from "./competitive-programming-leetcode-journey-2027"
 import { CoreWebVitalsOptimizationNextjsGuideBody } from "./core-web-vitals-optimization-nextjs-guide"
 import { HowIBuiltTillqorinPosCommerceOsBody } from "./how-i-built-tillqorin-pos-commerce-os"
-import { HowToHireFullStackDeveloperStartup2026Body } from "./how-to-hire-full-stack-developer-startup-2026"
 import { WebrtcPeerToPeerFileTransferTutorialBody } from "./webrtc-peer-to-peer-file-transfer-tutorial"
 
 /**
@@ -22,7 +21,6 @@ const BLOG_POST_BODIES: Record<string, ComponentType> = {
   "competitive-programming-leetcode-journey-2027": CompetitiveProgrammingLeetcodeJourney2027Body,
   "core-web-vitals-optimization-nextjs-guide": CoreWebVitalsOptimizationNextjsGuideBody,
   "how-i-built-tillqorin-pos-commerce-os": HowIBuiltTillqorinPosCommerceOsBody,
-  "how-to-hire-full-stack-developer-startup-2026": HowToHireFullStackDeveloperStartup2026Body,
   "webrtc-peer-to-peer-file-transfer-tutorial": WebrtcPeerToPeerFileTransferTutorialBody,
 }
 

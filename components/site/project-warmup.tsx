@@ -4,7 +4,6 @@ import { useEffect } from "react"
 
 const WARMUP_URLS = [
   "https://relay.thisistayyab.dev/",
-  "https://downloader.thisistayyab.dev/",
 ] as const
 
 /**

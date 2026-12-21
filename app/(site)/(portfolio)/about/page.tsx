@@ -28,6 +28,9 @@ import { JsonLd } from "@/components/site/json-ld"
 import { FaqSection } from "@/components/site/faq-section"
 import { buildFaqJsonLd } from "@/components/site/faq-json-ld"
 import { SocialIcon } from "@/components/site/social-icon"
+import { buildTestimonialsItemListJsonLd } from "@/components/site/testimonials-json-ld"
+import { TestimonialsSection } from "@/components/site/testimonials-section"
+import { clientTestimonials } from "@/lib/data/testimonials"
 import {
   glassBadgeClassName,
   heroTagClassName,
@@ -52,10 +55,12 @@ import { MotionSection, PageHeaderItem, PageHeaderStagger } from "@/components/m
 import { cn } from "@/lib/utils"
 
 const aboutSubtitle =
-  "Full stack web developer specializing in React, Next.js, Node.js, and PostgreSQL, helping startups, SaaS companies, and growing businesses turn product ideas into fast, polished, maintainable software."
+  "Full stack web & mobile app developer specializing in React, Next.js, React Native, Expo, Node.js, and PostgreSQL, helping startups, SaaS companies, and growing businesses ship reliable software."
 
 const aboutKeywords = [
-  "Tayyab full stack developer",
+  "Tayyab Aslam full stack developer",
+  "React Native developer",
+  "Expo mobile app developer",
   "React developer for hire",
   "Next.js developer for hire",
   "Node.js developer",
@@ -63,10 +68,8 @@ const aboutKeywords = [
   "freelance web developer",
   "SaaS developer",
   "REST API development services",
-  "web application development",
+  "web and mobile app development",
   "TypeScript developer",
-  "hire full stack developer",
-  "remote software developer",
 ] as const
 
 const aboutStatCards: {
@@ -89,9 +92,9 @@ const aboutExpertisePillars: {
 }[] = [
   {
     icon: Layers,
-    title: "Frontend Engineering",
+    title: "Web & Mobile Engineering",
     description:
-      "Pixel-accurate React and Next.js interfaces with TypeScript, Tailwind CSS, and accessibility built in from the start, optimized for Core Web Vitals and conversion.",
+      "Pixel-accurate React and Next.js interfaces alongside offline-first React Native and Expo mobile apps, built with TypeScript, Tailwind CSS, and WCAG accessibility for speed and reliability.",
     rim: "violet",
   },
   {
@@ -119,18 +122,18 @@ const aboutExpertisePillars: {
 
 const aboutSkillGroups = [
   {
-    category: "Frontend & UI",
+    category: "Web & Mobile UI",
     skills: [
       "React 19",
       "Next.js (App Router)",
+      "React Native",
+      "Expo SDK",
       "TypeScript",
       "Tailwind CSS",
       "Shadcn & Radix UI",
       "Material UI",
       "Framer Motion",
-      "Vite",
-      "Technical SEO",
-      "WCAG 2.2 Accessibility",
+      "Technical SEO & WCAG 2.2",
     ],
   },
   {
@@ -151,13 +154,13 @@ const aboutSkillGroups = [
     category: "Data, Cloud & Core CS",
     skills: [
       "PostgreSQL",
+      "SQLite (Offline-First)",
       "Supabase (Auth & RLS)",
       "MongoDB",
       "Redis",
       "Prisma ORM",
       "Docker & CI/CD",
       "Vercel & Cloud Deploy",
-      "Git & GitHub",
       "C++ (1,150+ LeetCode)",
       "OpenAI & LLM APIs",
     ],
@@ -237,38 +240,38 @@ const aboutSocialLinks = [
 
 const aboutFaq = [
   {
-    question: "What types of projects does Tayyab build as a full stack developer?",
+    question: "What types of projects does Tayyab build as a full stack and mobile developer?",
     answer:
-      "Tayyab builds production web applications end to end, SaaS platforms, POS and commerce systems like Tillqorin POS, accessibility and compliance tools like AuditBloc, real-time collaboration apps like Relay, REST APIs, and client dashboards. He owns the full delivery cycle from architecture and database design to cloud deployment and technical SEO.",
+      "Tayyab builds production web and mobile software end to end, SaaS platforms, POS and commerce systems like Tillqorin POS, offline-first React Native apps like Suffice, accessibility and compliance tools like AuditBloc, real-time apps like Relay, REST APIs, and client dashboards.",
+  },
+  {
+    question: "What is Tayyab's relationship with Taylance Tech (taylancetech.com)?",
+    answer:
+      "Tayyab Aslam is the founder and lead engineer of Taylance Tech (taylancetech.com), a founder-led software and product studio under which commercial products like Tillqorin POS, AuditBloc, Taylance CRM, Suffice, and KhabarDo are built, while personal freelance contracts remain direct 1-on-1 engineering.",
   },
   {
     question: "What technologies and tools does Tayyab work with on a daily basis?",
     answer:
-      "Tayyab works daily with modern TypeScript, React 19, Next.js (App Router), Node.js, Express, PostgreSQL, Supabase, Tailwind CSS, Playwright, Docker, and C++ for computational problem-solving.",
+      "Tayyab works daily with TypeScript, React 19, Next.js (App Router), React Native, Expo, Node.js, Express, FastAPI, PostgreSQL, SQLite, Supabase, Tailwind CSS, Playwright, Docker, and C++.",
   },
   {
     question: "Can Tayyab collaborate across different international time zones?",
     answer:
       "Yes. Tayyab collaborates with startups, product teams, and clients globally (US, UK, Europe, Asia), utilizing clear asynchronous updates, structured Git workflows, and scheduled check-ins for dependable delivery.",
   },
-  {
-    question: "What distinguishes Tayyab's engineering approach?",
-    answer:
-      "A relentless focus on performance, maintainability, and clean architecture. Having solved 1,150+ LeetCode algorithmic challenges, Tayyab builds optimized, bug-free systems paired with modern UX design, strict TypeScript typing, and automated testing.",
-  },
 ] as const
 
 export const dynamic = "force-static"
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About Tayyab | Full Stack Developer | React & Next.js",
+  title: "About Tayyab | Full Stack & Mobile Developer | React & Next.js",
   description:
-    "Meet Tayyab, full stack web developer for startups and SaaS teams (React, Next.js, Node.js, PostgreSQL). 3+ years, 1,150+ LeetCode problems.",
+    "Meet Tayyab Aslam, full stack & mobile developer and founder of Taylance Tech (React, Next.js, React Native, Expo, Node.js, PostgreSQL). 3+ years, 1,150+ LeetCode.",
   canonicalPath: "/about",
   keywords: aboutKeywords,
   openGraph: {
     type: "profile",
-    title: "About Tayyab | Full Stack Web Developer",
+    title: "About Tayyab Aslam | Full Stack & Mobile Developer",
     description: aboutSubtitle,
   },
 })
@@ -319,10 +322,10 @@ export default function AboutPage() {
               itemType="https://schema.org/Person"
               itemProp="mainEntity"
             >
-              <meta itemProp="name" content="Tayyab" />
+              <meta itemProp="name" content="Tayyab Aslam" />
               <meta
                 itemProp="jobTitle"
-                content="Full Stack Web Developer"
+                content="Full Stack & Mobile App Developer"
               />
               <meta itemProp="url" content={`${SITE_URL}/about`} />
               <meta itemProp="description" content={aboutSubtitle} />
@@ -339,7 +342,7 @@ export default function AboutPage() {
                 <h1 className="max-w-3xl text-[clamp(2rem,5.5vw,3.25rem)] leading-[1.08] font-bold tracking-tight text-white">
                   I build{" "}
                   <span className="text-glass-gradient">
-                    fast, scalable web applications
+                    fast, scalable web &amp; mobile apps
                   </span>{" "}
                   that teams can trust in production.
                 </h1>
@@ -349,12 +352,20 @@ export default function AboutPage() {
                 </p>
 
                 <p className="mt-4 max-w-2xl text-base leading-[1.85] text-slate-400">
-                  I&apos;m Tayyab, a full stack web developer with 3+ years of hands-on experience
-                  delivering production-ready applications for clients through agency contracts and
-                  direct engagements, building products with React and Node.js that ship on
-                  time, scale under real traffic, and stay maintainable for the long term.
-                  My work spans responsive interfaces, robust REST APIs, PostgreSQL data layers,
-                  and deployments engineered for real-world reliability.
+                  I&apos;m Tayyab Aslam, founder of{" "}
+                  <a
+                    href="https://taylancetech.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-slate-200 underline decoration-white/25 underline-offset-4 transition-colors hover:text-cyan-300"
+                  >
+                    Taylance Tech
+                  </a>{" "}
+                  and a full stack web and mobile developer with 3+ years of hands-on experience
+                  shipping software with React, Next.js, React Native (Expo), Node.js, PostgreSQL,
+                  and SQLite. Alongside personal 1-on-1 freelance engineering contracts, I lead
+                  product architecture from frontend and native mobile UX through APIs, databases,
+                  and store/cloud releases.
                 </p>
 
                 <p className="mt-4 max-w-2xl text-base leading-[1.85] text-slate-400">
@@ -408,7 +419,7 @@ export default function AboutPage() {
                       "absolute bottom-6 left-1/2 flex w-[calc(100%-2rem)] -translate-x-1/2 justify-center text-center text-xs font-medium text-slate-200",
                     )}
                   >
-                    Full Stack Web Developer
+                    Full Stack &amp; Mobile Developer
                   </div>
                 </GlassSurface>
               </div>
@@ -522,12 +533,29 @@ export default function AboutPage() {
               <p className="text-base leading-[1.85] text-slate-400 sm:text-[1.05rem]">
                 Client feedback cites responsiveness, technical clarity, and on-time delivery,
                 the five-star review on this site came from a project delivered on a contract.
-                Beyond client work, I architect and ship my own full stack products,{" "}
+                Beyond direct freelance engagements, I operate{" "}
+                <a
+                  href="https://taylancetech.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-slate-200 underline decoration-white/25 underline-offset-4 transition-colors hover:text-cyan-300"
+                >
+                  Taylance Tech
+                </a>
+                , a founder-led software and product studio where I architect and ship production web
+                and mobile products:{" "}
                 <Link
                   href="/projects/tillqorin"
                   className="font-medium text-slate-200 underline decoration-white/25 underline-offset-4 transition-colors hover:text-cyan-300"
                 >
                   Tillqorin POS
+                </Link>
+                ,{" "}
+                <Link
+                  href="/projects/suffice"
+                  className="font-medium text-slate-200 underline decoration-white/25 underline-offset-4 transition-colors hover:text-cyan-300"
+                >
+                  Suffice
                 </Link>
                 ,{" "}
                 <Link
@@ -543,16 +571,21 @@ export default function AboutPage() {
                 >
                   Relay
                 </Link>
-                , and{" "}
+                ,{" "}
                 <Link
                   href="/projects/taylance-crm"
                   className="font-medium text-slate-200 underline decoration-white/25 underline-offset-4 transition-colors hover:text-cyan-300"
                 >
                   Taylance CRM
-                </Link>{" "}
-                web, SaaS, AI automation,
-                and UI/UX projects where code quality, thoughtful architecture, and long-term maintainability
-                come first.
+                </Link>
+                , and the in-development hyperlocal civic network{" "}
+                <Link
+                  href="/projects#khabardo"
+                  className="font-medium text-slate-200 underline decoration-white/25 underline-offset-4 transition-colors hover:text-cyan-300"
+                >
+                  KhabarDo
+                </Link>, keeping personal freelance contracts direct 1-on-1 while building commercial SaaS
+                and mobile software under one cohesive studio roof.
               </p>
               <p className="text-base leading-[1.85] text-slate-400 sm:text-[1.05rem]">
                 Whether you need a senior developer for a greenfield build, help rescuing a legacy
@@ -655,12 +688,26 @@ export default function AboutPage() {
             <p className="relative text-lg leading-[1.75] font-medium text-slate-200 sm:text-xl">
               &ldquo;Strong fundamentals show up where it matters, faster root-cause analysis,
               smarter data modeling, and features that scale without rewrites. That is the edge
-              1,150+ hours of deliberate practice brings to every project.&rdquo;
+              1,150+ LeetCode problems of deliberate practice bring to every project.&rdquo;
             </p>
             <footer className="relative mt-5 text-sm text-violet-300/80">
-              Tayyab on engineering discipline
+              Tayyab Aslam on engineering discipline
             </footer>
           </blockquote>
+        </MotionSection>
+
+        {clientTestimonials.length > 0 && (
+          <JsonLd
+            data={buildTestimonialsItemListJsonLd(
+              clientTestimonials,
+              SITE_URL,
+              "/about",
+              "Client feedback and delivery standards from freelance and contract web development work.",
+            )}
+          />
+        )}
+        <MotionSection>
+          <TestimonialsSection testimonials={clientTestimonials} variant="about" headingLevel="h2" />
         </MotionSection>
 
         <MotionSection

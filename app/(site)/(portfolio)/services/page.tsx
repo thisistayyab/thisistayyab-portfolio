@@ -3,6 +3,7 @@ import {
   Cloud,
   Code2,
   Database,
+  Layers,
   LayoutTemplate,
   Plug,
   Search,
@@ -32,18 +33,20 @@ export const dynamic = "force-static"
 
 /** Visible hero copy, keep distinct from the h1 to avoid repetition. */
 const pageLead =
-  "I deliver full stack software for teams that need production-grade systems: SaaS products, client platforms, internal tools, APIs, and AI automation, scoped clearly, communicated openly, and engineered for real-world use."
+  "I deliver full stack web and mobile software for teams that need production-grade systems: SaaS products, cross-platform mobile apps, client platforms, APIs, and AI automation, scoped clearly and engineered for real-world reliability."
 
 const pageStackNote =
-  "Typical stack: React, Next.js, Node.js, and PostgreSQL, plus LLM integrations, workflow automation, Supabase, REST APIs, cloud deployment, and WordPress when it fits the product."
+  "Typical stack: React, Next.js, React Native, Expo, Node.js, PostgreSQL, and SQLite, plus LLM integrations, workflow automation, Supabase, REST APIs, cloud deployment, and WordPress when it fits the product."
 
 /** Metadata and JSON-LD, factual, not duplicated word-for-word in the hero. */
 const pageMetaDescription =
-  "Full stack developer Tayyab: SaaS, web apps, Node.js APIs, PostgreSQL, AI automation, and technical SEO for startups and product teams."
+  "Full stack & mobile developer Tayyab: SaaS, web apps, React Native / Expo mobile apps, Node.js APIs, PostgreSQL, AI automation, and technical SEO."
 
 const servicesKeywords = [
   "hire full stack developer",
   "full stack software engineer",
+  "React Native mobile app developer",
+  "Expo developer for hire",
   "SaaS product development",
   "AI automation developer",
   "LLM integration services",
@@ -68,6 +71,21 @@ export const portfolioServices: PortfolioService[] = [
       "CI-ready repos and clean handoff",
     ],
     icon: Code2,
+    rim: "violet",
+  },
+  {
+    slug: "mobile-app-development",
+    title: "Mobile app development",
+    tagline: "React Native, Expo, offline-first",
+    description:
+      "Cross-platform Android, iOS, and web mobile applications built with React Native and Expo SDK, engineered for smooth native UI, local persistence, and store launch.",
+    features: [
+      "Android & iOS builds with React Native & Expo",
+      "Offline-first SQLite storage & integer math",
+      "Biometric App Lock, notifications & PDF/CSV export",
+      "Google Play & App Store release preparation",
+    ],
+    icon: Smartphone,
     rim: "blue",
   },
   {
@@ -97,7 +115,7 @@ export const portfolioServices: PortfolioService[] = [
       "Design-to-code from Figma or wireframes",
       "Cross-browser QA on real devices",
     ],
-    icon: Smartphone,
+    icon: Layers,
     rim: "violet",
   },
   {
@@ -196,7 +214,7 @@ const servicesFaq = [
   {
     question: "What types of projects do you take on?",
     answer:
-      "SaaS platforms, admin dashboards, client portals, internal tools, production APIs, and AI automation (workflows, LLM features, integrations). Engagements range from new product builds to extending systems already in production.",
+      "SaaS platforms, cross-platform mobile apps (React Native / Expo), admin dashboards, client portals, production APIs, and AI automation (workflows, LLM features, integrations). Engagements range from new product builds to extending systems already in production.",
   },
   {
     question: "Do you work with fixed scope or hourly?",
@@ -268,7 +286,7 @@ export default function ServicesPage() {
                   id="services-page-heading"
                   className="mx-auto max-w-4xl text-[clamp(2rem,5.5vw,3.25rem)] leading-[1.12] font-bold tracking-tight text-white"
                 >
-                  <span className="block">Full stack software</span>
+                  <span className="block">Web &amp; mobile software</span>
                   <span className="inline-block text-glass-gradient">
                     built to ship
                   </span>

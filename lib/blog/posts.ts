@@ -2,7 +2,7 @@ import type { BlogAuthor, BlogPostMeta } from "@/lib/blog/types"
 
 /** Matches the `Person` entity in `lib/person-json-ld.ts` so author signals consolidate. */
 export const BLOG_AUTHOR: BlogAuthor = {
-  name: "Tayyab",
+  name: "Tayyab Aslam",
   avatarUrl: "/images/about.webp",
 }
 
@@ -23,8 +23,8 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
       "My 1,150-problem LeetCode journey in C++: what competitive programming really teaches, where it falls short, and how to prepare DSA for 2027.",
     coverImage: "/images/blog/competitive-programming-leetcode-journey-2027.webp",
     publishedAt: "2026-12-19T09:00:00Z",
-    updatedAt: "2026-12-19T09:00:00Z",
-    readTimeMinutes: 15,
+    updatedAt: "2026-12-21T16:20:00Z",
+    readTimeMinutes: 5,
     seoTitle: "Competitive Programming & 1,150 LeetCode Problems (2027)",
     seoDescription:
       "My 1,150-problem LeetCode journey: what competitive programming really teaches, where it falls short, and how to prepare DSA for 2027.",
@@ -79,8 +79,8 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
       "The DOJ extended its web and mobile app rule to April 2027 and April 2028. What changed, who is actually liable, and what to build with the extra year.",
     coverImage: "/images/blog/ada-title-ii-web-accessibility-deadline-2027.webp",
     publishedAt: "2026-10-25T11:05:00Z",
-    updatedAt: "2026-10-25T11:05:00Z",
-    readTimeMinutes: 14,
+    updatedAt: "2026-12-21T14:40:00Z",
+    readTimeMinutes: 7,
     seoTitle: "ADA Title II Web Accessibility Deadline: April 2027",
     seoDescription:
       "DOJ extended ADA Title II web accessibility compliance to April 2027 and 2028. WCAG 2.1 AA scope, the five exceptions, and a month-by-month remediation plan.",
@@ -124,8 +124,8 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     coverImage:
       "/images/blog/ai-overviews-cut-clicks-what-small-sites-should-publish-instead.webp",
     publishedAt: "2026-10-25T08:15:00Z",
-    updatedAt: "2026-10-25T08:15:00Z",
-    readTimeMinutes: 13,
+    updatedAt: "2026-12-21T15:10:00Z",
+    readTimeMinutes: 5,
     seoTitle: "AI Overviews Cut Clicks 58%: What to Publish Instead",
     seoDescription:
       "AI Overviews cut clicks 58% at position one. What Ahrefs and Similarweb data show, and why shipping interactive tools and deep case studies wins in 2026.",
@@ -143,7 +143,7 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
       {
         question: "How much do AI Overviews reduce click-through rate?",
         answer:
-          "Across 300,000 informational keywords studied by Ahrefs, the average position-one organic click-through rate dropped from 3.9% on queries without an AI Overview to 1.6% on queries with one, a 58% reduction.",
+          "In Ahrefs' February 2026 study comparing 150,000 keywords triggering AI Overviews against 150,000 informational control keywords using desktop Google Search Console data (Dec 2023 vs. Dec 2025), queries with an AI Overview saw a 58% lower average position-one organic click-through rate.",
       },
       {
         question: "Does llms.txt improve rankings in ChatGPT or Perplexity?",
@@ -158,53 +158,14 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
     ],
   },
   {
-    slug: "how-to-hire-full-stack-developer-startup-2026",
-    title: "How to Hire a Full Stack Developer for Your Startup in 2026",
-    excerpt:
-      "A practical 2026 hiring guide for startups: where to find full stack developers, what stacks to look for, red flags to avoid, and how to scope your first build.",
-    coverImage: "/images/blog/how-to-hire-full-stack-developer-startup-2026.webp",
-    publishedAt: "2026-05-21T08:50:00Z",
-    updatedAt: "2026-10-18T06:24:21Z",
-    readTimeMinutes: 18,
-    seoTitle: "How to Hire a Full Stack Developer for Your Startup (2026)",
-    seoDescription:
-      "Learn how startups should hire a full stack developer in 2026 - stacks, portfolios, red flags, budgets, and the questions that reveal real engineering skill.",
-    seoKeywords: [
-      "hire full stack developer",
-      "hire developer for startup",
-      "freelance full stack developer",
-      "React developer for hire",
-      "how to hire a web developer",
-      "full stack hiring guide",
-    ],
-    tags: ["Full Stack", "Hiring"],
-    faq: [
-      {
-        question: "Should I hire a generalist or two specialists (frontend + backend) for an MVP?",
-        answer:
-          "For an MVP, one strong full stack generalist is almost always faster and more cost-effective. The coordination overhead of two specialists on a small codebase outweighs the depth advantage until the product has validated traction.",
-      },
-      {
-        question: "How do I evaluate a developer if I am a non-technical founder?",
-        answer:
-          "Inspect live deployed URLs on your phone, test unglamorous flows like validation errors and page refreshes, ask for a walkthrough of a past production bug, and start with a paid one-to-two-week milestone before committing to a long contract.",
-      },
-      {
-        question: "Should I require TypeScript for a new startup codebase in 2026?",
-        answer:
-          "Yes. TypeScript catches data-shape mismatches at build time, makes refactoring safe when product requirements shift, and is the standard across modern React, Next.js, and Node.js teams.",
-      },
-    ],
-  },
-  {
     slug: "how-i-built-tillqorin-pos-commerce-os",
     title: "Case Study: Building Tillqorin POS, a Web Commerce OS for Retail",
     excerpt:
       "How Tillqorin POS was built: React + Vite frontend, Express API, Supabase database, covering inventory, invoicing, thermal receipt printing, and offline-tolerant retail UIs.",
     coverImage: "/images/blog/how-i-built-tillqorin-pos-commerce-os.webp",
     publishedAt: "2026-04-07T13:30:00Z",
-    updatedAt: "2026-10-18T06:24:21Z",
-    readTimeMinutes: 13,
+    updatedAt: "2026-12-21T10:15:00Z",
+    readTimeMinutes: 6,
     seoTitle: "How I Built Tillqorin POS: Web Commerce OS Case Study",
     seoDescription:
       "Case study: building Tillqorin POS with React, Vite, Express, and Supabase, transactions, inventory integrity, thermal receipt printing, and real analytics.",
@@ -243,8 +204,8 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
       "How to automate WCAG accessibility audits with Playwright and axe-core: setup, custom rules, CI integration, GDPR cookie checks, and what automation still cannot catch.",
     coverImage: "/images/blog/automated-accessibility-testing-axe-core-playwright.webp",
     publishedAt: "2026-03-18T10:05:00Z",
-    updatedAt: "2026-10-18T06:24:21Z",
-    readTimeMinutes: 13,
+    updatedAt: "2026-12-21T11:30:00Z",
+    readTimeMinutes: 7,
     seoTitle: "Automated Accessibility Testing: axe-core & Playwright",
     seoDescription:
       "Automate WCAG audits with Playwright and axe-core: setup, multi-state scanning, cookie banner checks, CI integration, and manual test limits.",
@@ -283,8 +244,8 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
       "Build browser-to-browser file transfer with WebRTC data channels, signaling explained, chunking large files, why no server sees the data, and privacy-by-design architecture.",
     coverImage: "/images/blog/webrtc-peer-to-peer-file-transfer-tutorial.webp",
     publishedAt: "2026-02-09T15:40:00Z",
-    updatedAt: "2026-10-18T06:24:21Z",
-    readTimeMinutes: 14,
+    updatedAt: "2026-12-21T12:45:00Z",
+    readTimeMinutes: 6,
     seoTitle: "WebRTC Peer-to-Peer File Transfer Tutorial (with Relay)",
     seoDescription:
       "Build browser-to-browser file transfer with WebRTC: signaling, NAT traversal, chunked transfers, buffered channels, and a privacy-first architecture case study.",
@@ -323,8 +284,8 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
       "Fixing LCP, INP, and CLS in Next.js, plus the technical SEO checklist that goes with them: canonicals, structured data, sitemaps, hreflang, and migrations.",
     coverImage: "/images/blog/core-web-vitals-optimization-nextjs-guide.webp",
     publishedAt: "2026-01-14T09:25:00Z",
-    updatedAt: "2026-10-25T08:20:00Z",
-    readTimeMinutes: 25,
+    updatedAt: "2026-12-21T15:50:00Z",
+    readTimeMinutes: 5,
     seoTitle: "Core Web Vitals & Technical SEO for Next.js: Full Guide",
     seoDescription:
       "Practical Core Web Vitals fixes for Next.js and the technical SEO checklist that ships with them: LCP, INP, CLS, canonicals, JSON-LD, and sitemaps.",

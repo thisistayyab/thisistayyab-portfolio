@@ -40,12 +40,12 @@ export const navItems: NavItem[] = [
     label: "About",
     href: "/about",
     description:
-      "Learn about Tayyab's background, skills, and experience as a Full Stack Developer",
+      "Learn about Tayyab Aslam's background, Taylance Tech leadership, and web & mobile skills",
   },
   {
     label: "Projects",
     href: "/projects",
-    description: "View Tayyab's portfolio of web development projects and applications",
+    description: "View Tayyab's portfolio of web, SaaS, and mobile app engineering projects",
   },
   {
     label: "Experience",
@@ -54,14 +54,14 @@ export const navItems: NavItem[] = [
   },
   {
     label: "Testimonials",
-    href: "/testimonials",
-    description: "Read client testimonials and feedback about Tayyab's work",
+    href: "/#testimonials",
+    description: "Read client feedback and delivery standards from Tayyab's work",
   },
   {
     label: "Services",
     href: "/services",
     description:
-      "Browse full stack software services, SaaS, APIs, AI automation, React, Next.js, Node.js, and PostgreSQL",
+      "Browse full stack web and mobile app services: React, Next.js, React Native, Node.js, and PostgreSQL",
   },
   {
     label: "Blog",
@@ -73,7 +73,7 @@ export const navItems: NavItem[] = [
     label: "Contact",
     href: "/contact",
     description:
-      "Contact Tayyab for full stack software, SaaS, API, and AI automation projects",
+      "Contact Tayyab for full stack web, mobile app, SaaS, API, and collaboration inquiries",
   },
 ]
 
@@ -92,15 +92,20 @@ export const profileEmail = "thisistayyab@outlook.com"
 
 export const homeMetadata = {
   /** 50-60 chars for SERP title (SEO tools). */
-  title: "Full Stack Developer for Hire | Tayyab | React, Next.js",
+  title: "Full Stack & Mobile Developer | Tayyab | React, Next.js",
   /** ≤155 chars, within meta description limits (AIOSEO flags 160+). */
   description:
-    "Hire Tayyab, full stack developer building fast, scalable React, Next.js and Node.js apps: SaaS platforms, REST APIs, POS, and compliance tools.",
+    "Hire Tayyab, full stack & mobile app developer building React, Next.js, Node.js, and React Native / Expo apps: SaaS platforms, POS, and offline tools.",
   keywords: [
     "Tayyab",
+    "Tayyab Aslam",
     "Tayyab full stack developer",
+    "full stack and mobile developer",
+    "React Native developer",
+    "Expo mobile app developer",
     "Tillqorin",
     "Tillqorin POS developer",
+    "Suffice expense tracker",
     "full stack developer",
     "React developer",
     "React developer for hire",

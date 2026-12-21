@@ -41,6 +41,7 @@ export type PortfolioProject = {
   appUrl?: string
   alternateName?: string | readonly string[]
   applicationCategory?: string
+  operatingSystem?: string
   publisher?: { name: string; url: string }
   seoKeywords?: readonly string[]
   githubUrl?: string
@@ -87,8 +88,14 @@ export function ProjectCard({ project, onLearnMore, priority }: ProjectCardProps
       itemScope
       itemType="https://schema.org/SoftwareApplication"
     >
-      <meta itemProp="applicationCategory" content="WebApplication" />
-      <meta itemProp="operatingSystem" content="Web Browser" />
+      <meta
+        itemProp="applicationCategory"
+        content={project.applicationCategory ?? "WebApplication"}
+      />
+      <meta
+        itemProp="operatingSystem"
+        content={project.operatingSystem ?? "Web Browser"}
+      />
 
       <div className="relative aspect-[16/10] overflow-hidden bg-[linear-gradient(135deg,#12141c,#1a1d2b)]">
         <meta itemProp="contentUrl" content={imageAbsoluteUrl} />

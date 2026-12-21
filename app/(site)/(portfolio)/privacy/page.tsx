@@ -13,7 +13,7 @@ import { SITE_URL } from "@/lib/site"
 import { buildPageMetadata } from "@/lib/site-metadata"
 
 const description =
-  "How Tayyab collects and uses data on thisistayyab.dev when you browse, contact, or read the blog, including analytics and third-party tools."
+  "How Tayyab Aslam collects and uses data on thisistayyab.dev when you browse, contact, or read the blog, including analytics, AdSense, and third-party tools."
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy | Tayyab | Full Stack Developer",
@@ -44,15 +44,35 @@ export default function PrivacyPolicyPage() {
       <LegalPageShell
         eyebrow="Legal"
         title="Privacy Policy"
-        lead={`This policy covers ${LEGAL_SITE_URL}, ${LEGAL_OPERATOR_NAME}'s personal full stack developer portfolio, including when you contact me here, read the blog, or use analytics on this site. Client work is delivered by me directly after we agree on the scope in writing.`}
+        lead={`This policy covers ${LEGAL_SITE_URL}, ${LEGAL_OPERATOR_NAME}'s personal full stack web and mobile app developer portfolio, including when you contact me here, read the blog, or use analytics on this site. Client work is delivered directly by me or under a written agreement with Taylance Tech as agreed upfront.`}
       >
         <h2 id="who-we-are">Who we are</h2>
         <p>
           <strong>{LEGAL_OPERATOR_NAME}</strong> operates this portfolio at {LEGAL_SITE_URL} as a
-          full stack web developer. You can contact me via the{" "}
-          <Link href="/contact">contact page</Link> or{" "}
-          <a href={`mailto:${LEGAL_CONTACT_EMAIL}`}>{LEGAL_CONTACT_EMAIL}</a>. For privacy questions
-          about this portfolio, email {LEGAL_CONTACT_EMAIL}.
+          full stack web and mobile app developer (and founder of{" "}
+          <a href="https://taylancetech.com" rel="noopener noreferrer" target="_blank">
+            Taylance Tech
+          </a>
+          ). You can contact me via the <Link href="/contact">contact page</Link> or{" "}
+          <a href={`mailto:${LEGAL_CONTACT_EMAIL}`}>{LEGAL_CONTACT_EMAIL}</a>. Standalone mobile
+          apps and commercial products published under Taylance Tech maintain their own dedicated
+          privacy policies, including{" "}
+          <a
+            href="https://taylancetech.com/suffice/privacy"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Suffice&apos;s Privacy Policy
+          </a>{" "}
+          and the{" "}
+          <a
+            href="https://taylancetech.com/privacy-policy"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Taylance Tech Privacy Policy
+          </a>
+          .
         </p>
 
         <h2 id="what-we-collect">Information we collect</h2>
@@ -82,26 +102,96 @@ export default function PrivacyPolicyPage() {
           <li>Comply with legal obligations where applicable</li>
         </ul>
 
-        <h2 id="legal-bases">Legal bases (EEA/UK visitors)</h2>
-        <p>If you are in the European Economic Area or United Kingdom, we rely on:</p>
+        <h2 id="legal-bases">Legal bases (EEA, UK, and Switzerland visitors)</h2>
+        <p>
+          If you visit from the European Economic Area (EEA), the United Kingdom, or Switzerland, we
+          process personal data under the following legal bases:
+        </p>
         <ul>
           <li>
-            <strong>Consent</strong>: where required for non-essential cookies/analytics (you may
-            withdraw consent via browser settings or opt-out tools below).
+            <strong>Consent:</strong> required for advertising cookies and analytics storage. Non-essential
+            storage defaults to denied via <strong>Google Consent Mode v2</strong> until you record your
+            choice through our Google-certified IAB TCF v2.2 consent message (Funding Choices) or
+            withdraw consent via the opt-out links below.
           </li>
           <li>
-            <strong>Legitimate interests</strong>: site security, basic analytics, and responding
-            to inquiries that you initiate.
+            <strong>Legitimate interests:</strong> site security, fraud prevention, and responding to
+            direct inquiries you initiate.
           </li>
           <li>
-            <strong>Contract</strong>: processing needed to perform or prepare a development
-            services agreement after you contact us.
+            <strong>Contract:</strong> processing needed to prepare or perform a development services
+            agreement after you contact us.
+          </li>
+        </ul>
+
+        <h2 id="advertising-adsense">Advertising and Google AdSense</h2>
+        <p>
+          We may display advertising on editorial articles via{" "}
+          <strong>Google AdSense</strong>, a service operated by Google LLC / Google Ireland
+          Limited. Third-party vendors, including Google, use cookies, web beacons, IP addresses,
+          and similar device identifiers to serve ads based on a visitor&apos;s prior visits to{" "}
+          {LEGAL_SITE_URL} or other websites on the Internet.
+        </p>
+        <ul>
+          <li>
+            Google&apos;s use of advertising cookies enables it and its partners to serve ads to our
+            readers based on their visit to our site and/or other sites across the web.
+          </li>
+          <li>
+            Learn how Google collects and processes data across partner sites in{" "}
+            <a
+              href="https://policies.google.com/technologies/partner-sites"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              How Google uses information from sites or apps that use our services
+            </a>
+            .
+          </li>
+          <li>
+            You may opt out of personalized advertising at any time through{" "}
+            <a
+              href="https://myadcenter.google.com/"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Google My Ad Center
+            </a>
+            , the Digital Advertising Alliance opt-out page at{" "}
+            <a
+              href="https://optout.aboutads.info/"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              aboutads.info
+            </a>
+            , or the European Interactive Digital Advertising Alliance at{" "}
+            <a
+              href="https://www.youronlinechoices.eu/"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              youronlinechoices.eu
+            </a>
+            .
           </li>
         </ul>
 
         <h2 id="third-parties">Third-party services</h2>
         <p>We use trusted providers that may process data on our behalf:</p>
         <ul>
+          <li>
+            <strong>Google AdSense &amp; Google Consent Management (Funding Choices)</strong>: third-party
+            ad serving and IAB TCF v2.2 consent collection on eligible pages. See{" "}
+            <a
+              href="https://policies.google.com/technologies/partner-sites"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Google&apos;s Partner Sites Policy
+            </a>
+            .
+          </li>
           {analyticsEnabled ? (
             <li>
               <strong>Google Analytics 4</strong>: usage measurement. See{" "}

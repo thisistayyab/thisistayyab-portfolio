@@ -20,9 +20,9 @@ const guaranteeIconRims: readonly GlassRim[] = ["blue", "violet", "purple"]
 const deliveryGuarantees = [
   {
     icon: ShieldCheck,
-    title: "Verified Reviews, From Shipped Work",
+    title: "Verified Client Feedback, From Shipped Work",
     detail:
-      "Five-star reviews from projects built and shipped end to end, on Fiverr and Upwork contracts, real clients with real context, not a screenshot of a badge.",
+      "Feedback from freelance and contract web builds delivered end to end. Live production references and walkthroughs are available on request.",
   },
   {
     icon: Code2,
@@ -40,24 +40,23 @@ const deliveryGuarantees = [
 
 type TestimonialsSectionProps = {
   testimonials: HomeTestimonial[]
-  /** Home preview: anchor id + link to full page */
-  variant?: "home" | "page"
-  /** Page route uses h1; home preview uses h2 under the hero h1. */
+  /** Home preview vs. About page section */
+  variant?: "home" | "about"
   headingLevel?: "h1" | "h2"
 }
 
 export function TestimonialsSection({
   testimonials,
-  variant = "page",
+  variant = "about",
   headingLevel,
 }: TestimonialsSectionProps) {
   const isHome = variant === "home"
-  const headingId = isHome ? "home-testimonials-heading" : "testimonials-page-heading"
-  const HeadingTag = headingLevel ?? (isHome ? "h2" : "h1")
+  const headingId = isHome ? "home-testimonials-heading" : "about-testimonials-heading"
+  const HeadingTag = headingLevel ?? "h2"
 
   return (
     <section
-      id={isHome ? "testimonials" : undefined}
+      id="testimonials"
       className="relative mx-auto max-w-[1200px] scroll-mt-28 px-5 py-20 sm:px-6 lg:scroll-mt-32 lg:px-4"
       aria-labelledby={headingId}
     >

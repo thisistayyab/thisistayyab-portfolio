@@ -2,7 +2,15 @@
 
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { Globe, ScanSearch, ShieldCheck, Webhook } from "lucide-react"
+import {
+  Fingerprint,
+  Globe,
+  Rocket,
+  ScanSearch,
+  ShieldCheck,
+  Smartphone,
+  Webhook,
+} from "lucide-react"
 import Image from "next/image"
 import {
   useCallback,
@@ -13,6 +21,7 @@ import {
   type ReactNode,
 } from "react"
 import {
+  SiExpo,
   SiFfmpeg,
   SiFramer,
   SiGit,
@@ -24,6 +33,7 @@ import {
   SiPrisma,
   SiRedis,
   SiShadcnui,
+  SiSqlite,
   SiTypescript,
   SiVercel,
   SiVite,
@@ -61,6 +71,11 @@ const vectorTechIcons: Record<TechStackIconKey, ReactNode> = {
   framer: <SiFramer className="size-[19px] shrink-0 text-[#0055FF]" aria-hidden="true" />,
   mui: <SiMui className="size-[20px] shrink-0 text-[#007FFF]" aria-hidden="true" />,
   vite: <SiVite className="size-[20px] shrink-0 text-[#646CFF]" aria-hidden="true" />,
+  expo: <SiExpo className="size-[19px] shrink-0 text-white" aria-hidden="true" />,
+  mobile: <Smartphone className="size-[19px] shrink-0 text-sky-400" aria-hidden="true" />,
+  sqlite: <SiSqlite className="size-[19px] shrink-0 text-[#38BDF8]" aria-hidden="true" />,
+  biometric: <Fingerprint className="size-[19px] shrink-0 text-emerald-400" aria-hidden="true" />,
+  store: <Rocket className="size-[19px] shrink-0 text-violet-300" aria-hidden="true" />,
   rest: <Globe className="size-[20px] shrink-0 text-cyan-400" aria-hidden="true" />,
   webrtc: <SiWebrtc className="size-[20px] shrink-0 text-sky-400" aria-hidden="true" />,
   webhooks: <Webhook className="size-[20px] shrink-0 text-indigo-400" aria-hidden="true" />,
@@ -225,7 +240,7 @@ function SkillRow({
             style={{
               backgroundImage: palette.gradient,
               boxShadow: palette.glow,
-              transform: "scaleX(0)",
+              transform: `scaleX(${item.proficiency / 100})`,
             }}
           />
         </div>
@@ -327,17 +342,6 @@ export function TechStackSection({ className }: TechStackSectionProps) {
       return
     }
 
-    const heading = wrapEl.querySelector<HTMLElement>("[data-panel-heading]")
-    const cards = wrapEl.querySelectorAll<HTMLElement>("[data-skill-card]")
-    const bars = wrapEl.querySelectorAll<HTMLElement>("[data-skill-bar]")
-    const pcts = wrapEl.querySelectorAll<HTMLElement>("[data-skill-pct]")
-    if (heading) gsap.set(heading, { opacity: 0, y: 8 })
-    if (cards.length) gsap.set(cards, { opacity: 0, y: 16 })
-    if (bars.length) gsap.set(bars, { scaleX: 0 })
-    pcts.forEach((el) => {
-      el.textContent = "0%"
-    })
-
     scrollTriggerRef.current = ScrollTrigger.create({
       trigger: sectionEl,
       start: "top 80%",
@@ -432,9 +436,9 @@ export function TechStackSection({ className }: TechStackSectionProps) {
           </h2>
           <div className="mx-auto mt-6 mb-6 h-px w-12 bg-white/10" aria-hidden="true" />
           <p className="text-base leading-relaxed text-slate-400 sm:text-[1.05rem] sm:leading-[1.85]">
-            Depth across frontend, backend, real-time systems, databases, cloud DevOps, and AI,
-            proven across production SaaS platforms, client deliveries, and 1,150+ algorithmic
-            challenges.
+            Depth across web frontends, mobile apps (React Native &amp; Expo), backend services,
+            real-time systems, databases, cloud DevOps, and AI, proven across production products
+            and 1,150+ algorithmic challenges.
           </p>
         </div>
 

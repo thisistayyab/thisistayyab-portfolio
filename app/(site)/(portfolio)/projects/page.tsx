@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Code2, ExternalLink } from "lucide-react"
+import { ArrowLeft, ArrowRight, Code2, ExternalLink, Users } from "lucide-react"
 import type { Metadata } from "next"
 import Link from "next/link"
 
@@ -15,9 +15,9 @@ import { MotionSection, PageHeaderItem, PageHeaderStagger } from "@/components/m
 import { buildPageMetadata } from "@/lib/site-metadata"
 import { auditblocProject, auditblocSeoKeywords } from "@/lib/data/auditbloc-project"
 import { relayProject, relaySeoKeywords } from "@/lib/data/relay-project"
+import { sufficeProject, sufficeSeoKeywords } from "@/lib/data/suffice-project"
 import { taylanceCrmProject, taylanceCrmSeoKeywords } from "@/lib/data/taylance-crm-project"
 import { tillqorinProject, tillqorinSeoKeywords } from "@/lib/data/tillqorin-project"
-import { youtubeDownloaderProject, youtubeDownloaderSeoKeywords } from "@/lib/data/youtube-downloader-project"
 import { projectPortfolioUrl } from "@/lib/portfolio-project-json-ld"
 import { projectImageUrl, SITE_URL } from "@/lib/site"
 import { cn } from "@/lib/utils"
@@ -25,15 +25,18 @@ import { cn } from "@/lib/utils"
 export const dynamic = "force-static"
 
 const projectsPageIntro =
-  "Explore production SaaS platforms, real-time web applications, and private client systems architected and built by Tayyab, a Full Stack Developer specializing in React, Next.js, TypeScript, Node.js, and PostgreSQL. Featured work includes Tillqorin POS (Commerce OS), AuditBloc (automated accessibility & compliance scanner), Taylance CRM (B2B pipeline & delivery workspace), and Relay (real-time WebRTC P2P file transfer)."
+  "Explore production SaaS platforms, offline-first mobile apps, real-time web applications, and private client systems architected and built by Tayyab Aslam, a Full Stack & Mobile App Developer specializing in React, Next.js, React Native, Expo, TypeScript, Node.js, and PostgreSQL. Featured work includes Tillqorin POS, AuditBloc, Suffice, Taylance CRM, and Relay."
 
 const projectsKeywords = [
   ...relaySeoKeywords,
   ...taylanceCrmSeoKeywords,
-  ...youtubeDownloaderSeoKeywords,
-  "Tayyab web development portfolio",
+  ...sufficeSeoKeywords,
+  "Tayyab web and mobile portfolio",
   "Tillqorin",
   "Tillqorin POS",
+  "Suffice expense tracker",
+  "React Native developer portfolio",
+  "Expo mobile app portfolio",
   "React portfolio projects",
   "Next.js project examples",
   "Node.js full stack projects",
@@ -41,7 +44,7 @@ const projectsKeywords = [
   "Supabase React projects",
   "Express.js API projects",
   "freelance full stack portfolio",
-  "production web apps",
+  "production web and mobile apps",
   "Taylance CRM",
   "CRM dashboard development",
   "REST API portfolio examples",
@@ -51,9 +54,9 @@ const projectsKeywords = [
 const portfolioProjects: PortfolioProject[] = [
   tillqorinProject,
   auditblocProject,
+  sufficeProject,
   taylanceCrmProject,
   relayProject,
-  youtubeDownloaderProject,
   {
     id: 6,
     slug: "7opportunity",
@@ -129,27 +132,27 @@ const projectsFaq = [
   {
     question: "What kind of projects are featured in this portfolio?",
     answer:
-      "Every project listed here is a real production software product or private client system, including multi-tenant SaaS platforms, retail POS & billing software (Tillqorin POS), automated browser compliance scanners (AuditBloc), B2B CRM workspaces (Taylance CRM), and WebRTC real-time apps (Relay). Each flagship product includes a full engineering case study.",
+      "Every project listed here is a shipped web or mobile product or private client system, including multi-tenant SaaS platforms, retail POS software (Tillqorin POS), automated browser compliance scanners (AuditBloc), the offline-first React Native expense tracker Suffice (in Google Play testing), B2B CRM workspaces (Taylance CRM), and WebRTC real-time apps (Relay).",
   },
   {
-    question: "What technologies do you use across these production builds?",
+    question: "What technologies do you use across web and mobile builds?",
     answer:
-      "React 19, Next.js (App Router), TypeScript, Tailwind CSS, Node.js, Express.js, FastAPI, PostgreSQL, Supabase (Auth & Row-Level Security), Redis, Socket.IO, WebRTC, Playwright, and Docker.",
+      "React 19, Next.js (App Router), React Native, Expo SDK, TypeScript, Tailwind CSS, Node.js, Express.js, FastAPI, PostgreSQL, Supabase (Auth & Row-Level Security), SQLite, Redis, Socket.IO, WebRTC, Playwright, and Docker.",
   },
   {
     question: "Can I test the live applications right now?",
     answer:
-      "Yes. Flagship products like Tillqorin POS (pos.taylancetech.com), AuditBloc (auditbloc.taylancetech.com), Taylance CRM (crm.taylancetech.com), and Relay (relay.thisistayyab.dev) are live in production and open to explore alongside their detailed architectural case studies.",
+      "Yes. Web flagship products like Tillqorin POS (pos.taylancetech.com), AuditBloc (auditbloc.taylancetech.com), Taylance CRM (crm.taylancetech.com), and Relay (relay.thisistayyab.dev) are live in production, while Suffice (v1.0.1) is in Google Play testing with its full case study and source repository published on GitHub.",
   },
   {
-    question: "Why are some tools password-protected or marked as Client NDA?",
+    question: "How can engineers collaborate on KhabarDo?",
     answer:
-      "Client deliveries (7Opportunity, 7Options, 7TalentHub) are proprietary business platforms built under client NDA / white-label agreements where the live deployment is internal to the client's organization. Personal media tools like the YouTube Video Downloader are protected by an APP_SECRET passphrase to comply with platform policies and prevent public server abuse.",
+      "KhabarDo (خبر دو) is a founder-led Taylance Tech civic alert platform currently transitioning from Phase 01 research & blueprints into Phase 02 service scaffolding. Backend (Python/FastAPI + PostGIS/H3), Mobile (React Native/Expo), and Frontend (Next.js/MapLibre) collaborators can reach out directly via the KhabarDo collaboration CTA on this page.",
   },
   {
-    question: "Can you build a similar SaaS product, POS, or custom CRM for my business?",
+    question: "Can you build a similar SaaS product, mobile app, POS, or CRM for my business?",
     answer:
-      "Yes. I partner with startup founders, product teams, and businesses globally to take web applications from initial technical scope and database design through to production launch. Reach out via the contact page for a free project scope.",
+      "Yes. I partner with startup founders, product teams, and businesses globally to take web and mobile applications from initial technical scope and database design through to production launch. Reach out via the contact page for a free project scope.",
   },
 ] as const
 
@@ -160,7 +163,7 @@ function buildProjectsItemListJsonLd(projects: PortfolioProject[]) {
     "@context": "https://schema.org",
     "@type": "ItemList",
     "@id": PROJECTS_LIST_ID,
-    name: "Tayyab Full Stack Web Development Portfolio",
+    name: "Tayyab Full Stack Web & Mobile Development Portfolio",
     description: projectsPageIntro,
     numberOfItems: projects.length,
     itemListElement: projects.map((project, index) => ({
@@ -185,7 +188,7 @@ function buildProjectsItemListJsonLd(projects: PortfolioProject[]) {
           description: project.imageAlt,
         },
         applicationCategory: project.applicationCategory ?? "WebApplication",
-        operatingSystem: "Web Browser",
+        operatingSystem: project.operatingSystem ?? "Web Browser",
         offers: {
           "@type": "Offer",
           price: "0",
@@ -194,9 +197,9 @@ function buildProjectsItemListJsonLd(projects: PortfolioProject[]) {
         author: {
           "@type": "Person",
           "@id": `${SITE_URL}/about`,
-          name: "Tayyab",
+          name: "Tayyab Aslam",
           url: `${SITE_URL}/about`,
-          jobTitle: "Full Stack Developer",
+          jobTitle: "Full Stack & Mobile App Developer",
         },
         ...(project.client
           ? {
@@ -222,15 +225,15 @@ function buildProjectsItemListJsonLd(projects: PortfolioProject[]) {
 }
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Web Development Projects | React & Next.js Portfolio",
+  title: "Web & Mobile App Projects | React, Next.js & Expo Portfolio",
   description:
-    "Full stack portfolio: Tillqorin POS, AuditBloc, Relay, Taylance CRM, and production React and Node.js projects with real APIs and databases.",
+    "Full stack and mobile portfolio: Tillqorin POS, AuditBloc, Suffice mobile app, Relay, Taylance CRM, and production React, Next.js, and Node.js systems.",
   canonicalPath: "/projects",
   keywords: [...auditblocSeoKeywords, ...tillqorinSeoKeywords, ...projectsKeywords],
   openGraph: {
-    title: "Web Development Projects | Full Stack Developer Tayyab",
+    title: "Web & Mobile Projects | Full Stack & Mobile Developer Tayyab",
     description:
-      "Full stack portfolio featuring Tillqorin POS, AuditBloc, Relay, Taylance CRM, React and Node.js apps, and production-ready web projects.",
+      "Full stack and mobile portfolio featuring Tillqorin POS, AuditBloc, Suffice (React Native/Expo), Relay, Taylance CRM, and production apps.",
   },
   ogImage: {
     url: `${SITE_URL}/images/og.jpg`,
@@ -240,9 +243,9 @@ export const metadata: Metadata = buildPageMetadata({
     type: "image/jpeg",
   },
   twitter: {
-    title: "Full Stack Web Development Projects | Tayyab",
+    title: "Web & Mobile App Projects | Tayyab",
     description:
-      "Full stack portfolio: Tillqorin POS, AuditBloc, Relay, Taylance CRM, React and Node.js apps, and production-ready web projects.",
+      "Full stack and mobile portfolio: Tillqorin POS, AuditBloc, Suffice, Relay, Taylance CRM, and production React, Next.js, and Expo builds.",
   },
 })
 
@@ -273,8 +276,8 @@ export default function ProjectsPage() {
           about: {
             "@type": "Person",
             "@id": `${SITE_URL}/about`,
-            name: "Tayyab",
-            jobTitle: "Full Stack Web Developer",
+            name: "Tayyab Aslam",
+            jobTitle: "Full Stack & Mobile App Developer",
             url: `${SITE_URL}/about`,
           },
           mainEntity: { "@id": PROJECTS_LIST_ID },
@@ -319,7 +322,7 @@ export default function ProjectsPage() {
               </PageHeaderItem>
               <PageHeaderItem>
                 <h1 className="text-[clamp(2rem,5.5vw,3.25rem)] leading-[1.08] font-bold tracking-tight text-white">
-                  Full stack web development projects
+                  Web &amp; mobile engineering projects
                 </h1>
               </PageHeaderItem>
               <PageHeaderItem>
@@ -328,8 +331,8 @@ export default function ProjectsPage() {
                   {projectsPageIntro}
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-slate-500">
-                  React · Next.js · Node.js · TypeScript · PostgreSQL · MongoDB · Supabase · REST
-                  APIs · SaaS · Real-time apps
+                  React · Next.js · React Native · Expo · Node.js · TypeScript · PostgreSQL ·
+                  SQLite · Supabase · REST APIs · SaaS · Real-time apps
                 </p>
               </PageHeaderItem>
             </PageHeaderStagger>
@@ -345,8 +348,113 @@ export default function ProjectsPage() {
           </h2>
           <ProjectsShowcase
             projects={portfolioProjects}
-            listLabel="Full stack web development portfolio projects"
+            listLabel="Full stack web and mobile development portfolio projects"
           />
+        </MotionSection>
+
+        <MotionSection
+          className="mx-auto max-w-[1200px] px-5 pb-16 sm:px-6 lg:px-4"
+          aria-labelledby="khabardo-collab-heading"
+        >
+          <div id="khabardo" className="scroll-mt-28">
+            <GlassSurface
+              rim="blue"
+              className={cn(navGlassClassName, "rounded-2xl p-6 sm:p-8")}
+            >
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+              <div className="max-w-3xl">
+                <p className="mb-2 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-cyan-300 uppercase">
+                  <Users className="size-4 text-cyan-300" aria-hidden="true" />
+                  Active R&amp;D · Phase 02 Foundation · Founder-led under Taylance Tech
+                </p>
+                <h2
+                  id="khabardo-collab-heading"
+                  className="text-xl font-bold tracking-tight text-white sm:text-2xl"
+                >
+                  Currently Building &amp; Open to Collaborators: KhabarDo (خبر دو)
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-slate-300/90 sm:text-base">
+                  <strong className="font-semibold text-white">KhabarDo</strong> is a verified
+                  hyperlocal civic alert and neighborhood network designed around a hybrid{" "}
+                  <strong className="font-semibold text-slate-100">
+                    H3 hexagonal + Ward Polygon
+                  </strong>{" "}
+                  geo engine, a strict two-lane signal split (<code className="text-cyan-200">P0–P2</code>{" "}
+                  unmuted Alerts Inbox vs. calm <code className="text-cyan-200">P3–P4</code> Nearby Feed),
+                  a <code className="text-cyan-200">&gt;= 3</code> neighbor verification quorum against rumors,
+                  a one-tap WhatsApp Bridge (<code className="text-cyan-200">/a/[alertId]</code> share cards),
+                  and multi-place family care (Home, Work, Live, and Followed Wards). Phase 01 research,
+                  system blueprints, and pilot Lahore Ward GeoJSON fixtures are complete, and Phase 02
+                  service scaffolding is actively underway.
+                </p>
+
+                <ul
+                  className="mt-4 flex flex-wrap gap-2"
+                  aria-label="KhabarDo core architecture stack"
+                >
+                  {[
+                    "FastAPI",
+                    "PostgreSQL / PostGIS + H3",
+                    "React Native (Expo)",
+                    "Next.js",
+                    "NATS JetStream",
+                    "Redis",
+                  ].map((tech) => (
+                    <li key={tech}>
+                      <span className="inline-flex rounded-full border border-cyan-500/30 bg-cyan-500/[0.06] px-2.5 py-1 text-[0.7rem] font-semibold tracking-wide text-cyan-200 uppercase">
+                        {tech}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-5 border-t border-white/10 pt-4">
+                  <h3 className="text-xs font-semibold tracking-[0.16em] text-slate-300 uppercase">
+                    Collaborators we&apos;re looking for
+                  </h3>
+                  <ul className="mt-3 grid grid-cols-1 gap-2.5 text-xs leading-relaxed text-slate-300 sm:grid-cols-3 sm:text-sm">
+                    <li className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
+                      <strong className="block font-semibold text-white">
+                        Backend &amp; Geospatial Engineer
+                      </strong>
+                      <span className="mt-1 block text-slate-400">
+                        Python 3.12, FastAPI, Async SQLAlchemy, PostGIS &amp; H3 indexing
+                      </span>
+                    </li>
+                    <li className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
+                      <strong className="block font-semibold text-white">Mobile Engineer</strong>
+                      <span className="mt-1 block text-slate-400">
+                        React Native (Expo), Expo Router, offline SQLite, MapLibre &amp; Urdu RTL UI
+                      </span>
+                    </li>
+                    <li className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
+                      <strong className="block font-semibold text-white">
+                        Frontend &amp; Product Collaborator
+                      </strong>
+                      <span className="mt-1 block text-slate-400">
+                        Next.js App Router, MapLibre GL JS &amp; high-signal civic alert UX
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="flex shrink-0 flex-col items-start gap-3 lg:items-end">
+                <CtaLink
+                  href="/contact?project=KhabarDo+Collaboration"
+                  title="Reach out to collaborate on the KhabarDo build"
+                >
+                  Collaborate / Join the Build
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </CtaLink>
+                <p className="max-w-xs text-xs leading-relaxed text-slate-400 lg:text-right">
+                  Founder-led Taylance Tech build expanding its early engineering team for Phase 02+
+                  implementation.
+                </p>
+              </div>
+            </div>
+          </GlassSurface>
+          </div>
         </MotionSection>
 
         <MotionSection

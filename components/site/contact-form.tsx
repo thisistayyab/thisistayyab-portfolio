@@ -2,7 +2,14 @@
 
 import emailjs from "@emailjs/browser"
 import { CheckCircle2, Loader2, Mail, MessageSquare, Send, Tag, User, XCircle } from "lucide-react"
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react"
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+  type ReactNode,
+} from "react"
 
 import {
   activePillSurfaceClassName,
@@ -62,18 +69,41 @@ type ContactFormProps = {
 
 const PROJECT_QUICK_TYPES = [
   "Full-Stack Web / SaaS App",
+  "Mobile App (React Native / Expo)",
   "AI / Automation Integration",
   "POS / CRM / Custom Dashboard",
   "Next.js Frontend & SEO",
+  "KhabarDo Collaboration",
   "Contract / Ongoing Engineering",
 ] as const
+
+const noopSubscribe = () => () => {}
+
+function getUrlQuickType(): string | null {
+  if (typeof window === "undefined") return null
+  const projectParam = new URLSearchParams(window.location.search).get("project")?.trim()
+  if (!projectParam) return null
+  const lower = projectParam.toLowerCase()
+  if (lower.includes("collaboration") && lower.includes("khabardo")) {
+    return "KhabarDo Collaboration"
+  }
+  if (lower.includes("mobile app")) {
+    return "Mobile App (React Native / Expo)"
+  }
+  return null
+}
 
 export function ContactForm({ formId = "contact-form", className }: ContactFormProps) {
   const formRef = useRef<HTMLFormElement>(null)
   const subjectInputRef = useRef<HTMLInputElement>(null)
   const [status, setStatus] = useState<FormStatus>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [selectedQuickType, setSelectedQuickType] = useState<string | null>(null)
+  const urlQuickType = useSyncExternalStore(noopSubscribe, getUrlQuickType, () => null)
+  const [quickTypeOverride, setQuickTypeOverride] = useState<{
+    touched: boolean
+    value: string | null
+  }>({ touched: false, value: null })
+  const activeQuickType = quickTypeOverride.touched ? quickTypeOverride.value : urlQuickType
 
   useEffect(() => {
     const { publicKey } = getEmailJsConfig()
@@ -85,15 +115,21 @@ export function ContactForm({ formId = "contact-form", className }: ContactFormP
       const params = new URLSearchParams(window.location.search)
       const projectParam = params.get("project")?.trim()
       if (projectParam && !subjectInputRef.current.value) {
-        subjectInputRef.current.value = `Project Inquiry: ${projectParam}`
+        const lower = projectParam.toLowerCase()
+        subjectInputRef.current.value = lower.includes("collaboration")
+          ? `Collaboration Inquiry: ${projectParam}`
+          : `Project Inquiry: ${projectParam}`
       }
     }
   }, [])
 
   function selectQuickType(type: string) {
-    setSelectedQuickType(type)
+    setQuickTypeOverride({ touched: true, value: type })
     if (subjectInputRef.current) {
-      subjectInputRef.current.value = `Project Inquiry: ${type}`
+      subjectInputRef.current.value =
+        type === "KhabarDo Collaboration"
+          ? "Collaboration Inquiry: KhabarDo"
+          : `Project Inquiry: ${type}`
       subjectInputRef.current.focus()
     }
   }
@@ -157,7 +193,7 @@ export function ContactForm({ formId = "contact-form", className }: ContactFormP
         message: "Thank you! Your project inquiry was sent. I will review it and reply within a few hours.",
       })
       form.reset()
-      setSelectedQuickType(null)
+      setQuickTypeOverride({ touched: true, value: null })
     } catch {
       openMailtoFallback(name, email, subject, message)
       setStatus({
@@ -184,7 +220,7 @@ export function ContactForm({ formId = "contact-form", className }: ContactFormP
         </p>
         <div className="flex flex-wrap gap-2">
           {PROJECT_QUICK_TYPES.map((type) => {
-            const isSelected = selectedQuickType === type
+            const isSelected = activeQuickType === type
             return (
               <button
                 key={type}
@@ -251,9 +287,11 @@ export function ContactForm({ formId = "contact-form", className }: ContactFormP
             name="subject"
             required
             onChange={() => {
-              if (selectedQuickType) setSelectedQuickType(null)
+              if (activeQuickType) {
+                setQuickTypeOverride({ touched: true, value: null })
+              }
             }}
-            placeholder="Subject (e.g., SaaS MVP, Custom POS/CRM, React/Next.js build)"
+            placeholder="Subject (e.g., SaaS MVP, Mobile App, Custom POS/CRM, KhabarDo Collaboration)"
             className={inputClassName}
           />
         </FieldShell>
