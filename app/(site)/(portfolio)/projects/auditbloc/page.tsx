@@ -1,13 +1,22 @@
-import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react"
+import {
+  ArrowLeft,
+  ArrowRight,
+  Cpu,
+  ExternalLink,
+  Lock,
+  ScanSearch,
+  ShieldCheck,
+} from "lucide-react"
 import type { Metadata } from "next"
 import Link from "next/link"
 
 import { CtaLink } from "@/components/site/cta-link"
 import { buildFaqJsonLd } from "@/components/site/faq-json-ld"
 import { FaqSection } from "@/components/site/faq-section"
+import { GlassSurface } from "@/components/site/glass-surface"
 import { JsonLd } from "@/components/site/json-ld"
 import { OptimizedPicture } from "@/components/site/optimized-picture"
-import { ctaPrimaryClassName } from "@/components/site/site-styles"
+import { ctaPrimaryClassName, navGlassClassName } from "@/components/site/site-styles"
 import {
   AUDITBLOC_URL,
   auditblocPageDescription,
@@ -24,6 +33,33 @@ import { projectImageUrl, SITE_URL } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 export const dynamic = "force-static"
+
+const architecturePillars = [
+  {
+    icon: ScanSearch,
+    title: "Playwright + axe-core live browser engine",
+    description:
+      "Each scan launches a real headless Chromium session via Playwright, waits for client hydration and styling to settle, and injects axe-core directly against the live rendered DOM. Unlike static HTML linters, it evaluates computed CSS color contrast, unique IDs, accessible form labels, ARIA state rules, and dynamic client components.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "GDPR cookie & AI disclosure checks",
+    description:
+      "Beyond WCAG 2.1/2.2 checks, the scanner inspects pre-consent cookies and tracker behavior alongside AI transparency and content disclosure signals. Findings are grouped into scored, shareable reports so engineers and stakeholders can prioritize critical blockers before legal or procurement reviews.",
+  },
+  {
+    icon: Lock,
+    title: "Custom SMTP + Redis encrypted OTP auth",
+    description:
+      "Rather than relying on default magic-link emails, signup and password-reset flows issue 6-digit verification codes through Nodemailer SMTP. Pending passwords are encrypted with CODE_ENCRYPTION_KEY inside Redis (Upstash or self-hosted) with short expiry windows, and verified accounts are finalized through the Supabase Admin API.",
+  },
+  {
+    icon: Cpu,
+    title: "Dockerized runtime & optional AI enrichment",
+    description:
+      "Headless Chromium carries heavier memory overhead than typical Node.js routes, so the scanner packages cleanly in Docker for predictable server sizing and clean browser teardown between runs. Optional Hugging Face Inference API enrichment turns raw rule identifiers into plain-English remediation guidance when HF_TOKEN is configured.",
+  },
+] as const
 
 const highlights = [
   "Scans websites for WCAG accessibility issues automatically",
@@ -149,6 +185,78 @@ export default function AuditblocProjectPage() {
             sizes="(max-width: 768px) 100vw, 768px"
           />
         </div>
+
+        <section className="mt-10" aria-labelledby="auditbloc-story-heading">
+          <h2 id="auditbloc-story-heading" className="text-lg font-semibold text-white">
+            Why I built AuditBloc
+          </h2>
+          <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-400 sm:text-base">
+            <p>
+              Teams preparing for WCAG 2.1/2.2 AA accessibility deadlines, EU GDPR privacy checks,
+              and AI disclosure expectations usually have to stitch together three disconnected
+              checks: a browser DevTools audit, a cookie inspector, and a manual content review.
+              Static HTML linters miss issues created by client-side hydration, modal focus traps,
+              and computed CSS contrast ratios.
+            </p>
+            <p>
+              I built AuditBloc to consolidate those mechanical checks into one fast, publicly
+              accessible web scanner backed by a real Chromium browser. A visitor enters a URL,
+              receives a clear score breakdown without creating an account, and can jump straight
+              into detailed remediation guides explaining how to fix each rule in production code.
+            </p>
+          </div>
+        </section>
+
+        <section className="mt-12" aria-labelledby="auditbloc-arch-heading">
+          <h2 id="auditbloc-arch-heading" className="text-lg font-semibold text-white">
+            Architecture &amp; scanning pipeline
+          </h2>
+          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {architecturePillars.map(({ icon: Icon, title, description }) => (
+              <GlassSurface
+                key={title}
+                rim="blue"
+                className={cn(navGlassClassName, "rounded-2xl p-5")}
+              >
+                <div className="mb-3 flex items-center gap-2.5">
+                  <Icon className="size-4.5 shrink-0 text-cyan-300" aria-hidden="true" />
+                  <h3 className="text-sm font-semibold text-white sm:text-base">{title}</h3>
+                </div>
+                <p className="text-xs leading-relaxed text-slate-400 sm:text-sm">
+                  {description}
+                </p>
+              </GlassSurface>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-12" aria-labelledby="auditbloc-tradeoffs-heading">
+          <h2 id="auditbloc-tradeoffs-heading" className="text-lg font-semibold text-white">
+            Engineering trade-offs &amp; honest coverage boundaries
+          </h2>
+          <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-400 sm:text-base">
+            <p>
+              Automated accessibility tools cannot truthfully claim 100% WCAG compliance. Published
+              research from Deque across millions of axe-core audits shows automated rules identify
+              roughly 57% of issue volume found in real-world sites (covering about 30% to 40% of
+              WCAG 2.1 success criteria by count), because deterministic problems like missing alt
+              text, unlabeled inputs, invalid ARIA roles, and low contrast repeat frequently across
+              pages.
+            </p>
+            <p>
+              AuditBloc frames its output honestly around that boundary: use Playwright and
+              axe-core to catch mechanical regressions automatically before deployment, then dedicate
+              manual review to semantic alt-text accuracy, keyboard focus order across multi-step
+              forms, screen-reader announcement timing, and business-specific privacy policies.
+            </p>
+            <p>
+              Separating scan execution from authentication storage (via Supabase service-role
+              writes on the server, short-lived Redis verification codes, and Dockerized Chromium
+              processes) also keeps anonymous scan traffic isolated while allowing registered teams
+              to persist historical reports cleanly.
+            </p>
+          </div>
+        </section>
 
         <section className="mt-10" aria-labelledby="auditbloc-highlights-heading">
           <h2 id="auditbloc-highlights-heading" className="text-lg font-semibold text-white">

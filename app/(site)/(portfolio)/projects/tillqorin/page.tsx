@@ -1,13 +1,22 @@
-import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react"
+import {
+  ArrowLeft,
+  ArrowRight,
+  Database,
+  ExternalLink,
+  Printer,
+  ScanBarcode,
+  ShieldCheck,
+} from "lucide-react"
 import type { Metadata } from "next"
 import Link from "next/link"
 
 import { CtaLink } from "@/components/site/cta-link"
 import { buildFaqJsonLd } from "@/components/site/faq-json-ld"
 import { FaqSection } from "@/components/site/faq-section"
+import { GlassSurface } from "@/components/site/glass-surface"
 import { JsonLd } from "@/components/site/json-ld"
 import { OptimizedPicture } from "@/components/site/optimized-picture"
-import { ctaPrimaryClassName } from "@/components/site/site-styles"
+import { ctaPrimaryClassName, navGlassClassName } from "@/components/site/site-styles"
 import {
   TILLQORIN_APP_URL,
   TILLQORIN_MARKETING_URL,
@@ -36,19 +45,28 @@ const highlights = [
 
 const architectureDecisions = [
   {
-    title: "Sub-Second Register Checkout",
+    icon: Database,
+    title: "Atomic checkout via complete_pos_sale RPC",
     detail:
-      "Retail cashiers cannot wait on slow spinners during peak hours. I engineered keyboard-first barcode scanning and optimistic cart state so item lookups and bill totals update instantaneously.",
+      "Handling a sale across separate frontend inserts for invoices, line items, and stock updates breaks whenever a network blip occurs mid-checkout or two registers sell the last unit together. Tillqorin routes every checkout through a single PostgreSQL RPC function using SELECT ... FOR UPDATE row locking so invoice creation and stock deduction commit or roll back atomically.",
   },
   {
-    title: "Multi-Format Print Engine",
+    icon: ShieldCheck,
+    title: "Immutable stock ledger & Row-Level Security",
     detail:
-      "Built dedicated print stylesheets and layout templates supporting 80mm thermal receipt rolls alongside standard A4/A5 B2B tax invoices directly from the browser.",
+      "Rather than mutating a single quantity column blindly, completed sales, customer returns, and supplier purchases write append-only stock_movements audit rows alongside updated product quantities and account balances inside PostgreSQL, scoped per store under Supabase Row-Level Security policies.",
   },
   {
-    title: "Ledger-Safe Inventory & Accounts",
+    icon: Printer,
+    title: "Browser-native thermal & B2B print engine",
     detail:
-      "Every completed sale, return, and supplier purchase atomically updates stock quantities and account balances in PostgreSQL via Supabase.",
+      "Dedicated print stylesheets and layout templates render 80mm and 58mm thermal POS receipt rolls alongside standard A4 and A5 B2B tax invoices straight from the browser, eliminating clunky desktop driver plugins while keeping store branding, tax lines, and barcode labels crisp on retail printers.",
+  },
+  {
+    icon: ScanBarcode,
+    title: "Keyboard-first register & reporting",
+    detail:
+      "USB and Bluetooth barcode scanners emit rapid EAN/UPC keystrokes followed by Enter in under 40 milliseconds. Keeping an indexed product catalog warm in client memory allows synchronous cart updates with zero spinner wait, paired with split cash/card tender flows, profit analytics, and one-click Excel export.",
   },
 ] as const
 
@@ -156,6 +174,64 @@ export default function TillqorinProjectPage() {
           />
         </div>
 
+        <section className="mt-10" aria-labelledby="tillqorin-stack-choice-heading">
+          <h2 id="tillqorin-stack-choice-heading" className="text-lg font-semibold text-white">
+            Why React + Vite + Express + Supabase (instead of Next.js)
+          </h2>
+          <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-400 sm:text-base">
+            <p>
+              I use Next.js App Router regularly for public web platforms, including this portfolio.
+              For Tillqorin POS, however, a React and Vite single-page workspace backed by a
+              dedicated Node.js + Express REST API and Supabase PostgreSQL was the cleaner fit for
+              three operational reasons:
+            </p>
+            <ul className="space-y-3">
+              <li className="flex gap-3">
+                <span
+                  className="mt-2 size-1.5 shrink-0 rounded-full bg-cyan-400/80"
+                  aria-hidden="true"
+                />
+                <span>
+                  <strong className="font-semibold text-slate-200">
+                    No public SEO need inside the register:
+                  </strong>{" "}
+                  Every POS workflow sits behind authentication. A cashier opens the tab in the
+                  morning and runs a stateful desktop or tablet workspace all day, so per-route
+                  server rendering adds zero practical value.
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <span
+                  className="mt-2 size-1.5 shrink-0 rounded-full bg-cyan-400/80"
+                  aria-hidden="true"
+                />
+                <span>
+                  <strong className="font-semibold text-slate-200">
+                    Synchronous barcode scanner responsiveness:
+                  </strong>{" "}
+                  Hardware barcode scanners act as keyboard wedges typing SKU codes in bursts under
+                  40 milliseconds. Holding the catalog index in client memory adds scanned items in
+                  a single render frame without round-trip latency.
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <span
+                  className="mt-2 size-1.5 shrink-0 rounded-full bg-cyan-400/80"
+                  aria-hidden="true"
+                />
+                <span>
+                  <strong className="font-semibold text-slate-200">
+                    Explicit API boundary for financial writes:
+                  </strong>{" "}
+                  Routing checkouts, invoice numbering, refunds, and stock adjustments through
+                  Express provides strict request validation, audit logging, and one single
+                  transactional gate into PostgreSQL.
+                </span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
         <section className="mt-10" aria-labelledby="tillqorin-highlights-heading">
           <h2 id="tillqorin-highlights-heading" className="text-lg font-semibold text-white">
             What Tillqorin includes
@@ -173,22 +249,45 @@ export default function TillqorinProjectPage() {
           </ul>
         </section>
 
-        <section className="mt-10" aria-labelledby="tillqorin-arch-heading">
+        <section className="mt-12" aria-labelledby="tillqorin-arch-heading">
           <h2 id="tillqorin-arch-heading" className="text-lg font-semibold text-white">
-            Engineering &amp; Architecture Highlights
+            Architecture &amp; engineering decisions
           </h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-3">
-            {architectureDecisions.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-xl border border-white/10 bg-white/[0.03] p-4"
+          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {architectureDecisions.map(({ icon: Icon, title, detail }) => (
+              <GlassSurface
+                key={title}
+                rim="blue"
+                className={cn(navGlassClassName, "rounded-2xl p-5")}
               >
-                <h3 className="text-sm font-semibold text-white">{item.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-400 sm:text-sm">
-                  {item.detail}
-                </p>
-              </div>
+                <div className="mb-3 flex items-center gap-2.5">
+                  <Icon className="size-4.5 shrink-0 text-cyan-300" aria-hidden="true" />
+                  <h3 className="text-sm font-semibold text-white sm:text-base">{title}</h3>
+                </div>
+                <p className="text-xs leading-relaxed text-slate-400 sm:text-sm">{detail}</p>
+              </GlassSurface>
             ))}
+          </div>
+        </section>
+
+        <section className="mt-12" aria-labelledby="tillqorin-reliability-heading">
+          <h2 id="tillqorin-reliability-heading" className="text-lg font-semibold text-white">
+            Operational trade-offs &amp; retail reliability
+          </h2>
+          <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-400 sm:text-base">
+            <p>
+              Retail counters do not forgive slow spinners or silent math errors when customers are
+              queued up. Splitting cash and card tender, applying discounts, recalculating tax, and
+              printing a clean 80mm receipt must feel instantaneous while still guaranteeing strong
+              consistency on the backend.
+            </p>
+            <p>
+              Enforcing row-level locks inside PostgreSQL protects concurrent registers from
+              overselling final inventory units, while predictable browser print CSS removes the
+              fragility of proprietary receipt-printer SDKs across Windows tablets, laptops, and
+              shared store terminals. Every sale, purchase, return, and account balance mutation
+              traces directly back to a committed database record.
+            </p>
           </div>
         </section>
 

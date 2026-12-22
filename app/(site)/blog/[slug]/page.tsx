@@ -13,7 +13,9 @@ import { FaqSection } from "@/components/site/faq-section"
 import { GlassSurface } from "@/components/site/glass-surface"
 import { HeaderGraphBackground } from "@/components/site/header-graph-background"
 import { JsonLd } from "@/components/site/json-ld"
+import { AdSenseArticleScript } from "@/components/site/google-ad-scripts"
 import { contentCardClassName } from "@/components/site/site-styles"
+import { getAdSenseClientId, isAdSenseEnabled } from "@/lib/adsense"
 import { BLOG_INDEX_PATH } from "@/lib/blog/config"
 import { renderBlogPostBody } from "@/lib/blog/content"
 import { buildBlogBreadcrumbJsonLd, buildBlogPostingJsonLd } from "@/lib/blog/json-ld"
@@ -54,6 +56,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <>
+      {isAdSenseEnabled() ? (
+        <AdSenseArticleScript clientId={getAdSenseClientId()} />
+      ) : null}
       <JsonLd data={buildBlogPostingJsonLd(post)} />
       <JsonLd data={buildBlogBreadcrumbJsonLd(slug, post.title)} />
       {post.faq && post.faq.length > 0 ? <JsonLd data={buildFaqJsonLd(post.faq)} /> : null}

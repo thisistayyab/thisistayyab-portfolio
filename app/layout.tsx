@@ -3,9 +3,9 @@ import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import type { Metadata, Viewport } from "next"
 import localFont from "next/font/local"
-import Script from "next/script"
 
 import { GlobalBackground } from "@/components/site/global-background"
+import { FundingChoicesScript } from "@/components/site/google-ad-scripts"
 import { getAdSenseClientId, getAdSensePublisherId, isAdSenseEnabled } from "@/lib/adsense"
 import { GA_MEASUREMENT_ID, isGoogleAnalyticsEnabled } from "@/lib/google-analytics"
 import { buildWebmasterVerificationMetadata } from "@/lib/webmaster-verification"
@@ -60,10 +60,10 @@ export const metadata: Metadata = {
   publisher: "Tayyab Aslam",
   ...(isAdSenseEnabled()
     ? {
-        other: {
-          "google-adsense-account": getAdSenseClientId(),
-        },
-      }
+      other: {
+        "google-adsense-account": getAdSenseClientId(),
+      },
+    }
     : {}),
   manifest: "/site.webmanifest",
   icons: {
@@ -111,25 +111,29 @@ export default function RootLayout({
       className={`${outfit.variable} ${bricolage.variable} dark h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        <script
+          id="google-consent-default"
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});`,
+          }}
+        />
+        {isAdSenseEnabled() ? (
+          <>
+            <script
+              id="google-fc-present"
+              dangerouslySetInnerHTML={{
+                __html: `(function(){function signalGooglefcPresent(){if(!window.frames['googlefcPresent']){if(document.body){var iframe=document.createElement('iframe');iframe.style.cssText='width:0;height:0;border:none;z-index:-1000;left:-1000px;top:-1000px;';iframe.style.display='none';iframe.name='googlefcPresent';document.body.appendChild(iframe);}else{setTimeout(signalGooglefcPresent,0);}}}signalGooglefcPresent();})();`,
+              }}
+            />
+            <FundingChoicesScript publisherId={getAdSensePublisherId()} />
+          </>
+        ) : null}
+      </head>
       <body
         className="relative min-h-full bg-background font-sans text-foreground"
         suppressHydrationWarning
       >
-        <Script id="google-consent-default" strategy="beforeInteractive">
-          {`window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});`}
-        </Script>
-        {isAdSenseEnabled() ? (
-          <>
-            <Script
-              id="google-funding-choices"
-              strategy="beforeInteractive"
-              src={`https://fundingchoicesmessages.google.com/i/${getAdSensePublisherId()}?ers=1`}
-            />
-            <Script id="google-fc-present" strategy="beforeInteractive">
-              {`(function(){function signalGooglefcPresent(){if(!window.frames['googlefcPresent']){if(document.body){var iframe=document.createElement('iframe');iframe.style.cssText='width:0;height:0;border:none;z-index:-1000;left:-1000px;top:-1000px;';iframe.style.display='none';iframe.name='googlefcPresent';document.body.appendChild(iframe);}else{setTimeout(signalGooglefcPresent,0);}}}signalGooglefcPresent();})();`}
-            </Script>
-          </>
-        ) : null}
         <GlobalBackground />
         {children}
         <Analytics />

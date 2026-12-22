@@ -111,7 +111,7 @@ export default function PrivacyPolicyPage() {
           <li>
             <strong>Consent:</strong> required for advertising cookies and analytics storage. Non-essential
             storage defaults to denied via <strong>Google Consent Mode v2</strong> until you record your
-            choice through our Google-certified IAB TCF v2.2 consent message (Funding Choices) or
+            choice through our Google-certified IAB TCF v2.3 consent message (Funding Choices) or
             withdraw consent via the opt-out links below.
           </li>
           <li>
@@ -182,7 +182,7 @@ export default function PrivacyPolicyPage() {
         <ul>
           <li>
             <strong>Google AdSense &amp; Google Consent Management (Funding Choices)</strong>: third-party
-            ad serving and IAB TCF v2.2 consent collection on eligible pages. See{" "}
+            ad serving and IAB TCF v2.3 consent collection on eligible pages. See{" "}
             <a
               href="https://policies.google.com/technologies/partner-sites"
               rel="noopener noreferrer"
