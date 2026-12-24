@@ -5,6 +5,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 
 import { BlogCard } from "@/components/blog/blog-card"
+import { BlogProseCodeCopy } from "@/components/blog/blog-prose-code-copy"
 import { BlogShareButtons } from "@/components/blog/blog-share-buttons"
 import { MotionSection, PageHeaderItem, PageHeaderStagger } from "@/components/motion/page-motion"
 import { CtaLink } from "@/components/site/cta-link"
@@ -169,15 +170,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </div>
           ) : null}
 
-          <div
+          <BlogProseCodeCopy
             className={cn(
               contentCardClassName,
               "blog-prose rounded-2xl border border-white/10 p-6 sm:p-10",
             )}
-            itemProp="articleBody"
           >
             {renderBlogPostBody(slug)}
-          </div>
+          </BlogProseCodeCopy>
         </MotionSection>
       </article>
 

@@ -17,6 +17,51 @@ export const BLOG_AUTHOR: BlogAuthor = {
  */
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "expo-sqlite-migrations-testing-node-sqlite",
+    title: "Expo SQLite Migrations & Testing Without an Emulator Using node:sqlite",
+    excerpt:
+      "Run crash-safe expo-sqlite schema migrations with PRAGMA user_version and test real SQL constraints in memory using Node.js node:sqlite without mocks or an emulator.",
+    coverImage: "/images/blog/expo-sqlite-migrations-testing-node-sqlite.webp",
+    publishedAt: "2026-12-24T11:00:00Z",
+    updatedAt: "2026-12-24T11:00:00Z",
+    readTimeMinutes: 7,
+    seoTitle: "Expo SQLite Migrations & Testing With node:sqlite",
+    seoDescription:
+      "Build transactional expo-sqlite migrations with PRAGMA user_version and run real SQL tests in memory using Node.js node:sqlite, no emulator needed.",
+    seoKeywords: [
+      "expo-sqlite migrations",
+      "expo-sqlite testing",
+      "node:sqlite DatabaseSync",
+      "PRAGMA user_version migration",
+      "React Native SQLite testing",
+      "SQLite offline-first mobile app",
+      "withExclusiveTransactionAsync foreign keys",
+    ],
+    tags: ["React Native", "Full Stack"],
+    faq: [
+      {
+        question: "Which Node.js version includes node:sqlite without a CLI flag?",
+        answer:
+          "Node.js added node:sqlite experimentally in v22.5.0 behind --experimental-sqlite, and unflagged it in v22.13.0 and v23.4.0. All migration and rollback examples in this article run without flags on Node.js v24.21.0.",
+      },
+      {
+        question: "Why does PRAGMA user_version fail when passed a bound parameter?",
+        answer:
+          "SQLite's parser rejects parameter placeholders in PRAGMA statements, throwing \"near \"?\": syntax error\". Validate that each migration version is a positive integer before interpolating it into PRAGMA user_version = N.",
+      },
+      {
+        question: "Does PRAGMA foreign_keys = ON stay active inside withExclusiveTransactionAsync?",
+        answer:
+          "No. In expo-sqlite, withExclusiveTransactionAsync executes on a separate database connection that does not inherit connection-level pragmas like foreign_keys, and SQLite ignores attempts to toggle foreign_keys inside an active transaction. Use withTransactionAsync after setting pragmas on open when foreign key enforcement is required.",
+      },
+      {
+        question: "How do I test an upgrade from schema v2 to v3 with node:sqlite?",
+        answer:
+          "Open a fresh DatabaseSync(':memory:') adapter, run migrate(db, migrations.slice(0, 2)), insert realistic v2 rows, and then call migrate(db, migrations). Assert both that existing rows survived untouched and that the new v3 columns or indexes behave as expected.",
+      },
+    ],
+  },
+  {
     slug: "competitive-programming-leetcode-journey-2027",
     title: "1,150 LeetCode Problems Later: The Truth About Competitive Programming Before 2027",
     excerpt:

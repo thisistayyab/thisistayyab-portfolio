@@ -2085,11 +2085,70 @@ a.glass-rim-contact:hover::after {
 }
 
 .blog-prose pre {
+  position: relative;
   background: #111827;
-  padding: 1rem;
+  padding: 1.15rem 1.25rem;
   border-radius: 0.5rem;
   overflow-x: auto;
   border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.blog-prose pre .blog-code-copy-bar {
+  position: sticky;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  white-space: normal;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.blog-prose pre .blog-code-copy-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  margin-top: -0.35rem;
+  margin-right: -0.45rem;
+  padding: 0.42rem 0.72rem;
+  border-radius: 0.5rem;
+  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.blog-prose pre .blog-code-copy-btn:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(30, 41, 59, 0.92);
+  color: #ffffff;
+}
+
+.blog-prose pre .blog-code-copy-btn:focus-visible {
+  outline: 2px solid rgba(56, 189, 248, 0.75);
+  outline-offset: 2px;
+}
+
+.blog-prose pre .blog-code-copy-btn[data-copied="true"] {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
 }
 
 .blog-prose pre code {

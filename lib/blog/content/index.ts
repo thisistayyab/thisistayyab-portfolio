@@ -7,6 +7,7 @@ import { AiOverviewsCutClicksWhatSmallSitesShouldPublishInsteadBody } from "./ai
 import { AutomatedAccessibilityTestingAxeCorePlaywrightBody } from "./automated-accessibility-testing-axe-core-playwright"
 import { CompetitiveProgrammingLeetcodeJourney2027Body } from "./competitive-programming-leetcode-journey-2027"
 import { CoreWebVitalsOptimizationNextjsGuideBody } from "./core-web-vitals-optimization-nextjs-guide"
+import { ExpoSqliteMigrationsTestingNodeSqliteBody } from "./expo-sqlite-migrations-testing-node-sqlite"
 import { HowIBuiltTillqorinPosCommerceOsBody } from "./how-i-built-tillqorin-pos-commerce-os"
 import { WebrtcPeerToPeerFileTransferTutorialBody } from "./webrtc-peer-to-peer-file-transfer-tutorial"
 
@@ -20,6 +21,7 @@ const BLOG_POST_BODIES: Record<string, ComponentType> = {
   "automated-accessibility-testing-axe-core-playwright": AutomatedAccessibilityTestingAxeCorePlaywrightBody,
   "competitive-programming-leetcode-journey-2027": CompetitiveProgrammingLeetcodeJourney2027Body,
   "core-web-vitals-optimization-nextjs-guide": CoreWebVitalsOptimizationNextjsGuideBody,
+  "expo-sqlite-migrations-testing-node-sqlite": ExpoSqliteMigrationsTestingNodeSqliteBody,
   "how-i-built-tillqorin-pos-commerce-os": HowIBuiltTillqorinPosCommerceOsBody,
   "webrtc-peer-to-peer-file-transfer-tutorial": WebrtcPeerToPeerFileTransferTutorialBody,
 }
