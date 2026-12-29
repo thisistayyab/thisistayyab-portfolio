@@ -119,7 +119,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                         alt={`${post.author.name} avatar`}
                         width={40}
                         height={40}
-                        className="size-10 rounded-full border border-white/10 object-cover"
+                        className="size-10 rounded-full border border-white/15 bg-[#0a0f1e] object-cover object-top"
                       />
                     ) : (
                       <span className="flex size-10 items-center justify-center rounded-full border border-white/10 bg-slate-800 text-xs font-bold text-white">

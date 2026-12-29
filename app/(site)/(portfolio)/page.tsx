@@ -439,7 +439,7 @@ export default function HomePage() {
                     alt="Professional portrait of Tayyab, full stack developer"
                     title="Tayyab | Full Stack Developer"
                     width={540}
-                    height={620}
+                    height={707}
                     priority
                     pictureClassName="relative z-[2] mx-auto w-[min(100%,460px)] sm:w-[min(100%,500px)] lg:-ml-4 lg:mr-auto lg:w-[min(100%,540px)]"
                     className="mx-auto block w-full object-contain object-bottom drop-shadow-[0_24px_48px_rgba(0,0,0,0.45)] [mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)]"

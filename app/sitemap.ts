@@ -8,10 +8,16 @@ import { sufficeProject } from "@/lib/data/suffice-project"
 import { taylanceCrmProject } from "@/lib/data/taylance-crm-project"
 import { tillqorinProject } from "@/lib/data/tillqorin-project"
 import { imageSeoUrl } from "@/lib/image"
-import { featuredOgImageUrl, PROFILE_IMAGE, projectImageUrl, SITE_URL } from "@/lib/site"
+import {
+  featuredOgImageUrl,
+  PROFILE_AVATAR,
+  PROFILE_IMAGE,
+  projectImageUrl,
+  SITE_URL,
+} from "@/lib/site"
 
 /** Bump when static page content meaningfully changes. */
-const SITEMAP_FRESHNESS_DATE = "2026-12-22"
+const SITEMAP_FRESHNESS_DATE = "2026-12-30"
 
 /**
  * Update these dates whenever the page content meaningfully changes.
@@ -23,14 +29,14 @@ const staticRoutes: MetadataRoute.Sitemap = [
     lastModified: SITEMAP_FRESHNESS_DATE,
     changeFrequency: "weekly",
     priority: 1,
-    images: [featuredOgImageUrl()],
+    images: [featuredOgImageUrl(), imageSeoUrl(PROFILE_IMAGE, SITE_URL)],
   },
   {
     url: `${SITE_URL}/about`,
     lastModified: SITEMAP_FRESHNESS_DATE,
     changeFrequency: "monthly",
     priority: 0.9,
-    images: [imageSeoUrl(PROFILE_IMAGE, SITE_URL)],
+    images: [imageSeoUrl(PROFILE_AVATAR, SITE_URL)],
   },
   {
     url: `${SITE_URL}/projects`,

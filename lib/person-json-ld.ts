@@ -1,6 +1,11 @@
 import { imageSeoUrl } from "@/lib/image"
 import { personId } from "@/lib/json-ld-ids"
-import { PROFILE_IMAGE, profileEmail, profileSameAs } from "@/lib/site"
+import {
+  PROFILE_IMAGE,
+  PROFILE_IMAGE_DIMENSIONS,
+  profileEmail,
+  profileSameAs,
+} from "@/lib/site"
 
 export const DEFAULT_PERSON_DESCRIPTION =
   "Tayyab Aslam (Tayyab) is a Full Stack & Mobile App Developer and Founder of Taylance Tech, specializing in production React, Next.js, React Native, Expo, TypeScript, Node.js, FastAPI, PostgreSQL, SQLite, and Supabase applications for global startups and businesses."
@@ -36,7 +41,9 @@ export function buildPersonJsonLd(siteUrl: string, description: string = DEFAULT
     image: {
       "@type": "ImageObject",
       url: imageSeoUrl(PROFILE_IMAGE, siteUrl),
-      caption: "Tayyab | Full Stack Developer",
+      width: PROFILE_IMAGE_DIMENSIONS.width,
+      height: PROFILE_IMAGE_DIMENSIONS.height,
+      caption: "Tayyab Aslam | Full Stack & Mobile App Developer",
     },
     email: profileEmail,
     sameAs: [...profileSameAs],

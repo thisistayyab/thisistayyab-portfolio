@@ -3,7 +3,7 @@ import type { BlogAuthor, BlogPostMeta } from "@/lib/blog/types"
 /** Matches the `Person` entity in `lib/person-json-ld.ts` so author signals consolidate. */
 export const BLOG_AUTHOR: BlogAuthor = {
   name: "Tayyab Aslam",
-  avatarUrl: "/images/about.webp",
+  avatarUrl: "/images/avatar.webp",
 }
 
 /**

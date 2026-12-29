@@ -12,12 +12,16 @@ export function projectImageUrl(path: string) {
 
 /** Hero / profile portrait, stylized cutout (AVIF + WebP under /public/images/about.*). */
 export const PROFILE_IMAGE = "/images/about.avif" as const
+export const PROFILE_IMAGE_DIMENSIONS = { width: 1080, height: 1414 } as const
+/** Top 1:1 profile pic & blog author avatar (AVIF + WebP under /public/images/avatar.*). */
+export const PROFILE_AVATAR = "/images/avatar.avif" as const
+export const PROFILE_AVATAR_DIMENSIONS = { width: 800, height: 800 } as const
 
-/** Full hero banner for link previews (Open Graph / Twitter), 1200×630 JPG. */
+/** Full hero banner for link previews (Open Graph / Twitter), 1200x630 JPG. */
 export const FEATURED_OG_IMAGE = "/images/og.jpg" as const
 export const FEATURED_OG_DIMENSIONS = { width: 1200, height: 630 } as const
 export const FEATURED_OG_ALT =
-  "Tayyab | Full Stack Developer | React, Next.js & Node.js" as const
+  "Tayyab Aslam | Full Stack & Mobile Developer | React, Next.js, React Native & Node.js" as const
 
 export function featuredOgImageUrl(siteUrl: string = SITE_URL) {
   return `${siteUrl}${FEATURED_OG_IMAGE}`

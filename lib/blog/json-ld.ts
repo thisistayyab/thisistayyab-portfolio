@@ -56,6 +56,7 @@ export function buildBlogPostingJsonLd(post: BlogPostSummary) {
     "@id": personId(SITE_URL),
     name: post.author.name,
     url: personId(SITE_URL),
+    ...(post.author.avatarUrl ? { image: `${SITE_URL}${post.author.avatarUrl}` } : {}),
   }
 
   return {

@@ -237,7 +237,7 @@ export const metadata: Metadata = buildPageMetadata({
   },
   ogImage: {
     url: `${SITE_URL}/images/og.jpg`,
-    alt: "Tayyab | Full Stack Developer Portfolio",
+    alt: "Tayyab Aslam | Full Stack & Mobile Developer Portfolio",
     width: 1200,
     height: 630,
     type: "image/jpeg",

@@ -50,7 +50,7 @@ function aboutTagClassName(index: number) {
 }
 import { buildPersonJsonLd } from "@/lib/person-json-ld"
 import { buildPageMetadata } from "@/lib/site-metadata"
-import { PROFILE_IMAGE, profileEmail, profileSameAs, SITE_URL } from "@/lib/site"
+import { PROFILE_AVATAR, profileEmail, profileSameAs, SITE_URL } from "@/lib/site"
 import { MotionSection, PageHeaderItem, PageHeaderStagger } from "@/components/motion/page-motion"
 import { cn } from "@/lib/utils"
 
@@ -404,13 +404,13 @@ export default function AboutPage() {
                   )}
                 >
                   <OptimizedPicture
-                    src={PROFILE_IMAGE}
+                    src={PROFILE_AVATAR}
                     alt="Professional portrait of Tayyab, full stack developer"
                     title="Tayyab | Full Stack Developer"
-                    width={340}
-                    height={420}
+                    width={400}
+                    height={400}
                     priority
-                    className="block w-full rounded-xl object-cover"
+                    className="block aspect-square w-full rounded-xl object-cover object-top"
                     itemProp="image"
                   />
                   <div

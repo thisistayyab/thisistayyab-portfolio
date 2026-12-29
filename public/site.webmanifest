@@ -1,8 +1,8 @@
 {
   "id": "https://thisistayyab.dev/",
-  "name": "Tayyab — Full Stack Developer",
+  "name": "Tayyab | Full Stack & Mobile Developer",
   "short_name": "Tayyab",
-  "description": "Full stack developer portfolio — React, Next.js, Node.js, SaaS, APIs, and AI automation.",
+  "description": "Full stack and mobile developer portfolio: React, Next.js, React Native, Expo, Node.js, SaaS, and offline-first apps.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

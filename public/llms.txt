@@ -52,6 +52,7 @@ Founder-led Taylance Tech platform (Phase 01 research & blueprints complete; Pha
 
 ## Engineering Articles & Technical Guides
 
+- Expo SQLite Migrations & Testing Without an Emulator Using node:sqlite: https://thisistayyab.dev/blog/expo-sqlite-migrations-testing-node-sqlite
 - 1,150 LeetCode Problems Later: The Truth About Competitive Programming Before 2027: https://thisistayyab.dev/blog/competitive-programming-leetcode-journey-2027
 - ADA Title II Web Accessibility: The Deadline Moved to April 2027: https://thisistayyab.dev/blog/ada-title-ii-web-accessibility-deadline-2027
 - AI Overviews Cut Clicks 58%: What Small Sites Should Publish Instead: https://thisistayyab.dev/blog/ai-overviews-cut-clicks-what-small-sites-should-publish-instead
