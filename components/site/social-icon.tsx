@@ -43,9 +43,9 @@ export function SocialIcon({
       target={external ? "_blank" : undefined}
       itemProp="sameAs"
       className={cn(
-        "social-icon group relative z-[1] flex items-center justify-center overflow-hidden rounded-[8px] border border-white/10 bg-white/5 no-underline shadow-[0_8px_32px_rgba(0,0,0,0.1)] backdrop-blur-[10px]",
+        "social-icon group relative z-[1] flex items-center justify-center overflow-hidden rounded-[8px] border-0 glass-rim glass-rim-tag bg-white/5 no-underline shadow-[0_8px_32px_rgba(0,0,0,0.1)] backdrop-blur-[10px]",
         "transition-all duration-[400ms] ease-[cubic-bezier(0.4,0,0.2,1)]",
-        "hover:-translate-y-[5px] hover:scale-110 hover:border-[var(--icon-hover-color)]/40 hover:bg-white/5",
+        "hover:-translate-y-[5px] hover:scale-110 hover:bg-white/10",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--icon-color)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent",
         className,
       )}

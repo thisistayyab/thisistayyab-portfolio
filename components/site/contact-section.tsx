@@ -20,7 +20,7 @@ export function ContactSection() {
           rim="blue"
           className={cn(
             contentCardClassName,
-            "rounded-2xl border border-white/10 p-5 sm:p-6 lg:p-8",
+            "rounded-2xl p-5 sm:p-6 lg:p-8",
           )}
         >
           <h3 className="text-lg font-semibold text-white">Send a message</h3>

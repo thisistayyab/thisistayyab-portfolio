@@ -26,7 +26,7 @@ export function ServicePreviewCard({ service }: ServicePreviewCardProps) {
       href="/services"
       className={cn(
         contentCardClassName,
-        "group flex h-full flex-col rounded-xl border border-white/10 p-4 no-underline sm:p-5",
+        "group flex h-full flex-col rounded-xl p-4 no-underline sm:p-5",
       )}
     >
       <GlassSurface

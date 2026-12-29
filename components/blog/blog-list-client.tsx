@@ -37,7 +37,7 @@ export function BlogListClient({ posts }: BlogListClientProps) {
   return (
     <div className="space-y-8">
       <div className="space-y-4">
-        <label className="relative mx-auto block max-w-xl">
+        <label className="relative isolate mx-auto block max-w-xl rounded-full border-0 bg-[rgba(8,12,26,0.85)] glass-rim glass-rim-tag">
           <span className="sr-only">Search articles</span>
           <Search
             className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-slate-500"
@@ -49,8 +49,8 @@ export function BlogListClient({ posts }: BlogListClientProps) {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search articles…"
             className={cn(
-              "w-full rounded-full border border-white/10 bg-[rgba(8,12,26,0.85)] py-3 pr-4 pl-11 text-sm text-white",
-              "placeholder:text-slate-500 focus:border-blue-500/40 focus:outline-none focus:ring-2 focus:ring-blue-500/30",
+              "w-full rounded-full border-0 bg-transparent py-3 pr-4 pl-11 text-sm text-white",
+              "placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-white/25",
             )}
           />
         </label>
@@ -62,10 +62,10 @@ export function BlogListClient({ posts }: BlogListClientProps) {
                 type="button"
                 onClick={() => setTag(null)}
                 className={cn(
-                  "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
+                  "relative isolate rounded-full border-0 px-3 py-1.5 text-xs font-medium transition-colors",
                   tag === null
                     ? cn(activePillSurfaceClassName, "font-semibold")
-                    : "border-white/10 bg-white/5 text-slate-400 hover:border-white/20 hover:text-white",
+                    : "glass-rim glass-rim-tag bg-white/5 text-slate-400 hover:bg-white/[0.09] hover:text-white",
                 )}
               >
                 All
@@ -77,10 +77,10 @@ export function BlogListClient({ posts }: BlogListClientProps) {
                   type="button"
                   onClick={() => setTag(item)}
                   className={cn(
-                    "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
+                    "relative isolate rounded-full border-0 px-3 py-1.5 text-xs font-medium transition-colors",
                     tag === item
                       ? cn(activePillSurfaceClassName, "font-semibold")
-                      : "border-white/10 bg-white/5 text-slate-400 hover:border-white/20 hover:text-white",
+                      : "glass-rim glass-rim-tag bg-white/5 text-slate-400 hover:bg-white/[0.09] hover:text-white",
                   )}
                 >
                   {item}

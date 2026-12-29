@@ -37,7 +37,7 @@ export function ContactInfoPanel({ compact = false }: ContactInfoPanelProps) {
         rim="blue"
         className={cn(
           contentCardClassName,
-          "rounded-2xl border border-white/10 p-5 sm:p-6",
+          "rounded-2xl p-5 sm:p-6",
         )}
       >
         <h3 className="text-sm font-semibold text-white">Direct contact</h3>
@@ -80,7 +80,7 @@ export function ContactInfoPanel({ compact = false }: ContactInfoPanelProps) {
               rel="noopener noreferrer"
               className={cn(
                 contentCardClassName,
-                "inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs font-medium text-slate-300 no-underline transition-colors hover:text-white",
+                "inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-slate-300 no-underline transition-colors hover:text-white",
               )}
             >
               <Icon size={16} style={{ color }} aria-hidden="true" />

@@ -53,8 +53,8 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
     >
       <article
         className={cn(
-          "relative max-h-[90vh] w-full max-w-[720px] overflow-y-auto rounded-2xl border border-white/10",
-          "bg-[rgba(14,16,24,0.96)] p-6 shadow-[0_24px_64px_rgba(0,0,0,0.55),0_0_40px_rgba(59,130,246,0.12)] sm:p-8",
+          "relative max-h-[90vh] w-full max-w-[720px] overflow-y-auto rounded-2xl border border-white/[0.14]",
+          "bg-[rgba(14,16,24,0.96)] p-6 shadow-[0_24px_64px_rgba(0,0,0,0.58)] sm:p-8",
         )}
         onClick={(event) => event.stopPropagation()}
         itemScope
@@ -62,14 +62,14 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
       >
         <button
           type="button"
-          className="absolute top-4 right-4 flex size-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition hover:border-white/20 hover:bg-white/10"
+          className="absolute top-4 right-4 isolate flex size-10 items-center justify-center rounded-full border-0 glass-rim glass-rim-tag bg-white/5 text-white transition hover:bg-white/10"
           onClick={onClose}
           aria-label="Close project details"
         >
           <X className="size-5" aria-hidden="true" />
         </button>
 
-        <div className="relative mb-6 aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/10 bg-[linear-gradient(135deg,#12141c,#1a1d2b)]">
+        <div className="relative isolate mb-6 aspect-[16/10] w-full overflow-hidden rounded-xl border-0 glass-rim bg-[linear-gradient(135deg,#12141c,#1a1d2b)]">
           <OptimizedPicture
             src={project.image}
             alt={project.imageAlt}
@@ -114,8 +114,8 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 <span
                   className={
                     tag.variant === "feature"
-                      ? "rounded-full border border-cyan-500/35 bg-cyan-500/[0.06] px-3 py-1 text-sm font-medium text-cyan-300/90"
-                      : "rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-sm font-medium text-slate-300"
+                      ? "relative isolate inline-flex rounded-full border-0 glass-rim glass-rim-tag bg-cyan-500/[0.06] px-3 py-1 text-sm font-medium text-cyan-300/90"
+                      : "relative isolate inline-flex rounded-full border-0 glass-rim glass-rim-tag bg-white/[0.04] px-3 py-1 text-sm font-medium text-slate-300"
                   }
                 >
                   {tag.label}

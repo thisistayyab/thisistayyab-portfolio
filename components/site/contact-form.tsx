@@ -35,15 +35,15 @@ function FieldShell({
   return (
     <div
       className={cn(
-        "group relative overflow-hidden rounded-xl border border-white/10",
+        "group relative isolate overflow-hidden rounded-xl border-0 glass-rim",
         "bg-[rgba(8,12,26,0.78)] shadow-[0_8px_32px_rgba(0,0,0,0.18)]",
-        "transition-[border-color,box-shadow] duration-300",
-        "focus-within:border-white/20 focus-within:shadow-[0_12px_36px_rgba(0,0,0,0.28),0_0_24px_rgba(59,130,246,0.1)]",
+        "transition-[box-shadow] duration-300",
+        "focus-within:shadow-[0_12px_36px_rgba(0,0,0,0.34)]",
         className,
       )}
     >
       <span
-        className="pointer-events-none absolute top-0 right-0 left-0 h-px scale-x-0 bg-gradient-to-r from-blue-500/80 via-violet-500/80 to-sky-500/80 transition-transform duration-300 group-focus-within:scale-x-100"
+        className="pointer-events-none absolute top-0 right-0 left-0 h-px scale-x-0 bg-gradient-to-r from-white/10 via-white/40 to-white/10 transition-transform duration-300 group-focus-within:scale-x-100"
         aria-hidden="true"
       />
       <span
@@ -227,10 +227,10 @@ export function ContactForm({ formId = "contact-form", className }: ContactFormP
                 type="button"
                 onClick={() => selectQuickType(type)}
                 className={cn(
-                  "cursor-pointer rounded-full border px-3 py-1.5 text-xs font-medium transition-all",
+                  "relative isolate cursor-pointer rounded-full border-0 px-3 py-1.5 text-xs font-medium transition-all",
                   isSelected
                     ? cn(activePillSurfaceClassName, "font-semibold")
-                    : "border-white/12 bg-white/[0.03] text-slate-300 hover:border-white/25 hover:bg-white/[0.07] hover:text-white",
+                    : "glass-rim glass-rim-tag bg-white/[0.03] text-slate-300 hover:bg-white/[0.07] hover:text-white",
                 )}
               >
                 {type}
@@ -338,10 +338,10 @@ export function ContactForm({ formId = "contact-form", className }: ContactFormP
         <div
           role="alert"
           className={cn(
-            "flex gap-3 rounded-xl border px-4 py-3 text-sm",
+            "relative isolate flex gap-3 rounded-xl border-0 glass-rim px-4 py-3 text-sm",
             status.type === "success"
-              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
-              : "border-red-500/30 bg-red-500/10 text-red-200",
+              ? "bg-emerald-500/10 text-emerald-200"
+              : "bg-red-500/10 text-red-200",
           )}
         >
           {status.type === "success" ? (

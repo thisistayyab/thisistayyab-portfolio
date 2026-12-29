@@ -39,7 +39,7 @@ export function FaqSection({
 }: FaqSectionProps) {
   return (
     <section className={className} aria-labelledby={headingId}>
-      <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-8 sm:p-10">
+      <div className="relative isolate rounded-2xl border-0 glass-rim bg-white/[0.03] p-8 sm:p-10">
         <h2 id={headingId} className="text-2xl font-bold text-white">
           {title}
         </h2>

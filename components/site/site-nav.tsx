@@ -1,14 +1,21 @@
 "use client"
 
+import { LayoutGroup, motion, useReducedMotion } from "framer-motion"
 import { Menu } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 
+import {
+  IOS_ACTIVE_PILL_SPRING,
+  IOS_TAP_SPRING,
+  IosGlassRim,
+  IosSpecularPulseLayer,
+  useIosTapPulse,
+} from "@/components/site/ios-glass"
 import { NavOrb } from "@/components/site/nav-orb"
 import {
   navCapsuleClassName,
-  navCtaClassName,
   navMobileBrandClassName,
   navMobileLinkActiveClassName,
   navMobileLinkClassName,
@@ -22,48 +29,234 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet"
 import { isBlogPath } from "@/lib/blog/config"
-import { letsTalkDescription, letsTalkHref, navItems, SITE_NAME } from "@/lib/site"
+import {
+  letsTalkDescription,
+  letsTalkHref,
+  type NavItem,
+  navItems,
+  SITE_NAME,
+} from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 const navLinks = navItems.filter((item) => item.href !== "/contact")
+const MotionLink = motion.create(Link)
 
-function useActiveHref() {
+function useActiveNav() {
   const pathname = usePathname()
+  const [testimonialsInView, setTestimonialsInView] = useState(false)
 
-  const isActive = (href: string) => {
-    if (href === "/") {
-      return pathname === "/"
+  useEffect(() => {
+    if (pathname !== "/") {
+      return
     }
 
-    if (href === "/blog") {
-      return isBlogPath(pathname)
+    const section = document.getElementById("testimonials")
+    if (!section) {
+      return
     }
 
-    return pathname === href
-  }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0]
+        if (entry) {
+          setTestimonialsInView(entry.isIntersecting)
+        }
+      },
+      { rootMargin: "-30% 0px -40% 0px", threshold: 0 },
+    )
 
-  return { isActive }
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [pathname])
+
+  const isTestimonialsActive = pathname === "/" && testimonialsInView
+
+  const isActive = useCallback(
+    (href: string) => {
+      if (href === "/#testimonials") {
+        return isTestimonialsActive
+      }
+
+      if (href === "/") {
+        return pathname === "/" && !isTestimonialsActive
+      }
+
+      if (href === "/blog") {
+        return isBlogPath(pathname)
+      }
+
+      return pathname === href
+    },
+    [isTestimonialsActive, pathname],
+  )
+
+  const handleNavSelect = useCallback(
+    (href: string) => {
+      if (href === "/") {
+        setTestimonialsInView(false)
+      } else if (href === "/#testimonials" && pathname === "/") {
+        setTestimonialsInView(true)
+      }
+    },
+    [pathname],
+  )
+
+  return { isActive, handleNavSelect }
 }
 
-function navLinkClassName(active: boolean) {
-  return cn(
-    "inline-flex shrink-0 items-center justify-center rounded-full leading-none no-underline transition-all duration-300",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent",
-    active
-      ? "bg-[linear-gradient(92deg,#9B22FA_0%,#5346FF_50%,#1296FF_84%,#1BA8FF_100%)] px-[1.15rem] py-[0.47rem] text-[0.84rem] font-semibold text-white shadow-[0_0_18px_rgba(146,38,252,0.4),5px_0_20px_rgba(18,150,255,0.36),inset_0_1px_4px_rgba(255,255,255,0.18),inset_0_-2px_6px_rgba(10,14,68,0.28)]"
-      : "px-3.5 py-[0.47rem] text-[0.84rem] font-normal text-[#d8dce8] hover:bg-white/[0.05] hover:text-white",
+function DesktopNavItem({
+  item,
+  index,
+  active,
+  reducedMotion,
+  onSelect,
+}: {
+  item: NavItem
+  index: number
+  active: boolean
+  reducedMotion: boolean | null
+  onSelect: (href: string) => void
+}) {
+  const { pulse, triggerPulse } = useIosTapPulse()
+
+  return (
+    <li
+      itemProp="itemListElement"
+      itemScope
+      itemType="https://schema.org/ListItem"
+    >
+      <MotionLink
+        href={item.href}
+        aria-label={item.description}
+        title={`${item.description} - ${SITE_NAME}`}
+        aria-current={active ? "page" : undefined}
+        itemProp="url"
+        whileTap={reducedMotion ? undefined : { scale: 0.94 }}
+        transition={IOS_TAP_SPRING}
+        onPointerDown={triggerPulse}
+        onClick={() => onSelect(item.href)}
+        className={cn(
+          "relative isolate inline-flex shrink-0 items-center justify-center rounded-full leading-none no-underline transition-all duration-300",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent",
+          active
+            ? "px-[1.15rem] py-[0.47rem] text-[0.84rem] font-semibold text-white"
+            : "px-3.5 py-[0.47rem] text-[0.84rem] font-normal text-[#d8dce8] hover:bg-white/[0.05] hover:text-white",
+        )}
+      >
+        {active && (
+          <motion.span
+            layoutId="ios-nav-active-pill"
+            transition={
+              reducedMotion ? { duration: 0.12 } : IOS_ACTIVE_PILL_SPRING
+            }
+            className="pointer-events-none absolute inset-0 rounded-full bg-[linear-gradient(92deg,#9B22FA_0%,#5346FF_50%,#1296FF_84%,#1BA8FF_100%)] shadow-[0_0_18px_rgba(146,38,252,0.4),5px_0_20px_rgba(18,150,255,0.36),inset_0_1px_4px_rgba(255,255,255,0.18),inset_0_-2px_6px_rgba(10,14,68,0.28)]"
+          />
+        )}
+
+        <IosSpecularPulseLayer pulse={pulse} reducedMotion={reducedMotion} />
+
+        <span itemProp="name" className="relative z-[2]">
+          {item.label}
+        </span>
+        <meta itemProp="position" content={String(index + 1)} />
+      </MotionLink>
+    </li>
+  )
+}
+
+function NavCta({
+  active,
+  reducedMotion,
+  className,
+  onClick,
+}: {
+  active: boolean
+  reducedMotion: boolean | null
+  className?: string
+  onClick?: () => void
+}) {
+  const { pulse, triggerPulse } = useIosTapPulse()
+
+  return (
+    <MotionLink
+      href={letsTalkHref}
+      aria-label={letsTalkDescription}
+      aria-current={active ? "page" : undefined}
+      title={`${letsTalkDescription} - ${SITE_NAME}`}
+      onClick={onClick}
+      onPointerDown={triggerPulse}
+      whileTap={reducedMotion ? undefined : { scale: 0.96 }}
+      transition={IOS_TAP_SPRING}
+      className={cn(
+        "nav-cta-glow relative isolate shrink-0 items-center justify-center overflow-hidden rounded-full border-0 px-6 py-[0.7rem] text-[0.84rem] leading-none font-semibold text-white no-underline",
+        "bg-[rgba(4,7,26,0.58)] shadow-[0_0_18px_rgba(104,76,204,0.18),0_0_16px_rgba(32,148,236,0.14)]",
+        "backdrop-blur-[14px] backdrop-saturate-[150%]",
+        "transition-[box-shadow] duration-300 ease-out",
+        "hover:shadow-[0_0_26px_rgba(139,92,246,0.34),0_0_24px_rgba(38,188,246,0.26)]",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent",
+        active &&
+          "shadow-[0_0_30px_rgba(168,85,247,0.28),0_0_26px_rgba(56,189,248,0.22),inset_0_1px_0_rgba(255,255,255,0.22)]",
+        className,
+      )}
+    >
+      <IosGlassRim variant="pill" className="z-[1]" />
+      <IosSpecularPulseLayer pulse={pulse} reducedMotion={reducedMotion} />
+      <span className="relative z-[2] inline-flex items-center gap-3">
+        <NavOrb />
+        <span>Let&apos;s Talk</span>
+      </span>
+    </MotionLink>
+  )
+}
+
+function MobileNavItem({
+  item,
+  active,
+  reducedMotion,
+  onSelect,
+}: {
+  item: NavItem
+  active: boolean
+  reducedMotion: boolean | null
+  onSelect: (href: string) => void
+}) {
+  const { pulse, triggerPulse } = useIosTapPulse()
+
+  return (
+    <li>
+      <MotionLink
+        href={item.href}
+        aria-label={item.description}
+        aria-current={active ? "page" : undefined}
+        onClick={() => onSelect(item.href)}
+        onPointerDown={triggerPulse}
+        whileTap={
+          reducedMotion ? undefined : { scale: 0.96, transition: IOS_TAP_SPRING }
+        }
+        className={cn(
+          navMobileLinkClassName,
+          active && navMobileLinkActiveClassName,
+        )}
+      >
+        {!active && <IosGlassRim variant="tile" />}
+        <IosSpecularPulseLayer pulse={pulse} reducedMotion={reducedMotion} />
+        <span className="relative z-[2]">{item.label}</span>
+      </MotionLink>
+    </li>
   )
 }
 
 export function SiteNav() {
   const [open, setOpen] = useState(false)
-  const { isActive } = useActiveHref()
+  const reducedMotion = useReducedMotion()
+  const { isActive, handleNavSelect } = useActiveNav()
 
-  const letsTalkClassName = cn(
-    navCtaClassName,
-    "shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent",
-    isActive(letsTalkHref) &&
-      "shadow-[0_0_30px_rgba(168,85,247,0.28),0_0_26px_rgba(56,189,248,0.22),inset_0_1px_0_rgba(255,255,255,0.22)]",
+  const handleMobileSelect = useCallback(
+    (href: string) => {
+      handleNavSelect(href)
+      setOpen(false)
+    },
+    [handleNavSelect],
   )
 
   return (
@@ -81,9 +274,12 @@ export function SiteNav() {
             "pointer-events-auto flex w-full max-w-[min(100%,1200px)] min-w-0 items-center px-5 py-2.5 sm:px-4 lg:w-auto lg:justify-center lg:gap-2 lg:py-2.5 lg:pl-[1.375rem] lg:pr-[1.625rem]",
           )}
         >
-          <div className="flex w-full items-center justify-between gap-4 px-1 lg:hidden">
+          <IosGlassRim variant="capsule" className="z-[1]" />
+
+          <div className="relative z-[2] flex w-full items-center justify-between gap-4 px-1 lg:hidden">
             <Link
               href="/"
+              onClick={() => handleNavSelect("/")}
               className={cn(
                 navMobileBrandClassName,
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent",
@@ -105,45 +301,29 @@ export function SiteNav() {
             </Button>
           </div>
 
-          <ul
-            className="hidden list-none items-center gap-2 lg:flex"
-            aria-label="Main navigation menu"
-          >
-            {navLinks.map((item, index) => (
-              <li
-                key={item.label}
-                itemProp="itemListElement"
-                itemScope
-                itemType="https://schema.org/ListItem"
-              >
-                <Link
-                  href={item.href}
-                  aria-label={item.description}
-                  title={`${item.description} - ${SITE_NAME}`}
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                  className={navLinkClassName(isActive(item.href))}
-                  itemProp="url"
-                >
-                  <span itemProp="name">{item.label}</span>
-                  <meta itemProp="position" content={String(index + 1)} />
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <LayoutGroup id="ios-desktop-nav">
+            <ul
+              className="relative z-[2] hidden list-none items-center gap-2 lg:flex"
+              aria-label="Main navigation menu"
+            >
+              {navLinks.map((item, index) => (
+                <DesktopNavItem
+                  key={item.label}
+                  item={item}
+                  index={index}
+                  active={isActive(item.href)}
+                  reducedMotion={reducedMotion}
+                  onSelect={handleNavSelect}
+                />
+              ))}
+            </ul>
+          </LayoutGroup>
 
-          <Link
-            href={letsTalkHref}
-            className={cn(
-              letsTalkClassName,
-              "hidden lg:ml-6 lg:inline-flex lg:px-7",
-            )}
-            aria-label={letsTalkDescription}
-            aria-current={isActive(letsTalkHref) ? "page" : undefined}
-            title={`${letsTalkDescription} - ${SITE_NAME}`}
-          >
-            <NavOrb />
-            <span>Let&apos;s Talk</span>
-          </Link>
+          <NavCta
+            active={isActive(letsTalkHref)}
+            reducedMotion={reducedMotion}
+            className="relative z-[2] hidden lg:ml-6 lg:inline-flex lg:px-7"
+          />
         </div>
       </nav>
 
@@ -170,35 +350,23 @@ export function SiteNav() {
             >
               <ul className="list-none space-y-2" aria-label="Navigation links">
                 {navLinks.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      href={item.href}
-                      aria-label={item.description}
-                      aria-current={isActive(item.href) ? "page" : undefined}
-                      className={cn(
-                        navMobileLinkClassName,
-                        isActive(item.href) && navMobileLinkActiveClassName,
-                      )}
-                      onClick={() => setOpen(false)}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
+                  <MobileNavItem
+                    key={item.label}
+                    item={item}
+                    active={isActive(item.href)}
+                    reducedMotion={reducedMotion}
+                    onSelect={handleMobileSelect}
+                  />
                 ))}
               </ul>
 
               <div className="mt-auto pt-8">
-                <Link
-                  href={letsTalkHref}
-                  className={cn(letsTalkClassName, "inline-flex w-full justify-center px-4 py-2.5")}
-                  aria-label={letsTalkDescription}
-                  aria-current={isActive(letsTalkHref) ? "page" : undefined}
-                  title={`${letsTalkDescription} - ${SITE_NAME}`}
+                <NavCta
+                  active={isActive(letsTalkHref)}
+                  reducedMotion={reducedMotion}
                   onClick={() => setOpen(false)}
-                >
-                  <NavOrb />
-                  <span>Let&apos;s Talk</span>
-                </Link>
+                  className="inline-flex w-full justify-center px-4 py-2.5"
+                />
               </div>
             </nav>
           </div>

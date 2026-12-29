@@ -66,7 +66,7 @@ export function SiteFooter() {
       aria-label="Site footer"
     >
       <div
-        className="pointer-events-none absolute top-0 right-0 left-0 h-px bg-gradient-to-r from-transparent via-violet-500/50 to-transparent"
+        className="pointer-events-none absolute top-0 right-0 left-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"
         aria-hidden="true"
       />
 
@@ -111,7 +111,7 @@ export function SiteFooter() {
                   platformName={link.platformName}
                   className={cn(
                     contentCardClassName,
-                    "rounded-xl border-white/10 !bg-[rgba(8,12,26,0.88)] backdrop-blur-none",
+                    "rounded-xl !bg-[rgba(8,12,26,0.88)] backdrop-blur-none",
                     "hover:!translate-y-0 hover:!scale-100",
                   )}
                 />

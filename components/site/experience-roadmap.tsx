@@ -94,18 +94,18 @@ function milestoneLeftAccent(milestone: CareerMilestone): {
 function roadmapPreviewDotClasses(milestone: CareerMilestone) {
   if (milestone.kind === "client") {
     return {
-      ring: "border-amber-400/55 shadow-[0_0_10px_rgba(251,191,36,0.28)]",
+      ring: "border-white/30 shadow-[0_0_8px_rgba(0,0,0,0.45)]",
       core: "bg-amber-300/90",
     }
   }
   if (milestone.rim === "blue") {
     return {
-      ring: "border-cyan-400/55 shadow-[0_0_10px_rgba(34,211,238,0.28)]",
+      ring: "border-white/30 shadow-[0_0_8px_rgba(0,0,0,0.45)]",
       core: "bg-cyan-300/90",
     }
   }
   return {
-    ring: "border-violet-400/55 shadow-[0_0_10px_rgba(167,139,250,0.28)]",
+    ring: "border-white/30 shadow-[0_0_8px_rgba(0,0,0,0.45)]",
     core: "bg-violet-300/90",
   }
 }
@@ -250,18 +250,18 @@ function RoadmapNode({
 
             <div className="mt-3 flex flex-wrap items-center gap-2">
               {milestone.isCurrent ? (
-                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-solid border-emerald-400/35 bg-emerald-500/12 px-2.5 py-1 text-[0.65rem] font-semibold tracking-wide text-emerald-300 uppercase backdrop-blur-[12px]">
+                <span className="relative isolate inline-flex shrink-0 items-center gap-1.5 rounded-full border-0 glass-rim glass-rim-tag bg-emerald-500/12 px-2.5 py-1 text-[0.65rem] font-semibold tracking-wide text-emerald-300 uppercase backdrop-blur-[12px]">
                   <span className="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)]" />
                   Current
                 </span>
               ) : null}
               {milestone.kind === "client" ? (
-                <span className="inline-flex shrink-0 rounded-full border border-solid border-amber-400/35 bg-amber-500/12 px-2.5 py-1 text-[0.65rem] font-semibold tracking-wide text-amber-200/90 uppercase backdrop-blur-[12px]">
+                <span className="relative isolate inline-flex shrink-0 rounded-full border-0 glass-rim glass-rim-tag bg-amber-500/12 px-2.5 py-1 text-[0.65rem] font-semibold tracking-wide text-amber-200/90 uppercase backdrop-blur-[12px]">
                   Confidential
                 </span>
               ) : null}
               <time
-                className="inline-flex max-w-full items-center rounded-full border border-solid border-white/15 bg-[rgba(8,12,28,0.65)] px-2.5 py-1 text-[0.7rem] leading-snug text-slate-300 backdrop-blur-[12px]"
+                className="relative isolate inline-flex max-w-full items-center rounded-full border-0 glass-rim glass-rim-tag bg-[rgba(8,12,28,0.65)] px-2.5 py-1 text-[0.7rem] leading-snug text-slate-300 backdrop-blur-[12px]"
                 dateTime={milestone.startDate}
               >
                 {milestone.periodLabel}
@@ -371,11 +371,11 @@ export function ExperienceRoadmap({
                 "absolute top-9 z-[2] flex size-10 -translate-x-1/2 items-center justify-center rounded-full border-2 border-solid md:top-10",
                 "left-[calc(0.85rem+1.25rem)] md:left-1/2",
                 isLatest
-                  ? "border-violet-400 bg-violet-500/25 shadow-[0_0_28px_rgba(139,92,246,0.5)]"
+                  ? "border-white/30 bg-[rgba(8,12,26,0.95)] shadow-[0_0_20px_rgba(0,0,0,0.55)]"
                   : milestone.kind === "vision"
-                    ? "border-violet-500/35 bg-[rgba(8,12,26,0.95)]"
+                    ? "border-white/20 bg-[rgba(8,12,26,0.95)]"
                     : milestone.kind === "client"
-                      ? "border-amber-500/40 bg-[rgba(12,10,8,0.95)]"
+                      ? "border-white/25 bg-[rgba(12,10,8,0.95)]"
                       : "border-white/20 bg-[rgba(8,12,26,0.95)]",
               )}
               aria-hidden="true"

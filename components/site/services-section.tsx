@@ -68,7 +68,7 @@ export function ServicesSection({
                   className={cn(
                     navGlassClassName,
                     contentCardClassName,
-                    "h-full rounded-2xl border border-white/10 p-5",
+                    "h-full rounded-2xl p-5",
                   )}
                 >
                   <span className="text-xs font-bold tracking-[0.2em] text-violet-300/80">

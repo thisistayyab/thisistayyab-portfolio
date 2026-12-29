@@ -401,7 +401,7 @@ export default function ProjectsPage() {
                     "Redis",
                   ].map((tech) => (
                     <li key={tech}>
-                      <span className="inline-flex rounded-full border border-cyan-500/30 bg-cyan-500/[0.06] px-2.5 py-1 text-[0.7rem] font-semibold tracking-wide text-cyan-200 uppercase">
+                      <span className="relative isolate inline-flex rounded-full border-0 glass-rim glass-rim-tag bg-cyan-500/[0.06] px-2.5 py-1 text-[0.7rem] font-semibold tracking-wide text-cyan-200 uppercase">
                         {tech}
                       </span>
                     </li>
@@ -413,7 +413,7 @@ export default function ProjectsPage() {
                     Collaborators we&apos;re looking for
                   </h3>
                   <ul className="mt-3 grid grid-cols-1 gap-2.5 text-xs leading-relaxed text-slate-300 sm:grid-cols-3 sm:text-sm">
-                    <li className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
+                    <li className="relative isolate rounded-xl border-0 glass-rim bg-white/[0.02] p-3">
                       <strong className="block font-semibold text-white">
                         Backend &amp; Geospatial Engineer
                       </strong>
@@ -421,13 +421,13 @@ export default function ProjectsPage() {
                         Python 3.12, FastAPI, Async SQLAlchemy, PostGIS &amp; H3 indexing
                       </span>
                     </li>
-                    <li className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
+                    <li className="relative isolate rounded-xl border-0 glass-rim bg-white/[0.02] p-3">
                       <strong className="block font-semibold text-white">Mobile Engineer</strong>
                       <span className="mt-1 block text-slate-400">
                         React Native (Expo), Expo Router, offline SQLite, MapLibre &amp; Urdu RTL UI
                       </span>
                     </li>
-                    <li className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
+                    <li className="relative isolate rounded-xl border-0 glass-rim bg-white/[0.02] p-3">
                       <strong className="block font-semibold text-white">
                         Frontend &amp; Product Collaborator
                       </strong>

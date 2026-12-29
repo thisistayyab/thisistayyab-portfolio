@@ -31,7 +31,7 @@ export function ServiceCard({ service, contactHref = "/contact" }: ServiceCardPr
       id={service.slug}
       className={cn(
         contentCardClassName,
-        "flex h-full scroll-mt-28 flex-col rounded-2xl border border-white/10 p-6 sm:p-7",
+        "flex h-full scroll-mt-28 flex-col rounded-2xl p-6 sm:p-7",
       )}
     >
       <GlassSurface

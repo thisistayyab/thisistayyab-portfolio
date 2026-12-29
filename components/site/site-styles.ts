@@ -4,28 +4,26 @@ export type GlassRim = "default" | "nav" | "violet" | "purple" | "blue" | "pink"
 
 /** Dark glass panel fill + shadow (navbar, stat cards, code card) */
 export const navGlassClassName =
-  "bg-[rgba(8,12,26,0.72)] shadow-[0_10px_36px_rgba(0,0,0,0.45),0_0_32px_rgba(59,130,246,0.12),0_0_48px_rgba(139,92,246,0.08)] backdrop-blur-[24px] backdrop-saturate-[170%]"
+  "bg-[rgba(8,12,26,0.72)] shadow-[0_10px_36px_rgba(0,0,0,0.48)] backdrop-blur-[24px] backdrop-saturate-[170%]"
 
 /** Experience / project cards, no backdrop-blur or hover lift (prevents hover jerk). */
 export const contentCardClassName = cn(
-  "bg-[rgba(8,12,26,0.78)] shadow-[0_8px_32px_rgba(0,0,0,0.18)]",
-  "transition-[border-color,box-shadow] duration-300 ease-out",
-  "hover:border-white/15",
-  "hover:shadow-[0_16px_48px_rgba(0,0,0,0.28),0_0_32px_rgba(59,130,246,0.1)]",
+  "relative isolate border-0 glass-rim",
+  "bg-[rgba(8,12,26,0.78)] shadow-[0_8px_32px_rgba(0,0,0,0.24)]",
+  "transition-[box-shadow] duration-300 ease-out",
+  "hover:shadow-[0_16px_48px_rgba(0,0,0,0.42)]",
 )
 
-/** Floating nav capsule, deep obsidian frosted glass matching neon rim reference */
+/** Floating nav capsule, deep obsidian frosted glass with monochrome specular rim */
 export const navCapsuleClassName = cn(
   "relative isolate rounded-full border-0",
-  "bg-[rgba(4,7,24,0.54)] shadow-[0_14px_40px_rgba(0,0,0,0.68),-10px_0_30px_rgba(124,42,232,0.26),12px_0_36px_rgba(14,142,236,0.3),0_0_22px_rgba(24,166,238,0.14),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-[20px] backdrop-saturate-[185%]",
-  "glass-rim glass-rim-nav",
-  "[&>*]:relative [&>*]:z-[1]",
+  "bg-[rgba(4,7,24,0.54)] shadow-[0_14px_40px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-[20px] backdrop-saturate-[185%]",
 )
 
 export const glassBadgeClassName = cn(
   "relative isolate overflow-hidden rounded-full border-0",
   "py-[0.45rem] pl-3.5 pr-4",
-  "bg-[rgba(6,4,22,0.74)] shadow-[0_8px_28px_rgba(0,0,0,0.48),-4px_0_16px_rgba(104,176,240,0.12),6px_0_22px_rgba(168,66,232,0.22)] backdrop-blur-[18px] backdrop-saturate-[175%]",
+  "bg-[rgba(6,4,22,0.74)] shadow-[0_8px_28px_rgba(0,0,0,0.48)] backdrop-blur-[18px] backdrop-saturate-[175%]",
   "glass-rim glass-rim-badge",
   "[&>*]:relative [&>*]:z-[1]",
 )
@@ -39,6 +37,7 @@ export const statusBadgeClassName = cn(
 
 export const heroCodeCardClassName = cn(
   "relative isolate rounded-[1.15rem] border-0",
+  "bg-[rgba(4,7,18,0.88)] shadow-[0_18px_42px_rgba(0,0,0,0.68)]",
   "backdrop-blur-[18px] backdrop-saturate-[175%]",
   "glass-rim glass-rim-code",
   "[&>*]:relative [&>*]:z-[1]",
@@ -93,11 +92,11 @@ export const ctaPrimaryClassName = cn(
 
 export const ctaSecondaryClassName = cn(
   "cta-secondary-glass relative isolate overflow-hidden inline-flex items-center justify-center gap-2 rounded-full border-0 px-[1.35rem] py-[0.78rem] text-[0.88rem] leading-none font-semibold text-white/95 no-underline",
-  "bg-[rgba(6,7,24,0.3)] backdrop-blur-[18px] backdrop-saturate-[170%]",
-  "shadow-[0_8px_28px_rgba(0,0,0,0.42),0_0_20px_rgba(139,92,246,0.18),inset_0_1px_0.5px_rgba(232,216,255,0.22)]",
-  "transition-[transform,box-shadow,background-color,color] duration-300 ease-out hover:-translate-y-0.5 hover:bg-[rgba(18,12,44,0.44)] hover:text-white",
-  "hover:shadow-[0_12px_34px_rgba(0,0,0,0.5),0_0_30px_rgba(164,104,252,0.34),inset_0_1px_0.5px_rgba(244,232,255,0.34)]",
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#020106]",
+  "bg-[rgba(6,7,24,0.36)] backdrop-blur-[18px] backdrop-saturate-[170%]",
+  "shadow-[0_8px_28px_rgba(0,0,0,0.42)]",
+  "transition-[transform,box-shadow,background-color,color] duration-300 ease-out hover:-translate-y-0.5 hover:bg-[rgba(14,18,34,0.54)] hover:text-white",
+  "hover:shadow-[0_12px_34px_rgba(0,0,0,0.52)]",
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#020106]",
 )
 
 export const navCtaClassName = cn(
@@ -120,7 +119,7 @@ export const statsBarClassName = cn(
 export const statCardClassName = cn(
   navGlassClassName,
   "flex min-h-[5.5rem] w-full flex-row items-center gap-3.5 rounded-[0.875rem] p-[0.95rem_1rem] transition-transform duration-300 ease-out sm:gap-[0.95rem] sm:p-4",
-  "hover:-translate-y-0.5 hover:shadow-[0_12px_36px_rgba(0,0,0,0.4),0_0_28px_rgba(59,130,246,0.16),0_0_44px_rgba(139,92,246,0.12)]",
+  "hover:-translate-y-0.5 hover:shadow-[0_12px_36px_rgba(0,0,0,0.48)]",
   "[&>*]:relative [&>*]:z-[1]",
 )
 
@@ -133,19 +132,17 @@ export const navMobileBrandClassName = cn(
 export const navMobileSheetPanelClassName = cn(
   "relative isolate h-full overflow-y-auto",
   "bg-[linear-gradient(165deg,rgba(8,12,24,0.97)_0%,rgba(59,130,246,0.06)_35%,rgba(88,28,135,0.08)_65%,rgba(2,6,14,0.99)_100%)]",
-  "border-l border-blue-500/20",
-  "shadow-[-12px_0_48px_rgba(0,0,0,0.6),-4px_0_32px_rgba(59,130,246,0.08),inset_1px_0_0_rgba(59,130,246,0.18)]",
+  "border-l border-white/12",
+  "shadow-[-12px_0_48px_rgba(0,0,0,0.6),-4px_0_32px_rgba(59,130,246,0.08)]",
   "backdrop-blur-[26px] backdrop-saturate-[135%]",
   "before:pointer-events-none before:absolute before:top-0 before:bottom-0 before:left-0 before:w-px",
-  "before:bg-gradient-to-b before:from-blue-500/45 before:via-blue-500/25 before:to-violet-500/35",
+  "before:bg-gradient-to-b before:from-white/24 before:via-white/8 before:to-white/16",
 )
 
 export const navMobileLinkClassName = cn(
-  "relative isolate overflow-hidden block rounded-[0.875rem] border px-4 py-3.5 text-[0.95rem] font-medium text-white/90 no-underline transition-colors duration-300",
-  "border-blue-500/20 bg-[rgba(8,12,24,0.8)]",
-  "shadow-[inset_0_1px_0_rgba(59,130,246,0.1),inset_0_-1px_0_rgba(139,92,246,0.08)]",
-  "hover:border-blue-500/35 hover:bg-slate-900/90 hover:text-white",
-  "hover:shadow-[inset_0_0_16px_rgba(59,130,246,0.08),inset_0_1px_0_rgba(59,130,246,0.12)]",
+  "relative isolate overflow-hidden block rounded-[0.875rem] border-0 px-4 py-3.5 text-[0.95rem] font-medium text-white/90 no-underline transition-colors duration-300",
+  "bg-[rgba(8,12,24,0.8)]",
+  "hover:bg-slate-900/90 hover:text-white",
 )
 
 export const navMobileLinkActiveClassName = cn(

@@ -20,7 +20,7 @@ export function BlogCard({ post, priority = false }: BlogCardProps) {
     <article
       className={cn(
         contentCardClassName,
-        "group flex h-full flex-col overflow-hidden rounded-xl border border-white/10",
+        "group flex h-full flex-col overflow-hidden rounded-xl",
       )}
     >
       <Link
@@ -47,7 +47,7 @@ export function BlogCard({ post, priority = false }: BlogCardProps) {
           <ul className="absolute top-3 left-3 z-[2] flex list-none flex-wrap gap-2" aria-label="Tags">
             {post.tags.slice(0, 2).map((tag) => (
               <li key={tag}>
-                <span className="rounded-full border border-blue-400/25 bg-blue-600/75 px-2.5 py-0.5 text-[0.65rem] font-semibold text-white backdrop-blur-md">
+                <span className="relative isolate inline-flex rounded-full border-0 glass-rim glass-rim-tag bg-blue-600/75 px-2.5 py-0.5 text-[0.65rem] font-semibold text-white backdrop-blur-md">
                   {tag}
                 </span>
               </li>

@@ -131,7 +131,7 @@ export function ContactHomePreview() {
               })}
             </ul>
 
-            <div className="rounded-xl border border-white/10 bg-white/[0.02] p-5">
+            <div className="relative isolate rounded-xl border-0 glass-rim bg-white/[0.02] p-5">
               <p className="text-xs font-semibold tracking-wider text-slate-300 uppercase">
                 What to expect when you reach out
               </p>
@@ -153,7 +153,7 @@ export function ContactHomePreview() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:p-7 lg:col-span-7">
+          <div className="relative isolate rounded-2xl border-0 glass-rim bg-white/[0.02] p-5 sm:p-7 lg:col-span-7">
             <ContactForm formId="home-contact-form" />
           </div>
         </div>

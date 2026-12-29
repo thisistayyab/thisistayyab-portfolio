@@ -152,7 +152,7 @@ export default function RelayProjectPage() {
           No accounts, no logins, and zero files stored on servers.
         </p>
 
-        <div className="relative mt-8 aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(135deg,#12141c,#1a1d2b)]">
+        <div className="relative isolate mt-8 aspect-[16/10] overflow-hidden rounded-2xl border-0 glass-rim bg-[linear-gradient(135deg,#12141c,#1a1d2b)]">
           <OptimizedPicture
             src={relayProject.image}
             alt={relayProject.imageAlt}
@@ -221,8 +221,8 @@ export default function RelayProjectPage() {
                 <span
                   className={
                     tag.variant === "feature"
-                      ? "rounded-full border border-cyan-500/35 bg-cyan-500/[0.06] px-3 py-1 text-sm font-medium text-cyan-300/90"
-                      : "rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-sm font-medium text-slate-300"
+                      ? "relative isolate inline-flex rounded-full border-0 glass-rim glass-rim-tag bg-cyan-500/[0.06] px-3 py-1 text-sm font-medium text-cyan-300/90"
+                      : "relative isolate inline-flex rounded-full border-0 glass-rim glass-rim-tag bg-white/[0.04] px-3 py-1 text-sm font-medium text-slate-300"
                   }
                 >
                   {tag.label}
@@ -302,7 +302,7 @@ export default function RelayProjectPage() {
           />
         </div>
 
-        <div className="mt-12 rounded-2xl border border-cyan-500/25 bg-gradient-to-br from-cyan-500/[0.07] via-slate-900/60 to-violet-500/[0.07] p-6">
+        <div className="relative isolate mt-12 rounded-2xl border-0 glass-rim bg-gradient-to-br from-cyan-500/[0.07] via-slate-900/60 to-violet-500/[0.07] p-6">
           <h2 className="text-base font-semibold text-white sm:text-lg">
             Building a real-time WebRTC, Socket.IO, or collaborative web app?
           </h2>

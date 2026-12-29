@@ -184,7 +184,7 @@ export default function SufficeProjectPage() {
           . Zero sign-ups, zero bank logins, zero analytics SDKs, and zero cloud tracking.
         </p>
 
-        <div className="relative mt-8 aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-[#101218]">
+        <div className="relative isolate mt-8 aspect-[16/10] overflow-hidden rounded-2xl border-0 glass-rim bg-[#101218]">
           <OptimizedPicture
             src={sufficeProject.image}
             alt={sufficeProject.imageAlt}
@@ -209,7 +209,7 @@ export default function SufficeProjectPage() {
             {sufficeScreenshots.map((shot) => (
               <figure
                 key={shot.src}
-                className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[rgba(8,12,26,0.78)] p-2"
+                className="relative isolate flex flex-col overflow-hidden rounded-2xl border-0 glass-rim bg-[rgba(8,12,26,0.78)] p-2"
               >
                 <div className="relative aspect-[9/16] w-full overflow-hidden rounded-xl bg-[#0B0C10]">
                   <OptimizedPicture
@@ -308,8 +308,8 @@ export default function SufficeProjectPage() {
                 <span
                   className={
                     tag.variant === "feature"
-                      ? "rounded-full border border-cyan-500/35 bg-cyan-500/[0.06] px-3 py-1 text-sm font-medium text-cyan-300/90"
-                      : "rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-sm font-medium text-slate-300"
+                      ? "relative isolate inline-flex rounded-full border-0 glass-rim glass-rim-tag bg-cyan-500/[0.06] px-3 py-1 text-sm font-medium text-cyan-300/90"
+                      : "relative isolate inline-flex rounded-full border-0 glass-rim glass-rim-tag bg-white/[0.04] px-3 py-1 text-sm font-medium text-slate-300"
                   }
                 >
                   {tag.label}
@@ -339,7 +339,7 @@ export default function SufficeProjectPage() {
 
         {/* Release status & privacy link */}
         <section
-          className="mt-10 rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:p-6"
+          className="relative isolate mt-10 rounded-2xl border-0 glass-rim bg-white/[0.02] p-5 sm:p-6"
           aria-labelledby="suffice-status-heading"
         >
           <h2 id="suffice-status-heading" className="text-base font-semibold text-white">
@@ -411,7 +411,7 @@ export default function SufficeProjectPage() {
           />
         </div>
 
-        <div className="mt-12 rounded-2xl border border-cyan-500/25 bg-gradient-to-br from-cyan-500/[0.07] via-slate-900/60 to-violet-500/[0.07] p-6">
+        <div className="relative isolate mt-12 rounded-2xl border-0 glass-rim bg-gradient-to-br from-cyan-500/[0.07] via-slate-900/60 to-violet-500/[0.07] p-6">
           <h2 className="text-base font-semibold text-white sm:text-lg">
             Need a production React Native, Expo, or offline-first mobile app?
           </h2>

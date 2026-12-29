@@ -79,11 +79,10 @@ export function ProjectCard({ project, onLearnMore, priority }: ProjectCardProps
     <article
       id={project.slug}
       className={cn(
-        "group isolate flex h-full flex-col overflow-hidden rounded-2xl border border-white/10",
-        "bg-[rgba(8,12,26,0.78)] shadow-[0_8px_32px_rgba(0,0,0,0.18)]",
-        "transition-[border-color,box-shadow] duration-300 ease-out",
-        "hover:border-white/20",
-        "hover:shadow-[0_16px_48px_rgba(0,0,0,0.28),0_0_32px_rgba(59,130,246,0.12)]",
+        "group relative isolate flex h-full flex-col overflow-hidden rounded-2xl border-0 glass-rim",
+        "bg-[rgba(8,12,26,0.78)] shadow-[0_8px_32px_rgba(0,0,0,0.24)]",
+        "transition-[box-shadow] duration-300 ease-out",
+        "hover:shadow-[0_16px_48px_rgba(0,0,0,0.42)]",
       )}
       itemScope
       itemType="https://schema.org/SoftwareApplication"
@@ -149,8 +148,8 @@ export function ProjectCard({ project, onLearnMore, priority }: ProjectCardProps
               <span
                 className={
                   tag.variant === "feature"
-                    ? "rounded-full border border-cyan-500/35 bg-cyan-500/[0.06] px-2.5 py-1 text-[0.68rem] font-semibold tracking-[0.08em] text-cyan-300/90 uppercase"
-                    : "rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-1 text-[0.68rem] font-semibold tracking-[0.08em] text-slate-300 uppercase"
+                    ? "relative isolate inline-flex rounded-full border-0 glass-rim glass-rim-tag bg-cyan-500/[0.06] px-2.5 py-1 text-[0.68rem] font-semibold tracking-[0.08em] text-cyan-300/90 uppercase"
+                    : "relative isolate inline-flex rounded-full border-0 glass-rim glass-rim-tag bg-white/[0.04] px-2.5 py-1 text-[0.68rem] font-semibold tracking-[0.08em] text-slate-300 uppercase"
                 }
               >
                 {tag.label}
@@ -217,7 +216,7 @@ export function ProjectCard({ project, onLearnMore, priority }: ProjectCardProps
                 project.ctaDisabledReason ??
                 "Private client deployment under NDA, not publicly accessible."
               }
-              className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-400"
+              className="relative isolate inline-flex items-center rounded-full border-0 glass-rim glass-rim-tag bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-400"
             >
               Private Client App (NDA)
             </span>

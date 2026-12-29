@@ -41,7 +41,7 @@ export function BlogShareButtons({ title, slug }: BlogShareButtonsProps) {
   }
 
   const iconClass =
-    "inline-flex size-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-blue-500/40 hover:bg-blue-500/10 hover:text-white"
+    "relative isolate inline-flex size-10 items-center justify-center rounded-lg border-0 glass-rim glass-rim-tag bg-white/5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
 
   return (
     <div className="flex flex-wrap items-center gap-2" aria-label="Share article">
