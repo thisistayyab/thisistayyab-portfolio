@@ -606,75 +606,80 @@ export default function HomePage() {
         className="relative mx-auto max-w-[1200px] px-5 py-20 sm:px-6 lg:px-4"
         aria-labelledby="home-projects-heading"
       >
-        <FadeIn className="relative z-[2] mx-auto mb-12 max-w-3xl text-center">
-            <p className="mb-4 text-xs font-semibold tracking-[0.2em] text-blue-300/70 uppercase">
-              Projects
-            </p>
+        <div className="relative">
+          <div className="relative z-[1] mx-auto mb-10 max-w-3xl text-center lg:sticky lg:top-[82px] lg:mb-10">
+            <FadeIn>
+              <p className="mb-4 text-xs font-semibold tracking-[0.2em] text-blue-300/70 uppercase lg:mb-2.5">
+                Projects
+              </p>
 
-            <h2
-              id="home-projects-heading"
-              className="mx-auto max-w-4xl text-[clamp(1.85rem,5vw,2.75rem)] leading-[1.15] font-bold tracking-tight text-white"
-            >
-              <span className="block">Production software for</span>
-              <span className="block">
-                <span className="whitespace-nowrap text-glass-gradient">
-                  live operations
+              <h2
+                id="home-projects-heading"
+                className="mx-auto max-w-4xl text-[clamp(1.85rem,5vw,2.75rem)] leading-[1.15] font-bold tracking-tight text-white lg:text-[clamp(1.85rem,4.2vw,2.5rem)] lg:leading-[1.12]"
+              >
+                <span className="block">Production software for</span>
+                <span className="block">
+                  <span className="whitespace-nowrap text-glass-gradient">
+                    live operations
+                  </span>
                 </span>
-              </span>
-            </h2>
+              </h2>
 
-            <div className="mx-auto mt-6 mb-6 h-px w-12 bg-white/15" aria-hidden="true" />
+              <div className="mx-auto mt-6 mb-6 h-px w-12 bg-white/15 lg:my-4" aria-hidden="true" />
 
-            <p className="text-base leading-relaxed text-slate-400 sm:text-[1.05rem] sm:leading-[1.85]">
-              Deployed{" "}
-              <strong className="font-semibold text-slate-200">
-                production web &amp; mobile applications
-              </strong>{" "}
-              including{" "}
-              <Link
-                href="/projects/tillqorin"
-                className="font-semibold text-violet-300 underline decoration-violet-400/35 underline-offset-2 hover:text-violet-200"
-              >
-                Tillqorin POS
-              </Link>
-              ,{" "}
-              <Link
-                href="/projects/suffice"
-                className="font-semibold text-violet-300 underline decoration-violet-400/35 underline-offset-2 hover:text-violet-200"
-              >
-                Suffice
-              </Link>
-              ,{" "}
-              <Link
-                href="/projects/auditbloc"
-                className="font-semibold text-violet-300 underline decoration-violet-400/35 underline-offset-2 hover:text-violet-200"
-              >
-                AuditBloc
-              </Link>
-              ,{" "}
-              <Link
-                href="/projects/taylance-crm"
-                className="font-semibold text-violet-300 underline decoration-violet-400/35 underline-offset-2 hover:text-violet-200"
-              >
-                Taylance CRM
-              </Link>
-              ,{" "}
-              <Link
-                href="/projects/relay"
-                className="font-semibold text-violet-300 underline decoration-violet-400/35 underline-offset-2 hover:text-violet-200"
-              >
-                Relay
-              </Link>
-              , SaaS dashboards, REST APIs, offline SQLite apps, and client work built with React,
-              Next.js, React Native, Node.js, and PostgreSQL.
-            </p>
-        </FadeIn>
+              <p className="text-base leading-relaxed text-slate-400 sm:text-[1.05rem] sm:leading-[1.85] lg:text-[0.96rem] lg:leading-[1.68]">
+                Deployed{" "}
+                <strong className="font-semibold text-slate-200">
+                  production web &amp; mobile applications
+                </strong>{" "}
+                including{" "}
+                <Link
+                  href="/projects/tillqorin"
+                  className="font-semibold text-violet-300 underline decoration-violet-400/35 underline-offset-2 hover:text-violet-200"
+                >
+                  Tillqorin POS
+                </Link>
+                ,{" "}
+                <Link
+                  href="/projects/suffice"
+                  className="font-semibold text-violet-300 underline decoration-violet-400/35 underline-offset-2 hover:text-violet-200"
+                >
+                  Suffice
+                </Link>
+                ,{" "}
+                <Link
+                  href="/projects/auditbloc"
+                  className="font-semibold text-violet-300 underline decoration-violet-400/35 underline-offset-2 hover:text-violet-200"
+                >
+                  AuditBloc
+                </Link>
+                ,{" "}
+                <Link
+                  href="/projects/taylance-crm"
+                  className="font-semibold text-violet-300 underline decoration-violet-400/35 underline-offset-2 hover:text-violet-200"
+                >
+                  Taylance CRM
+                </Link>
+                ,{" "}
+                <Link
+                  href="/projects/relay"
+                  className="font-semibold text-violet-300 underline decoration-violet-400/35 underline-offset-2 hover:text-violet-200"
+                >
+                  Relay
+                </Link>
+                , SaaS dashboards, REST APIs, offline SQLite apps, and client work built with React,
+                Next.js, React Native, Node.js, and PostgreSQL.
+              </p>
+            </FadeIn>
+          </div>
 
-        <div className="relative z-[2]">
-          <ProjectsShowcase
-            projects={homeFeaturedProjects}
-            listLabel="Featured full stack web development projects"
-          />
+          <div className="relative z-[2]">
+            <ProjectsShowcase
+              projects={homeFeaturedProjects}
+              listLabel="Featured full stack web development projects"
+              stackOffset="below-header"
+            />
+          </div>
         </div>
 
         <FadeIn className="relative z-[2] mt-12 flex justify-center">

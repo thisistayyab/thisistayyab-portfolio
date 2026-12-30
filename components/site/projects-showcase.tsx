@@ -19,6 +19,7 @@ import { cn } from "@/lib/utils"
 type ProjectsShowcaseProps = {
   projects: PortfolioProject[]
   listLabel?: string
+  stackOffset?: "default" | "below-header"
 }
 
 type StackedProjectSlotProps = {
@@ -83,15 +84,19 @@ function StackedProjectSlot({
 export function ProjectsShowcase({
   projects,
   listLabel = "Portfolio projects",
+  stackOffset = "default",
 }: ProjectsShowcaseProps) {
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null)
   const [previewProject, setPreviewProject] = useState<PortfolioProject | null>(null)
   const reducedMotion = useReducedMotion()
   const stackRef = useRef<HTMLDivElement>(null)
+  const isBelowHeader = stackOffset === "below-header"
 
   const { scrollYProgress } = useScroll({
     target: stackRef,
-    offset: ["start 104px", "end 600px"],
+    offset: isBelowHeader
+      ? ["start 310px", "end 92%"]
+      : ["start 200px", "end 780px"],
   })
 
   const smoothProgress = useSpring(scrollYProgress, {
@@ -107,10 +112,12 @@ export function ProjectsShowcase({
       <div ref={stackRef} className="relative">
         <ol
           className={cn(
-            "relative flex list-none flex-col gap-10 pb-4 sm:gap-14 lg:gap-20",
-            isCompactStack
-              ? "[--stack-base:82px] [--stack-step:10px] lg:[--stack-base:98px] lg:[--stack-step:14px]"
-              : "[--stack-base:84px] [--stack-step:14px] lg:[--stack-base:104px] lg:[--stack-step:24px]",
+            "relative flex list-none flex-col gap-10 pb-4 sm:gap-14 lg:gap-24",
+            isBelowHeader
+              ? "[--stack-base:86px] [--stack-step:12px] lg:[--stack-base:clamp(292px,34vh,336px)] lg:[--stack-step:14px]"
+              : isCompactStack
+                ? "[--stack-base:84px] [--stack-step:10px] lg:[--stack-base:clamp(140px,22vh,220px)] lg:[--stack-step:12px]"
+                : "[--stack-base:86px] [--stack-step:12px] lg:[--stack-base:clamp(160px,26vh,250px)] lg:[--stack-step:18px]",
           )}
           aria-label={listLabel}
         >
