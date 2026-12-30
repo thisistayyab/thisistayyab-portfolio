@@ -1,10 +1,19 @@
 "use client"
 
-import { LayoutGroup, motion, useReducedMotion } from "framer-motion"
+import {
+  LayoutGroup,
+  motion,
+  type MotionStyle,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion"
 import { Menu } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useCallback, useEffect, useState } from "react"
+import { type CSSProperties, useCallback, useEffect, useState } from "react"
 
 import {
   IOS_ACTIVE_PILL_SPRING,
@@ -14,9 +23,8 @@ import {
   useIosTapPulse,
 } from "@/components/site/ios-glass"
 import { NavOrb } from "@/components/site/nav-orb"
+import { OptimizedPicture } from "@/components/site/optimized-picture"
 import {
-  navCapsuleClassName,
-  navMobileBrandClassName,
   navMobileLinkActiveClassName,
   navMobileLinkClassName,
   navMobileSheetPanelClassName,
@@ -32,11 +40,54 @@ import { isBlogPath } from "@/lib/blog/config"
 import {
   letsTalkDescription,
   letsTalkHref,
+  NAV_AVATAR,
   type NavItem,
   navItems,
   SITE_NAME,
 } from "@/lib/site"
 import { cn } from "@/lib/utils"
+
+function NavAvatarBrand({ size = "md" }: { size?: "sm" | "md" }) {
+  const isSmall = size === "sm"
+  const px = isSmall ? 32 : 36
+
+  return (
+    <span
+      className={cn(
+        "inline-flex shrink-0 items-center",
+        isSmall ? "gap-2.5" : "gap-3",
+      )}
+    >
+      <span
+        className={cn(
+          "relative isolate inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full",
+          "bg-[#0a0f1e] shadow-[0_6px_18px_rgba(0,0,0,0.48)]",
+          "transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/brand:scale-[1.06]",
+          isSmall ? "size-8" : "size-9",
+        )}
+      >
+        <IosGlassRim variant="pill" className="z-[2] opacity-95" />
+        <OptimizedPicture
+          src={NAV_AVATAR}
+          alt="Tayyab Aslam"
+          width={px}
+          height={px}
+          priority
+          pictureClassName="size-full"
+          className="size-full rounded-full object-cover object-center"
+        />
+      </span>
+      <span
+        className={cn(
+          "font-brand leading-none font-bold tracking-[-0.03em] whitespace-nowrap text-white transition-colors duration-200 group-hover/brand:text-slate-100",
+          isSmall ? "text-[0.98rem]" : "text-[1.1rem]",
+        )}
+      >
+        Tayyab
+      </span>
+    </span>
+  )
+}
 
 const navLinks = navItems.filter((item) => item.href !== "/contact")
 const MotionLink = motion.create(Link)
@@ -136,7 +187,7 @@ function DesktopNavItem({
         onPointerDown={triggerPulse}
         onClick={() => onSelect(item.href)}
         className={cn(
-          "relative isolate inline-flex shrink-0 items-center justify-center rounded-full leading-none no-underline transition-all duration-300",
+          "relative isolate inline-flex shrink-0 items-center justify-center rounded-full leading-none whitespace-nowrap no-underline transition-all duration-300",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent",
           active
             ? "px-[1.15rem] py-[0.47rem] text-[0.84rem] font-semibold text-white"
@@ -248,8 +299,29 @@ function MobileNavItem({
 
 export function SiteNav() {
   const [open, setOpen] = useState(false)
+  const [brandHidden, setBrandHidden] = useState(false)
   const reducedMotion = useReducedMotion()
   const { isActive, handleNavSelect } = useActiveNav()
+  const { scrollY } = useScroll()
+
+  const rawProgress = useTransform(scrollY, [0, 280], [0, 1])
+  const smoothProgress = useSpring(rawProgress, {
+    stiffness: 120,
+    damping: 22,
+    mass: 0.4,
+  })
+  const navProgress = reducedMotion ? rawProgress : smoothProgress
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setBrandHidden((prev) => (prev ? latest > 150 : latest > 190))
+  })
+
+  useEffect(() => {
+    const frameId = requestAnimationFrame(() => {
+      setBrandHidden(window.scrollY > 190)
+    })
+    return () => cancelAnimationFrame(frameId)
+  }, [])
 
   const handleMobileSelect = useCallback(
     (href: string) => {
@@ -261,8 +333,15 @@ export function SiteNav() {
 
   return (
     <>
-      <nav
-        className="pointer-events-none fixed top-5 right-0 left-0 z-[1100] flex justify-center px-5 sm:px-6 lg:px-4"
+      <motion.nav
+        className="pointer-events-none fixed right-0 left-0 z-[1100] flex justify-center [--nav-p:0]"
+        style={
+          {
+            "--nav-p": navProgress,
+            top: "calc(var(--nav-p) * 20px)",
+            paddingInline: "calc(var(--nav-p) * 16px)",
+          } as MotionStyle
+        }
         role="navigation"
         aria-label="Main navigation"
         itemScope
@@ -270,23 +349,51 @@ export function SiteNav() {
       >
         <div
           className={cn(
-            navCapsuleClassName,
-            "pointer-events-auto flex w-full max-w-[min(100%,1200px)] min-w-0 items-center px-5 py-2.5 sm:px-4 lg:w-auto lg:justify-center lg:gap-2 lg:py-2.5 lg:pl-[1.375rem] lg:pr-[1.625rem]",
+            "pointer-events-auto relative isolate flex w-full min-w-0 items-center",
+            "bg-[rgba(2,4,14,0.52)] backdrop-blur-[18px] backdrop-saturate-[175%]",
+            "[--pill-w:680px] lg:[--pill-w:836px]",
+            "[--px-start:20px] [--px-end:16px] lg:[--px-start:32px] lg:[--px-end:20px]",
           )}
+          style={
+            {
+              maxWidth:
+                "calc(100% - max(0px, 100% - var(--pill-w)) * var(--nav-p))",
+              borderRadius: "calc(var(--nav-p) * 34px)",
+              paddingTop: "calc(14px - var(--nav-p) * 4px)",
+              paddingBottom: "calc(14px - var(--nav-p) * 4px)",
+              paddingInline:
+                "calc(var(--px-start) + (var(--px-end) - var(--px-start)) * var(--nav-p))",
+            } as CSSProperties
+          }
         >
-          <IosGlassRim variant="capsule" className="z-[1]" />
+          <span
+            aria-hidden="true"
+            style={{ opacity: "calc(1 - var(--nav-p))" } as CSSProperties}
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-white/[0.09]"
+          />
+
+          <span
+            aria-hidden="true"
+            style={{ opacity: "var(--nav-p)" } as CSSProperties}
+            className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[rgba(4,7,24,0.22)] shadow-[0_14px_40px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.08)]"
+          />
+
+          <span
+            aria-hidden="true"
+            style={{ opacity: "var(--nav-p)" } as CSSProperties}
+            className="pointer-events-none absolute inset-0 z-[1] rounded-[inherit]"
+          >
+            <IosGlassRim variant="capsule" />
+          </span>
 
           <div className="relative z-[2] flex w-full items-center justify-between gap-4 px-1 lg:hidden">
             <Link
               href="/"
               onClick={() => handleNavSelect("/")}
-              className={cn(
-                navMobileBrandClassName,
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent",
-              )}
+              className="group/brand inline-flex min-w-0 items-center py-0.5 pr-2 no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
               aria-label={`Go to home page - ${SITE_NAME}`}
             >
-              {SITE_NAME}
+              <NavAvatarBrand size="sm" />
             </Link>
 
             <Button
@@ -301,31 +408,73 @@ export function SiteNav() {
             </Button>
           </div>
 
-          <LayoutGroup id="ios-desktop-nav">
-            <ul
-              className="relative z-[2] hidden list-none items-center gap-2 lg:flex"
-              aria-label="Main navigation menu"
+          <div className="relative z-[2] mx-auto hidden w-full max-w-[1200px] items-center justify-center lg:flex">
+            <div
+              className={cn(
+                "flex shrink-0 items-center overflow-hidden",
+                brandHidden && "pointer-events-none",
+              )}
+              style={
+                {
+                  opacity: "clamp(0, calc(1 - var(--nav-p) * 1.5), 1)",
+                  maxWidth: "calc(168px * (1 - var(--nav-p)))",
+                  minWidth: "calc(136px * (1 - var(--nav-p)))",
+                } as CSSProperties
+              }
             >
-              {navLinks.map((item, index) => (
-                <DesktopNavItem
-                  key={item.label}
-                  item={item}
-                  index={index}
-                  active={isActive(item.href)}
-                  reducedMotion={reducedMotion}
-                  onSelect={handleNavSelect}
-                />
-              ))}
-            </ul>
-          </LayoutGroup>
+              <Link
+                href="/"
+                onClick={() => handleNavSelect("/")}
+                tabIndex={brandHidden ? -1 : undefined}
+                aria-hidden={brandHidden || undefined}
+                aria-label={`Go to home page - ${SITE_NAME}`}
+                className="group/brand inline-flex items-center whitespace-nowrap no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+              >
+                <NavAvatarBrand size="md" />
+              </Link>
+            </div>
 
-          <NavCta
-            active={isActive(letsTalkHref)}
-            reducedMotion={reducedMotion}
-            className="relative z-[2] hidden lg:ml-6 lg:inline-flex lg:px-7"
-          />
+            <span
+              aria-hidden="true"
+              style={{ flexGrow: "calc(1 - var(--nav-p))" } as CSSProperties}
+            />
+
+            <LayoutGroup id="ios-desktop-nav">
+              <ul
+                className="relative z-[2] hidden shrink-0 list-none items-center gap-2 lg:flex"
+                aria-label="Main navigation menu"
+              >
+                {navLinks.map((item, index) => (
+                  <DesktopNavItem
+                    key={item.label}
+                    item={item}
+                    index={index}
+                    active={isActive(item.href)}
+                    reducedMotion={reducedMotion}
+                    onSelect={handleNavSelect}
+                  />
+                ))}
+              </ul>
+            </LayoutGroup>
+
+            <span
+              aria-hidden="true"
+              style={{ flexGrow: "calc(1 - var(--nav-p))" } as CSSProperties}
+            />
+
+            <div
+              className="relative z-[2] hidden shrink-0 lg:inline-flex"
+              style={{ marginLeft: "calc(var(--nav-p) * 20px)" } as CSSProperties}
+            >
+              <NavCta
+                active={isActive(letsTalkHref)}
+                reducedMotion={reducedMotion}
+                className="inline-flex whitespace-nowrap px-6"
+              />
+            </div>
+          </div>
         </div>
-      </nav>
+      </motion.nav>
 
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent

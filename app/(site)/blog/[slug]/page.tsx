@@ -120,7 +120,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                         width={40}
                         height={40}
                         draggable={false}
-                        className="size-10 rounded-full border border-white/15 bg-[#0a0f1e] object-cover object-top select-none [-webkit-user-drag:none]"
+                        className="size-10 rounded-full border border-white/15 bg-[#0a0f1e] object-cover object-center select-none [-webkit-user-drag:none]"
                       />
                     ) : (
                       <span className="flex size-10 items-center justify-center rounded-full border border-white/10 bg-slate-800 text-xs font-bold text-white">

@@ -1,8 +1,8 @@
 import { imageSeoUrl } from "@/lib/image"
 import { personId } from "@/lib/json-ld-ids"
 import {
-  PROFILE_IMAGE,
-  PROFILE_IMAGE_DIMENSIONS,
+  PROFILE_AVATAR,
+  PROFILE_AVATAR_DIMENSIONS,
   profileEmail,
   profileSameAs,
 } from "@/lib/site"
@@ -40,9 +40,9 @@ export function buildPersonJsonLd(siteUrl: string, description: string = DEFAULT
     mainEntityOfPage: `${siteUrl}/about`,
     image: {
       "@type": "ImageObject",
-      url: imageSeoUrl(PROFILE_IMAGE, siteUrl),
-      width: PROFILE_IMAGE_DIMENSIONS.width,
-      height: PROFILE_IMAGE_DIMENSIONS.height,
+      url: imageSeoUrl(PROFILE_AVATAR, siteUrl),
+      width: PROFILE_AVATAR_DIMENSIONS.width,
+      height: PROFILE_AVATAR_DIMENSIONS.height,
       caption: "Tayyab Aslam | Full Stack & Mobile App Developer",
     },
     email: profileEmail,

@@ -11,7 +11,6 @@ import { imageSeoUrl } from "@/lib/image"
 import {
   featuredOgImageUrl,
   PROFILE_AVATAR,
-  PROFILE_IMAGE,
   projectImageUrl,
   SITE_URL,
 } from "@/lib/site"
@@ -29,7 +28,7 @@ const staticRoutes: MetadataRoute.Sitemap = [
     lastModified: SITEMAP_FRESHNESS_DATE,
     changeFrequency: "weekly",
     priority: 1,
-    images: [featuredOgImageUrl(), imageSeoUrl(PROFILE_IMAGE, SITE_URL)],
+    images: [featuredOgImageUrl(), imageSeoUrl(PROFILE_AVATAR, SITE_URL)],
   },
   {
     url: `${SITE_URL}/about`,

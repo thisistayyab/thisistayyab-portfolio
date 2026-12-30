@@ -16,6 +16,7 @@ export const PROFILE_IMAGE_DIMENSIONS = { width: 1080, height: 1414 } as const
 /** Top 1:1 profile pic & blog author avatar (AVIF + WebP under /public/images/avatar.*). */
 export const PROFILE_AVATAR = "/images/avatar.avif" as const
 export const PROFILE_AVATAR_DIMENSIONS = { width: 800, height: 800 } as const
+export const NAV_AVATAR = "/images/avatar-sm.avif" as const
 
 /** Full hero banner for link previews (Open Graph / Twitter), 1200x630 JPG. */
 export const FEATURED_OG_IMAGE = "/images/og.jpg" as const
