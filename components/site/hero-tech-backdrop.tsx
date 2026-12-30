@@ -40,6 +40,11 @@ const SHIMMER_TILES: readonly {
   { col: 5, row: 1, bg: "rgba(167,139,250,0.06)", border: "rgba(167,139,250,0.14)", delay: 4.1, duration: 7.0, idleOpacity: 0.28 },
   { col: 6, row: 3, bg: "rgba(255,255,255,0.04)", border: "rgba(255,255,255,0.1)", delay: 1.7, duration: 6.6, idleOpacity: 0.22 },
   { col: 8, row: 2, bg: "rgba(56,214,255,0.055)", border: "rgba(56,214,255,0.14)", delay: 5.1, duration: 7.6, idleOpacity: 0.3 },
+  { col: -8, row: 4, bg: "rgba(56,214,255,0.045)", border: "rgba(56,214,255,0.11)", delay: 2.4, duration: 7.4, idleOpacity: 0.22 },
+  { col: -3, row: 5, bg: "rgba(167,139,250,0.045)", border: "rgba(167,139,250,0.11)", delay: 0.6, duration: 8.2, idleOpacity: 0.2 },
+  { col: 2, row: 4, bg: "rgba(255,255,255,0.035)", border: "rgba(255,255,255,0.09)", delay: 3.9, duration: 7.0, idleOpacity: 0.18 },
+  { col: 7, row: 6, bg: "rgba(56,214,255,0.038)", border: "rgba(56,214,255,0.1)", delay: 1.5, duration: 8.6, idleOpacity: 0.16 },
+  { col: -6, row: 7, bg: "rgba(167,139,250,0.032)", border: "rgba(167,139,250,0.085)", delay: 4.6, duration: 8.0, idleOpacity: 0.15 },
 ]
 
 const SEAM_TRACES = [
@@ -64,6 +69,13 @@ const SEAM_TRACES = [
     gradient:
       "linear-gradient(90deg, transparent 0%, rgba(167,139,250,0.34) 36%, rgba(255,255,255,0.58) 52%, rgba(56,214,255,0.36) 68%, transparent 100%)",
   },
+  {
+    top: 336,
+    duration: 13.5,
+    delay: 4.4,
+    gradient:
+      "linear-gradient(90deg, transparent 0%, rgba(56,214,255,0.24) 36%, rgba(255,255,255,0.42) 52%, rgba(167,139,250,0.24) 68%, transparent 100%)",
+  },
 ] as const
 
 const BASE_GRID_STYLE: CSSProperties = {
@@ -87,9 +99,9 @@ const SPECULAR_GRID_STYLE: CSSProperties = {
 
 const TOP_MASK_STYLE: CSSProperties = {
   WebkitMaskImage:
-    "radial-gradient(ellipse 84% 90% at 50% 0%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 56%, transparent 92%)",
+    "linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.72) 38%, rgba(0,0,0,0.34) 62%, rgba(0,0,0,0.08) 80%, transparent 94%)",
   maskImage:
-    "radial-gradient(ellipse 84% 90% at 50% 0%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 56%, transparent 92%)",
+    "linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.72) 38%, rgba(0,0,0,0.34) 62%, rgba(0,0,0,0.08) 80%, transparent 94%)",
 }
 
 export function HeroTopAtmosphere() {
@@ -151,7 +163,7 @@ export function HeroTopAtmosphere() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-[340px] overflow-hidden select-none sm:h-[390px] lg:h-[430px]"
+      className="pointer-events-none absolute inset-0 z-[1] overflow-hidden select-none"
       style={{ "--spot-x": "50%", "--spot-y": "35%", "--spot-o": "0" } as CSSProperties}
     >
       {/* 1. Overhead studio volumetric spotlight wash */}
@@ -170,7 +182,7 @@ export function HeroTopAtmosphere() {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="pointer-events-none absolute -top-24 left-1/2 h-[340px] w-[min(150vw,1560px)] -translate-x-1/2 rounded-full blur-3xl will-change-transform"
+        className="pointer-events-none absolute -top-24 left-1/2 h-[460px] w-[min(150vw,1560px)] -translate-x-1/2 rounded-full blur-3xl will-change-transform"
         style={{
           background:
             "radial-gradient(ellipse 46% 62% at 34% 48%, rgba(139,92,246,0.16) 0%, transparent 72%), radial-gradient(ellipse 44% 60% at 66% 46%, rgba(14,165,233,0.14) 0%, transparent 72%)",
@@ -234,12 +246,12 @@ export function HeroTopAtmosphere() {
       </div>
 
       {/* 3. Interactive cursor-reactive specular grid reveal */}
-      <div
-        className="pointer-events-none absolute inset-0 transition-opacity duration-500"
-        style={SPECULAR_GRID_STYLE}
-      />
-
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#020106] to-transparent" />
+      <div className="pointer-events-none absolute inset-0" style={TOP_MASK_STYLE}>
+        <div
+          className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+          style={SPECULAR_GRID_STYLE}
+        />
+      </div>
     </div>
   )
 }

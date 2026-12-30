@@ -284,7 +284,7 @@ export function TechSphereGraph({
 
       const cx = w * 0.5
       const cy = h * 0.48
-      const radius = Math.min(w, h) * 0.34
+      const radius = Math.min(w, h) * (w < 640 ? 0.37 : 0.35)
       const activeCat = activeCategoryRef.current
       const highlightName = highlightedSkillRef.current
       const q = quatRef.current
@@ -532,89 +532,90 @@ export function TechSphereGraph({
     : undefined
 
   return (
-    <div
-      ref={containerRef}
-      draggable={false}
-      onDragStart={(event) => event.preventDefault()}
-      onPointerEnter={(event) => {
-        if (event.pointerType !== "touch") {
-          isGraphHoveredRef.current = true
-        }
-      }}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={endDrag}
-      onPointerCancel={endDrag}
-      onPointerLeave={() => {
-        isGraphHoveredRef.current = false
-        endDrag()
-        wakeLoopRef.current()
-      }}
-      className={cn(
-        "relative isolate h-[240px] w-full select-none overflow-hidden rounded-xl sm:h-[280px] lg:h-[340px]",
-        "touch-pan-y",
-        isDraggingState ? "cursor-grabbing" : "cursor-grab",
-        className,
-      )}
-      aria-label="Interactive 3D constellation graph of core technologies"
-    >
+    <div className={cn("flex w-full flex-col items-center", className)}>
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 48%, rgba(99, 102, 241, 0.14) 0%, rgba(14, 165, 233, 0.06) 42%, transparent 72%)",
+        ref={containerRef}
+        draggable={false}
+        onDragStart={(event) => event.preventDefault()}
+        onPointerEnter={(event) => {
+          if (event.pointerType !== "touch") {
+            isGraphHoveredRef.current = true
+          }
         }}
-      />
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onPointerLeave={() => {
+          isGraphHoveredRef.current = false
+          endDrag()
+          wakeLoopRef.current()
+        }}
+        className={cn(
+          "relative isolate h-[300px] w-full select-none overflow-hidden rounded-xl sm:h-[320px] lg:h-[340px]",
+          "touch-pan-y",
+          isDraggingState ? "cursor-grabbing" : "cursor-grab",
+        )}
+        aria-label="Interactive 3D constellation graph of core technologies"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(circle at 50% 48%, rgba(99, 102, 241, 0.14) 0%, rgba(14, 165, 233, 0.06) 42%, transparent 72%)",
+          }}
+        />
 
-      <canvas
-        ref={canvasRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full"
-      />
+        <canvas
+          ref={canvasRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+        />
 
-      {GRAPH_NODES.map((node, index) => {
-        const isHighlighted = highlightedSkill === node.name
+        {GRAPH_NODES.map((node, index) => {
+          const isHighlighted = highlightedSkill === node.name
 
-        return (
-          <button
-            key={node.name}
-            ref={(el) => {
-              nodeRefs.current[index] = el
-            }}
-            type="button"
-            draggable={false}
-            onDragStart={(event) => event.preventDefault()}
-            aria-label={`${node.name} - ${node.categoryLabel}`}
-            title={node.name}
-            onPointerEnter={() => onHoverSkill(node.name)}
-            onPointerLeave={() => onHoverSkill(null)}
-            onFocus={() => onHoverSkill(node.name)}
-            onBlur={() => onHoverSkill(null)}
-            onClick={(event) => {
-              if (dragMovedRef.current) {
-                event.preventDefault()
-                return
-              }
-              onSelectCategory(node.categoryId)
-              onHoverSkill(node.name)
-            }}
-            style={INITIAL_NODE_STYLES[index]}
-            className={cn(
-              "absolute flex size-9 cursor-pointer items-center justify-center rounded-full border-0 p-0 will-change-transform sm:size-10",
-              "glass-rim glass-rim-tag bg-[rgba(8,12,28,0.88)] shadow-[0_6px_18px_rgba(0,0,0,0.48)]",
-              "transition-[box-shadow,background-color] duration-200",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-1 focus-visible:ring-offset-[#020106]",
-              isHighlighted &&
-                "bg-[rgba(18,28,60,0.96)] shadow-[0_0_20px_rgba(56,214,255,0.45),0_8px_24px_rgba(0,0,0,0.6)]",
-            )}
-          >
-            <TechIcon item={node} size={18} />
-          </button>
-        )
-      })}
+          return (
+            <button
+              key={node.name}
+              ref={(el) => {
+                nodeRefs.current[index] = el
+              }}
+              type="button"
+              draggable={false}
+              onDragStart={(event) => event.preventDefault()}
+              aria-label={`${node.name} - ${node.categoryLabel}`}
+              title={node.name}
+              onPointerEnter={() => onHoverSkill(node.name)}
+              onPointerLeave={() => onHoverSkill(null)}
+              onFocus={() => onHoverSkill(node.name)}
+              onBlur={() => onHoverSkill(null)}
+              onClick={(event) => {
+                if (dragMovedRef.current) {
+                  event.preventDefault()
+                  return
+                }
+                onSelectCategory(node.categoryId)
+                onHoverSkill(node.name)
+              }}
+              style={INITIAL_NODE_STYLES[index]}
+              className={cn(
+                "absolute flex size-9 cursor-pointer items-center justify-center rounded-full border-0 p-0 will-change-transform sm:size-10",
+                "glass-rim glass-rim-tag bg-[rgba(8,12,28,0.88)] shadow-[0_6px_18px_rgba(0,0,0,0.48)]",
+                "transition-[box-shadow,background-color] duration-200",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-1 focus-visible:ring-offset-[#020106]",
+                isHighlighted &&
+                  "bg-[rgba(18,28,60,0.96)] shadow-[0_0_20px_rgba(56,214,255,0.45),0_8px_24px_rgba(0,0,0,0.6)]",
+              )}
+            >
+              <TechIcon item={node} size={18} />
+            </button>
+          )
+        })}
+      </div>
 
-      <div className="pointer-events-none absolute right-2 bottom-2 left-2 z-[95] flex justify-center">
+      <div className="pointer-events-none mt-3 flex justify-center">
         <span className="relative isolate inline-flex items-center gap-1.5 rounded-full border-0 glass-rim glass-rim-tag bg-[rgba(5,8,22,0.82)] px-3 py-1 text-[0.68rem] font-medium text-slate-300 backdrop-blur-[12px]">
           {activeNode ? (
             <>
