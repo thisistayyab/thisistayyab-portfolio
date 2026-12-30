@@ -606,8 +606,7 @@ export default function HomePage() {
         className="relative mx-auto max-w-[1200px] px-5 py-20 sm:px-6 lg:px-4"
         aria-labelledby="home-projects-heading"
       >
-        <FadeIn className="relative z-[2]">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+        <FadeIn className="relative z-[2] mx-auto mb-12 max-w-3xl text-center">
             <p className="mb-4 text-xs font-semibold tracking-[0.2em] text-blue-300/70 uppercase">
               Projects
             </p>
@@ -669,14 +668,16 @@ export default function HomePage() {
               , SaaS dashboards, REST APIs, offline SQLite apps, and client work built with React,
               Next.js, React Native, Node.js, and PostgreSQL.
             </p>
-          </div>
+        </FadeIn>
 
+        <div className="relative z-[2]">
           <ProjectsShowcase
             projects={homeFeaturedProjects}
             listLabel="Featured full stack web development projects"
           />
+        </div>
 
-          <div className="mt-10 flex justify-center">
+        <FadeIn className="relative z-[2] mt-12 flex justify-center">
             <CtaLink
               href="/projects"
               title="View Tayyab's complete web development project portfolio"
@@ -684,7 +685,6 @@ export default function HomePage() {
               View all projects
               <ArrowRight className="size-[1.05rem]" aria-hidden="true" />
             </CtaLink>
-          </div>
         </FadeIn>
       </section>
 

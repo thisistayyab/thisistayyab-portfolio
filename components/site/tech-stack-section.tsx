@@ -182,7 +182,6 @@ export function TechStackSection({ className }: TechStackSectionProps) {
                 <span>
                   {techStackFlat.length} technologies across {techStackCategories.length} domains
                 </span>
-                <span>Drag 3D graph or select a category</span>
               </div>
             </div>
           </div>

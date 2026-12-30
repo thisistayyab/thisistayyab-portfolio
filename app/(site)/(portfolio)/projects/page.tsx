@@ -339,7 +339,7 @@ export default function ProjectsPage() {
           </div>
         </header>
 
-        <MotionSection
+        <section
           className="mx-auto max-w-[1200px] px-5 pb-16 sm:px-6 lg:px-4"
           aria-labelledby="projects-grid-heading"
         >
@@ -350,7 +350,7 @@ export default function ProjectsPage() {
             projects={portfolioProjects}
             listLabel="Full stack web and mobile development portfolio projects"
           />
-        </MotionSection>
+        </section>
 
         <MotionSection
           className="mx-auto max-w-[1200px] px-5 pb-16 sm:px-6 lg:px-4"
