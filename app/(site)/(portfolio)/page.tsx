@@ -2,15 +2,10 @@ import {
   ArrowRight,
   Briefcase,
   CirclePlay,
-  Code2,
   Database,
-  Globe,
   Link2,
-  Rocket,
   Smartphone,
-  Star,
   Trophy,
-  type LucideIcon,
 } from "lucide-react"
 import type { Metadata } from "next"
 import Link from "next/link"
@@ -18,8 +13,13 @@ import type { ComponentType } from "react"
 import { SiNextdotjs, SiNodedotjs, SiReact } from "react-icons/si"
 import { CtaLink } from "@/components/site/cta-link"
 import { DownloadCvButton } from "@/components/site/download-cv-button"
+import { HeroStatsBar, type HeroStatItem } from "@/components/site/hero-stats-bar"
 import { OptimizedPicture } from "@/components/site/optimized-picture"
 import { HeaderGraphBackground } from "@/components/site/header-graph-background"
+import {
+  HeroPortraitOrbitGraph,
+  HeroTopAtmosphere,
+} from "@/components/site/hero-tech-backdrop"
 import { JsonLd } from "@/components/site/json-ld"
 import type { PortfolioProject } from "@/components/site/project-card"
 import {
@@ -42,13 +42,10 @@ import { portfolioServices } from "@/app/(site)/(portfolio)/services/page"
 import { clientTestimonials } from "@/lib/data/testimonials"
 import {
   glassBadgeClassName,
-  type GlassRim,
   heroCodeCardClassName,
   heroTagClassName,
   heroTagRimToneClassNames,
   type HeroTagRimTone,
-  statIconClassName,
-  statsBarClassName,
   statusBadgeClassName,
 } from "@/components/site/site-styles"
 import { buildPageMetadata } from "@/lib/site-metadata"
@@ -195,16 +192,11 @@ const homeFaq = [
   },
 ] as const
 
-const heroStats: {
-  icon: LucideIcon
-  value: string
-  label: string
-  tone: GlassRim
-}[] = [
-  { icon: Star, value: "3+", label: "Years Experience", tone: "violet" },
-  { icon: Rocket, value: "15+", label: "Projects Completed", tone: "purple" },
-  { icon: Code2, value: "1150+", label: "Problems Solved", tone: "blue" },
-  { icon: Globe, value: "5+", label: "Live Products", tone: "purple" },
+const heroStats: readonly HeroStatItem[] = [
+  { icon: "star", target: 3, suffix: "+", label: "Years Experience", tone: "violet" },
+  { icon: "rocket", target: 15, suffix: "+", label: "Projects Completed", tone: "purple" },
+  { icon: "code", target: 1150, suffix: "+", label: "Problems Solved", tone: "blue" },
+  { icon: "globe", target: 5, suffix: "+", label: "Live Products", tone: "purple" },
 ]
 
 export default function HomePage() {
@@ -306,9 +298,10 @@ export default function HomePage() {
         className="relative isolate bg-transparent pt-[88px]"
       >
         <HeaderGraphBackground />
+        <HeroTopAtmosphere />
 
         <div
-          className="relative z-[1] mx-auto flex min-h-[calc(100dvh-108px)] w-full min-w-0 max-w-[1200px] flex-col gap-8 px-4 pb-10 sm:px-6 lg:px-8"
+          className="relative z-[2] mx-auto flex min-h-[calc(100dvh-108px)] w-full min-w-0 max-w-[1200px] flex-col gap-8 px-4 pb-10 sm:px-6 lg:px-8"
           id="home"
         >
           <div className="grid min-w-0 flex-1 grid-cols-1 items-center gap-10 pt-6 max-lg:justify-items-stretch lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:gap-4 lg:pt-8">
@@ -359,57 +352,57 @@ export default function HomePage() {
                   className="mb-6 w-full max-w-[620px] text-[0.92rem] leading-[1.75] text-slate-300/82 max-lg:mx-auto [&_strong]:font-semibold [&_strong]:text-white"
                   itemProp="description"
                 >
-                With <strong>3+ years shipping code that handles real traffic</strong>,
-                I turn product ideas into live web and mobile apps using React, Next.js, React
-                Native (Expo), Node.js, and PostgreSQL/SQLite. My engineering decisions are backed
-                by <strong>1,150+ LeetCode problems solved</strong>, whether you need a SaaS
-                platform, mobile app, or backend API.
-              </p>
+                  With <strong>3+ years shipping code that handles real traffic</strong>,
+                  I turn product ideas into live web and mobile apps using React, Next.js, React
+                  Native (Expo), Node.js, and PostgreSQL/SQLite. My engineering decisions are backed
+                  by <strong>1,150+ LeetCode problems solved</strong>, whether you need a SaaS
+                  platform, mobile app, or backend API.
+                </p>
               </HeroItem>
 
               <HeroItem>
                 <div className="flex w-full min-w-0 max-w-full flex-col gap-8">
                   <StaggerContainer
-                  className="flex w-full min-w-0 flex-wrap justify-center gap-2 p-0 lg:justify-start"
-                  aria-label="Core skills and services"
-                >
-                  {heroTags.map(({ label, icon: Icon, iconClassName, rimTone }) => (
-                    <StaggerItem key={label}>
-                      <span className={cn(heroTagClassName, heroTagRimToneClassNames[rimTone])}>
-                        <Icon className={iconClassName} aria-hidden={true} />
-                        <span>{label}</span>
-                      </span>
-                    </StaggerItem>
-                  ))}
-                </StaggerContainer>
-
-                <div className="flex w-full min-w-0 flex-wrap items-center justify-center gap-3 lg:justify-start">
-                  <CtaLink
-                    href="/contact"
-                    title="Start a project or request a free technical scope with Tayyab"
+                    className="flex w-full min-w-0 flex-wrap justify-center gap-2 p-0 lg:justify-start"
+                    aria-label="Core skills and services"
                   >
-                    Start a Project
-                    <ArrowRight className="size-[1.05rem]" aria-hidden="true" />
-                  </CtaLink>
-                  <CtaLink
-                    href="/projects"
-                    variant="secondary"
-                    title="View Tayyab's live production web development projects"
-                  >
-                    <CirclePlay
-                      className="size-[1.05rem] shrink-0 text-violet-200/95"
-                      strokeWidth={1.85}
-                      aria-hidden="true"
-                    />
-                    Explore Live Work
-                  </CtaLink>
-                  <DownloadCvButton />
-                </div>
+                    {heroTags.map(({ label, icon: Icon, iconClassName, rimTone }) => (
+                      <StaggerItem key={label}>
+                        <span className={cn(heroTagClassName, heroTagRimToneClassNames[rimTone])}>
+                          <Icon className={iconClassName} aria-hidden={true} />
+                          <span>{label}</span>
+                        </span>
+                      </StaggerItem>
+                    ))}
+                  </StaggerContainer>
 
-                <p className="text-xs leading-relaxed text-slate-400/90 max-lg:text-center">
-                  <span className="font-medium text-emerald-300">✓ Available for freelance &amp; contract</span>{" "}
-                  · Replies within a few hours · Remote worldwide
-                </p>
+                  <div className="flex w-full min-w-0 flex-wrap items-center justify-center gap-3 lg:justify-start">
+                    <CtaLink
+                      href="/contact"
+                      title="Start a project or request a free technical scope with Tayyab"
+                    >
+                      Start a Project
+                      <ArrowRight className="size-[1.05rem]" aria-hidden="true" />
+                    </CtaLink>
+                    <CtaLink
+                      href="/projects"
+                      variant="secondary"
+                      title="View Tayyab's live production web development projects"
+                    >
+                      <CirclePlay
+                        className="size-[1.05rem] shrink-0 text-violet-200/95"
+                        strokeWidth={1.85}
+                        aria-hidden="true"
+                      />
+                      Explore Live Work
+                    </CtaLink>
+                    <DownloadCvButton />
+                  </div>
+
+                  <p className="text-xs leading-relaxed text-slate-400/90 max-lg:text-center">
+                    <span className="font-medium text-emerald-300">✓ Available for freelance &amp; contract</span>{" "}
+                    · Replies within a few hours · Remote worldwide
+                  </p>
                 </div>
               </HeroItem>
             </HeroStagger>
@@ -417,17 +410,20 @@ export default function HomePage() {
             <div className="relative mx-auto flex min-h-[380px] w-full min-w-0 max-w-full items-end justify-center overflow-x-clip sm:max-w-[620px] lg:mx-0 lg:min-h-[560px] lg:max-w-none lg:justify-end lg:overflow-visible">
               <HeroImageReveal className="relative mx-auto w-full min-w-0 max-w-[min(100%,580px)] min-h-[clamp(400px,78vw,580px)] sm:max-w-[620px] sm:min-h-[clamp(440px,62vw,580px)] lg:ml-auto lg:mr-[-0.5rem] lg:w-[min(100%,640px)] lg:min-h-[480px]">
                 <ParallaxScroll offset={30}>
-                  <OptimizedPicture
-                    src={PROFILE_IMAGE}
-                    alt="Professional portrait of Tayyab, full stack developer"
-                    title="Tayyab | Full Stack Developer"
-                    width={540}
-                    height={707}
-                    priority
-                    pictureClassName="relative z-[2] mx-auto w-[min(100%,460px)] sm:w-[min(100%,500px)] lg:-ml-4 lg:mr-auto lg:w-[min(100%,540px)]"
-                    className="mx-auto block w-full object-contain object-bottom drop-shadow-[0_24px_48px_rgba(0,0,0,0.45)] [mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)]"
-                    itemProp="image"
-                  />
+                  <div className="relative mx-auto w-[min(100%,460px)] sm:w-[min(100%,500px)] lg:-ml-4 lg:mr-auto lg:w-[min(100%,540px)]">
+                    <HeroPortraitOrbitGraph />
+                    <OptimizedPicture
+                      src={PROFILE_IMAGE}
+                      alt="Professional portrait of Tayyab, full stack developer"
+                      title="Tayyab | Full Stack Developer"
+                      width={540}
+                      height={707}
+                      priority
+                      pictureClassName="relative z-[2] w-full"
+                      className="mx-auto block w-full object-contain object-bottom drop-shadow-[0_24px_48px_rgba(0,0,0,0.45)] [mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)]"
+                      itemProp="image"
+                    />
+                  </div>
                 </ParallaxScroll>
 
                 <div
@@ -491,41 +487,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-auto pt-2">
-            <div className={statsBarClassName}>
-              <StaggerContainer
-                className="grid grid-cols-2 lg:grid-cols-4"
-                aria-label="Professional highlights"
-              >
-                {heroStats.map(({ icon: Icon, value, label, tone }, index) => (
-                  <StaggerItem
-                    key={label}
-                    className={cn(
-                      "relative flex items-center justify-start gap-3.5 px-4 py-4 sm:px-6 lg:justify-center lg:px-5 lg:py-5",
-                      index < 2 && "max-lg:border-b max-lg:border-white/[0.07]",
-                      index % 2 === 0 && "max-lg:border-r max-lg:border-white/[0.07]",
-                    )}
-                  >
-                    <span className={statIconClassName(tone)} aria-hidden="true">
-                      <Icon className="relative z-[1] size-5 sm:size-[1.35rem]" strokeWidth={1.9} />
-                    </span>
-                    <div className="flex min-w-0 flex-col gap-[0.2rem]">
-                      <p className="m-0 text-[clamp(1.35rem,3.2vw,1.65rem)] leading-[1.05] font-bold text-white">
-                        {value}
-                      </p>
-                      <p className="m-0 text-[clamp(0.72rem,2vw,0.82rem)] leading-[1.35] text-slate-300/85">
-                        {label}
-                      </p>
-                    </div>
-                    {index < heroStats.length - 1 ? (
-                      <span
-                        className="pointer-events-none absolute top-1/2 right-0 hidden h-10 w-px -translate-y-1/2 bg-gradient-to-b from-transparent via-white/20 to-transparent lg:block"
-                        aria-hidden="true"
-                      />
-                    ) : null}
-                  </StaggerItem>
-                ))}
-              </StaggerContainer>
-            </div>
+            <HeroStatsBar stats={heroStats} />
           </div>
         </div>
       </header>
@@ -683,13 +645,13 @@ export default function HomePage() {
         </div>
 
         <FadeIn className="relative z-[2] mt-12 flex justify-center">
-            <CtaLink
-              href="/projects"
-              title="View Tayyab's complete web development project portfolio"
-            >
-              View all projects
-              <ArrowRight className="size-[1.05rem]" aria-hidden="true" />
-            </CtaLink>
+          <CtaLink
+            href="/projects"
+            title="View Tayyab's complete web development project portfolio"
+          >
+            View all projects
+            <ArrowRight className="size-[1.05rem]" aria-hidden="true" />
+          </CtaLink>
         </FadeIn>
       </section>
 

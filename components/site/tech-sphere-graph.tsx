@@ -1,6 +1,7 @@
 "use client"
 
 import {
+  type CSSProperties,
   type PointerEvent as ReactPointerEvent,
   useEffect,
   useRef,
@@ -107,60 +108,97 @@ const SPHERE_EDGES: readonly GraphEdge[] = (() => {
 
 const INITIAL_ROT_X = 0.28
 const INITIAL_ROT_Y = 0.45
-const BASE_VEL_Y = 0.0042
-const BASE_VEL_X = 0.001
+const BASE_VEL_Y = 0.25
+const BASE_VEL_X = 0.055
+const MAX_FLICK_VEL = 3.2
 const PERSP_DIST = 2.6
 
-function rotatePointInPlace(p: Point3D, angleY: number, angleX: number) {
+type Quat = { w: number; x: number; y: number; z: number }
+type ProjectedPoint = { x: number; y: number; z: number; scale: number }
+
+function quatFromAxisAngle(ax: number, ay: number, az: number, angle: number): Quat {
+  const half = angle * 0.5
+  const s = Math.sin(half)
+  return { w: Math.cos(half), x: ax * s, y: ay * s, z: az * s }
+}
+
+function quatMultiply(a: Quat, b: Quat): Quat {
+  return {
+    w: a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z,
+    x: a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
+    y: a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x,
+    z: a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w,
+  }
+}
+
+function quatNormalize(q: Quat): Quat {
+  const len = Math.sqrt(q.w * q.w + q.x * q.x + q.y * q.y + q.z * q.z) || 1
+  return { w: q.w / len, x: q.x / len, y: q.y / len, z: q.z / len }
+}
+
+function applyWorldRotation(q: Quat, angleY: number, angleX: number): Quat {
+  if (angleY === 0 && angleX === 0) return q
+  let next = q
   if (angleY !== 0) {
-    const cosY = Math.cos(angleY)
-    const sinY = Math.sin(angleY)
-    const x1 = p.x * cosY + p.z * sinY
-    const z1 = -p.x * sinY + p.z * cosY
-    p.x = x1
-    p.z = z1
+    // +angleY around world +Y moves front (+z) toward right (+x)
+    next = quatMultiply(quatFromAxisAngle(0, 1, 0, angleY), next)
   }
   if (angleX !== 0) {
-    const cosX = Math.cos(angleX)
-    const sinX = Math.sin(angleX)
-    const y2 = p.y * cosX + p.z * sinX
-    const z2 = -p.y * sinX + p.z * cosX
-    p.y = y2
-    p.z = z2
+    // -angleX around world +X moves front (+z) toward down (+y)
+    next = quatMultiply(quatFromAxisAngle(1, 0, 0, -angleX), next)
   }
+  return quatNormalize(next)
 }
 
-function rotatePoints(points: Point3D[], angleY: number, angleX: number) {
-  if (angleY === 0 && angleX === 0) return
-  const cosY = Math.cos(angleY)
-  const sinY = Math.sin(angleY)
-  const cosX = Math.cos(angleX)
-  const sinX = Math.sin(angleX)
+function rotatePointByQuat(src: Point3D, q: Quat, out: ProjectedPoint) {
+  const ix = q.w * src.x + q.y * src.z - q.z * src.y
+  const iy = q.w * src.y + q.z * src.x - q.x * src.z
+  const iz = q.w * src.z + q.x * src.y - q.y * src.x
+  const iw = -q.x * src.x - q.y * src.y - q.z * src.z
 
-  for (let i = 0; i < points.length; i++) {
-    const p = points[i]
-    const x1 = p.x * cosY + p.z * sinY
-    const z1 = -p.x * sinY + p.z * cosY
-    const y2 = p.y * cosX + z1 * sinX
-    const z2 = -p.y * sinX + z1 * cosX
-    p.x = x1
-    p.y = y2
-    p.z = z2
-  }
+  const rx = ix * q.w + iw * -q.x + iy * -q.z - iz * -q.y
+  const ry = iy * q.w + iw * -q.y + iz * -q.x - ix * -q.z
+  const rz = iz * q.w + iw * -q.z + ix * -q.y - iy * -q.x
+
+  const scale = PERSP_DIST / (PERSP_DIST - rz * 0.65)
+  out.x = rx * scale
+  out.y = ry * scale
+  out.z = rz
+  out.scale = scale
 }
 
-function projectPoint(p: Point3D) {
-  const scale = PERSP_DIST / (PERSP_DIST - p.z * 0.65)
-  return { x: p.x * scale, y: p.y * scale, z: p.z, scale }
+function clampVelocity(v: number) {
+  if (v > MAX_FLICK_VEL) return MAX_FLICK_VEL
+  if (v < -MAX_FLICK_VEL) return -MAX_FLICK_VEL
+  return v
 }
 
-const INITIAL_ROTATED_POINTS: readonly Point3D[] = SPHERE_POINTS.map((src) => {
-  const p = { x: src.x, y: src.y, z: src.z }
-  rotatePointInPlace(p, INITIAL_ROT_Y, INITIAL_ROT_X)
-  return p
+const INITIAL_QUAT: Quat = applyWorldRotation(
+  { w: 1, x: 0, y: 0, z: 0 },
+  INITIAL_ROT_Y,
+  INITIAL_ROT_X,
+)
+
+const INITIAL_PROJECTED: readonly ProjectedPoint[] = SPHERE_POINTS.map((src) => {
+  const out: ProjectedPoint = { x: 0, y: 0, z: 0, scale: 1 }
+  rotatePointByQuat(src, INITIAL_QUAT, out)
+  return out
 })
 
-const INITIAL_PROJECTED = INITIAL_ROTATED_POINTS.map((p) => projectPoint(p))
+const INITIAL_NODE_STYLES: readonly CSSProperties[] = INITIAL_PROJECTED.map((p) => {
+  const leftPct = 50 + p.x * 34
+  const topPct = 48 + p.y * 34
+  const depthT = Math.min(1, Math.max(0, (p.z + 1) * 0.5))
+  const initScale = 0.72 + depthT * 0.34
+  const initOpacity = 0.32 + depthT * 0.45
+  return {
+    left: `${leftPct.toFixed(2)}%`,
+    top: `${topPct.toFixed(2)}%`,
+    transform: `translate(-50%, -50%) scale(${initScale.toFixed(3)})`,
+    opacity: Number(initOpacity.toFixed(3)),
+    zIndex: Math.round((p.z + 1.5) * 20),
+  }
+})
 
 type TechSphereGraphProps = {
   activeCategoryId: string
@@ -187,22 +225,24 @@ export function TechSphereGraph({
   const isDraggingRef = useRef(false)
   const dragMovedRef = useRef(false)
   const dragStartRef = useRef({ x: 0, y: 0 })
-  const pointsRef = useRef<Point3D[] | null>(null)
+  const dragLastTimeRef = useRef(0)
+  const quatRef = useRef<Quat>(INITIAL_QUAT)
   const velRef = useRef({ x: BASE_VEL_X, y: BASE_VEL_Y })
   const sizeRef = useRef({ w: 0, h: 0 })
   const drawFrameRef = useRef<() => void>(() => {})
+  const scheduleSingleDrawRef = useRef<() => void>(() => {})
   const wakeLoopRef = useRef<() => void>(() => {})
 
   const [isDraggingState, setIsDraggingState] = useState(false)
 
   useEffect(() => {
     activeCategoryRef.current = activeCategoryId
-    drawFrameRef.current()
+    scheduleSingleDrawRef.current()
   }, [activeCategoryId])
 
   useEffect(() => {
     highlightedSkillRef.current = highlightedSkill
-    drawFrameRef.current()
+    scheduleSingleDrawRef.current()
   }, [highlightedSkill])
 
   useEffect(() => {
@@ -214,8 +254,18 @@ export function TechSphereGraph({
     if (!ctx) return
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const projected: ProjectedPoint[] = SPHERE_POINTS.map(() => ({
+      x: 0,
+      y: 0,
+      z: 0,
+      scale: 1,
+    }))
+
     let inView = true
+    let tabVisible = document.visibilityState === "visible"
     let rafId: number | null = null
+    let singleDrawRafId: number | null = null
+    let lastTime = performance.now()
 
     const syncSize = () => {
       const rect = container.getBoundingClientRect()
@@ -228,26 +278,20 @@ export function TechSphereGraph({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
 
-    if (!pointsRef.current) {
-      pointsRef.current = INITIAL_ROTATED_POINTS.map((p) => ({
-        x: p.x,
-        y: p.y,
-        z: p.z,
-      }))
-    }
-
     const drawFrame = () => {
       const { w, h } = sizeRef.current
-      const points = pointsRef.current
-      if (w <= 1 || h <= 1 || !points) return
+      if (w <= 1 || h <= 1) return
 
       const cx = w * 0.5
       const cy = h * 0.48
       const radius = Math.min(w, h) * 0.34
       const activeCat = activeCategoryRef.current
       const highlightName = highlightedSkillRef.current
+      const q = quatRef.current
 
-      const projected = points.map((p) => projectPoint(p))
+      for (let i = 0; i < SPHERE_POINTS.length; i++) {
+        rotatePointByQuat(SPHERE_POINTS[i], q, projected[i])
+      }
 
       ctx.clearRect(0, 0, w, h)
 
@@ -327,13 +371,23 @@ export function TechSphereGraph({
 
         el.style.left = "50%"
         el.style.top = "48%"
-        el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) translate(-50%, -50%) scale(${finalScale.toFixed(3)})`
+        el.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) translate(-50%, -50%) scale(${finalScale.toFixed(3)})`
         el.style.opacity = opacity.toFixed(3)
         el.style.zIndex = String(isHighlighted ? 90 : Math.round((p.z + 1.5) * 20))
       }
     }
 
     drawFrameRef.current = drawFrame
+
+    const scheduleSingleDraw = () => {
+      if (singleDrawRafId !== null) return
+      singleDrawRafId = window.requestAnimationFrame(() => {
+        singleDrawRafId = null
+        drawFrame()
+      })
+    }
+
+    scheduleSingleDrawRef.current = scheduleSingleDraw
 
     const stopLoop = () => {
       if (rafId !== null) {
@@ -342,37 +396,43 @@ export function TechSphereGraph({
       }
     }
 
-    const tick = () => {
+    const tick = (now: number) => {
       rafId = null
-      const points = pointsRef.current
-      if (isDraggingRef.current || !points) {
+      if (isDraggingRef.current || !inView || !tabVisible || reducedMotion) {
         return
       }
 
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000))
+      lastTime = now
+
       if (isGraphHoveredRef.current) {
-        velRef.current.y *= 0.88
-        velRef.current.x *= 0.88
-        if (Math.abs(velRef.current.y) < 0.00015) velRef.current.y = 0
-        if (Math.abs(velRef.current.x) < 0.00015) velRef.current.x = 0
+        const brake = Math.exp(-8.5 * dt)
+        velRef.current.y *= brake
+        velRef.current.x *= brake
+        if (Math.abs(velRef.current.y) < 0.008) velRef.current.y = 0
+        if (Math.abs(velRef.current.x) < 0.008) velRef.current.x = 0
         if (velRef.current.y === 0 && velRef.current.x === 0) {
           return
         }
-        rotatePoints(points, velRef.current.y, velRef.current.x)
-        drawFrame()
       } else {
-        velRef.current.y += (BASE_VEL_Y - velRef.current.y) * 0.04
-        velRef.current.x += (BASE_VEL_X - velRef.current.x) * 0.04
-        rotatePoints(points, velRef.current.y, velRef.current.x)
-        drawFrame()
+        const blend = 1 - Math.exp(-2.8 * dt)
+        velRef.current.y += (BASE_VEL_Y - velRef.current.y) * blend
+        velRef.current.x += (BASE_VEL_X - velRef.current.x) * blend
       }
 
-      if (inView && !reducedMotion) {
-        rafId = window.requestAnimationFrame(tick)
-      }
+      quatRef.current = applyWorldRotation(
+        quatRef.current,
+        velRef.current.y * dt,
+        velRef.current.x * dt,
+      )
+      drawFrame()
+
+      rafId = window.requestAnimationFrame(tick)
     }
 
     const startLoop = () => {
-      if (!reducedMotion && inView && rafId === null) {
+      if (!reducedMotion && inView && tabVisible && rafId === null) {
+        lastTime = performance.now()
         rafId = window.requestAnimationFrame(tick)
       }
     }
@@ -394,7 +454,7 @@ export function TechSphereGraph({
         const entry = entries[0]
         if (!entry) return
         inView = entry.isIntersecting
-        if (inView) {
+        if (inView && tabVisible) {
           startLoop()
         } else {
           stopLoop()
@@ -404,11 +464,27 @@ export function TechSphereGraph({
     )
     intersectionObserver.observe(container)
 
+    const handleVisibilityChange = () => {
+      tabVisible = document.visibilityState === "visible"
+      if (tabVisible && inView) {
+        startLoop()
+      } else {
+        stopLoop()
+      }
+    }
+    document.addEventListener("visibilitychange", handleVisibilityChange)
+
     return () => {
       stopLoop()
+      if (singleDrawRafId !== null) {
+        window.cancelAnimationFrame(singleDrawRafId)
+        singleDrawRafId = null
+      }
       resizeObserver.disconnect()
       intersectionObserver.disconnect()
+      document.removeEventListener("visibilitychange", handleVisibilityChange)
       drawFrameRef.current = () => {}
+      scheduleSingleDrawRef.current = () => {}
       wakeLoopRef.current = () => {}
     }
   }, [])
@@ -418,21 +494,30 @@ export function TechSphereGraph({
     isDraggingRef.current = true
     dragMovedRef.current = false
     dragStartRef.current = { x: event.clientX, y: event.clientY }
+    dragLastTimeRef.current = performance.now()
     setIsDraggingState(true)
   }
 
   const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (!isDraggingRef.current || !pointsRef.current) return
+    if (!isDraggingRef.current) return
+    const now = performance.now()
     const dx = event.clientX - dragStartRef.current.x
     const dy = event.clientY - dragStartRef.current.y
+    const dtSec = Math.max(0.008, (now - dragLastTimeRef.current) / 1000)
+
     if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
       dragMovedRef.current = true
     }
+
     dragStartRef.current = { x: event.clientX, y: event.clientY }
-    rotatePoints(pointsRef.current, dx * 0.0085, dy * 0.0085)
-    velRef.current.y = dx * 0.0042
-    velRef.current.x = dy * 0.0042
-    drawFrameRef.current()
+    dragLastTimeRef.current = now
+
+    const dAngleY = dx * 0.0085
+    const dAngleX = dy * 0.0085
+    quatRef.current = applyWorldRotation(quatRef.current, dAngleY, dAngleX)
+    velRef.current.y = clampVelocity(dAngleY / dtSec)
+    velRef.current.x = clampVelocity(dAngleX / dtSec)
+    scheduleSingleDrawRef.current()
   }
 
   const endDrag = () => {
@@ -489,14 +574,7 @@ export function TechSphereGraph({
       />
 
       {GRAPH_NODES.map((node, index) => {
-        const p = INITIAL_PROJECTED[index]
-        const isActiveCat = node.categoryId === activeCategoryId
         const isHighlighted = highlightedSkill === node.name
-        const leftPct = 50 + p.x * 34
-        const topPct = 48 + p.y * 34
-        const depthT = Math.min(1, Math.max(0, (p.z + 1) * 0.5))
-        const initScale = (0.72 + depthT * 0.34) * (isActiveCat ? 1.04 : 0.94)
-        const initOpacity = isActiveCat ? 0.58 + depthT * 0.42 : 0.22 + depthT * 0.34
 
         return (
           <button
@@ -521,13 +599,7 @@ export function TechSphereGraph({
               onSelectCategory(node.categoryId)
               onHoverSkill(node.name)
             }}
-            style={{
-              left: `${leftPct.toFixed(2)}%`,
-              top: `${topPct.toFixed(2)}%`,
-              transform: `translate(-50%, -50%) scale(${initScale.toFixed(3)})`,
-              opacity: Number(initOpacity.toFixed(3)),
-              zIndex: Math.round((p.z + 1.5) * 20),
-            }}
+            style={INITIAL_NODE_STYLES[index]}
             className={cn(
               "absolute flex size-9 cursor-pointer items-center justify-center rounded-full border-0 p-0 will-change-transform sm:size-10",
               "glass-rim glass-rim-tag bg-[rgba(8,12,28,0.88)] shadow-[0_6px_18px_rgba(0,0,0,0.48)]",
