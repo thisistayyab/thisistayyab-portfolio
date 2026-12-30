@@ -40,6 +40,7 @@ export function OptimizedPicture({
     <picture
       className={cn(
         fill ? "absolute inset-0 block h-full w-full" : "block",
+        "select-none",
         pictureClassName,
       )}
     >
@@ -50,11 +51,13 @@ export function OptimizedPicture({
         alt={alt}
         title={title}
         {...(fill ? {} : { width, height })}
+        draggable={false}
         loading={priority ? "eager" : "lazy"}
         decoding={priority ? "sync" : "async"}
         fetchPriority={priority ? "high" : undefined}
         className={cn(
           fill && "h-full w-full min-h-full min-w-full object-cover object-center",
+          "select-none [-webkit-user-drag:none]",
           className,
         )}
         itemProp={itemProp}

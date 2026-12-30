@@ -4,7 +4,6 @@ import {
   Brain,
   Code2,
   Database,
-  Download,
   Globe,
   Layers,
   MapPin,
@@ -21,6 +20,7 @@ import { RiGithubFill, RiLinkedinFill, RiMailLine } from "react-icons/ri"
 import { SiLeetcode } from "react-icons/si"
 
 import { CtaLink } from "@/components/site/cta-link"
+import { DownloadCvButton } from "@/components/site/download-cv-button"
 import { OptimizedPicture } from "@/components/site/optimized-picture"
 import { GlassSurface, type GlassRim } from "@/components/site/glass-surface"
 import { HeaderGraphBackground } from "@/components/site/header-graph-background"
@@ -760,14 +760,7 @@ export default function AboutPage() {
               className="mt-8 flex flex-wrap items-center justify-center gap-3"
               aria-label="About page actions"
             >
-              <CtaLink
-                href="/Tayyab-CV.pdf"
-                download
-                title="Download Tayyab's Full Stack Developer CV"
-              >
-                Download CV
-                <Download className="size-[1.05rem]" aria-hidden="true" />
-              </CtaLink>
+              <DownloadCvButton variant="primary" />
               <CtaLink
                 href="/projects"
                 variant="secondary"

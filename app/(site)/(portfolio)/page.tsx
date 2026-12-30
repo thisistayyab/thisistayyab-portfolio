@@ -4,7 +4,6 @@ import {
   CirclePlay,
   Code2,
   Database,
-  Download,
   Globe,
   Link2,
   Rocket,
@@ -18,6 +17,7 @@ import Link from "next/link"
 import type { ComponentType } from "react"
 import { SiNextdotjs, SiNodedotjs, SiReact } from "react-icons/si"
 import { CtaLink } from "@/components/site/cta-link"
+import { DownloadCvButton } from "@/components/site/download-cv-button"
 import { OptimizedPicture } from "@/components/site/optimized-picture"
 import { HeaderGraphBackground } from "@/components/site/header-graph-background"
 import { JsonLd } from "@/components/site/json-ld"
@@ -73,6 +73,7 @@ import { FadeIn } from "@/components/motion/fade-in"
 import { StaggerContainer, StaggerItem } from "@/components/motion/stagger-reveal"
 import { ParallaxScroll } from "@/components/motion/parallax-scroll"
 import { HeroStagger, HeroItem, HeroImageReveal, WordPullUp } from "@/components/motion/hero-reveal"
+import { HeroGreetingBadge } from "@/components/motion/waving-hand"
 
 export const dynamic = "force-static"
 
@@ -317,22 +318,12 @@ export default function HomePage() {
               </p>
 
               <HeroItem>
-                <div
+                <HeroGreetingBadge
                   className={cn(
                     glassBadgeClassName,
                     "mb-7 inline-flex w-fit max-w-full items-center gap-2.5 max-lg:mx-auto",
                   )}
-                >
-                <span
-                  className="inline-flex drop-shadow-[0_0_10px_rgba(255,212,92,0.65)]"
-                  aria-hidden="true"
-                >
-                  👋
-                </span>
-                <span className="text-[0.88rem] font-medium text-white/95">
-                  Hi, I&apos;m Tayyab
-                </span>
-                </div>
+                />
               </HeroItem>
 
               <HeroItem>
@@ -412,15 +403,7 @@ export default function HomePage() {
                     />
                     Explore Live Work
                   </CtaLink>
-                  <Link
-                    href="/Tayyab-CV.pdf"
-                    download
-                    title="Download Tayyab's Full Stack Developer CV"
-                    className="inline-flex items-center gap-1.5 px-2 py-2 text-xs font-medium whitespace-nowrap text-white/90 underline-offset-4 transition-colors hover:text-white hover:underline sm:text-sm"
-                  >
-                    <Download className="size-4 text-white/90" aria-hidden="true" />
-                    Download CV
-                  </Link>
+                  <DownloadCvButton />
                 </div>
 
                 <p className="text-xs leading-relaxed text-slate-400/90 max-lg:text-center">
