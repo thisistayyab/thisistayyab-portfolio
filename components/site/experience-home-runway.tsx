@@ -436,7 +436,7 @@ export function ExperienceHomeRunway({ milestones }: ExperienceHomeRunwayProps) 
     <section
       ref={sectionRef}
       id="experience"
-      className="relative mx-auto max-w-[1200px] scroll-mt-24 px-5 py-20 sm:px-6 lg:px-4"
+      className="relative mx-auto w-full max-w-[1200px] scroll-mt-24 px-5 py-20 sm:px-6 lg:px-4"
       aria-labelledby="home-experience-heading"
     >
       <div
@@ -509,8 +509,8 @@ export function ExperienceHomeRunway({ milestones }: ExperienceHomeRunwayProps) 
           className="space-y-8"
         >
           {/* Horizontal Progress Runway */}
-          <div data-runway-enter className="overflow-x-auto pb-2">
-            <div className="relative mx-auto min-w-[520px] max-w-[1000px] px-2 pt-3">
+          <div data-runway-enter className="w-full pb-1">
+            <div className="relative mx-auto w-full max-w-[1000px] px-1 pt-3 sm:px-2">
               <div className="relative h-10">
                 <div
                   ref={trackRef}
@@ -556,10 +556,10 @@ export function ExperienceHomeRunway({ milestones }: ExperienceHomeRunwayProps) 
                 >
                   <div
                     ref={orbRef}
-                    className="flex size-7 items-center justify-center rounded-full border-2 border-solid bg-[#070b1a] shadow-[0_0_20px_rgba(56,214,255,0.68)] will-change-transform"
+                    className="flex size-6 items-center justify-center rounded-full border-2 border-solid bg-[#070b1a] shadow-[0_0_20px_rgba(56,214,255,0.68)] will-change-transform sm:size-7"
                     style={{ borderColor: accent.strong }}
                   >
-                    <span className="size-2 rounded-full bg-[#38D6FF]" />
+                    <span className="size-1.5 rounded-full bg-[#38D6FF] sm:size-2" />
                   </div>
                 </div>
 
@@ -612,7 +612,7 @@ export function ExperienceHomeRunway({ milestones }: ExperienceHomeRunwayProps) 
               {/* Year & short milestone labels under each node */}
               <div
                 style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}
-                className="mt-2 grid gap-2 text-center"
+                className="mt-2 grid gap-1 text-center sm:gap-2"
               >
                 {milestones.map((milestone, index) => {
                   const isActive = index === activeIndex
@@ -621,11 +621,11 @@ export function ExperienceHomeRunway({ milestones }: ExperienceHomeRunwayProps) 
                       key={milestone.id}
                       type="button"
                       onClick={() => seekMilestone(index)}
-                      className="cursor-pointer rounded-lg px-1 py-1 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                      className="min-w-0 cursor-pointer rounded-lg px-0.5 py-1 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 sm:px-1"
                     >
                       <span
                         className={cn(
-                          "block font-mono text-xs font-semibold tabular-nums transition-colors",
+                          "block font-mono text-[11px] font-semibold tabular-nums transition-colors sm:text-xs",
                           isActive ? "text-white" : "text-slate-400/65 hover:text-slate-200",
                         )}
                       >
@@ -633,7 +633,7 @@ export function ExperienceHomeRunway({ milestones }: ExperienceHomeRunwayProps) 
                       </span>
                       <span
                         className={cn(
-                          "block truncate text-xs transition-colors",
+                          "block truncate text-[11px] transition-colors sm:text-xs",
                           isActive ? "text-slate-200" : "text-slate-500",
                         )}
                       >
@@ -688,136 +688,138 @@ export function ExperienceHomeRunway({ milestones }: ExperienceHomeRunwayProps) 
                 }}
               />
 
-              <div className="relative z-[3] flex gap-3.5 sm:gap-5">
-                <span
-                  className={cn(statIconClassName(active.rim), "mt-0.5 size-11 shrink-0 rounded-xl sm:size-12")}
-                  aria-hidden="true"
-                >
-                  <ActiveIcon className="size-5" strokeWidth={2} />
-                </span>
+              <div className="relative z-[3] flex flex-col gap-5">
+                <div className="flex gap-3 sm:gap-4">
+                  <span
+                    className={cn(statIconClassName(active.rim), "mt-0.5 size-11 shrink-0 rounded-xl sm:size-12")}
+                    aria-hidden="true"
+                  >
+                    <ActiveIcon className="size-5" strokeWidth={2} />
+                  </span>
 
-                <div className="min-w-0 flex-1 space-y-5">
-                  <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div className="min-w-0 space-y-1">
-                      <p className="text-[0.65rem] font-semibold tracking-[0.16em] text-slate-400 uppercase">
-                        {active.phase}
-                      </p>
-                      <h3
-                        className="min-h-[1.25em] text-xl font-semibold tracking-tight text-white sm:text-2xl lg:text-[1.75rem]"
-                        style={{ perspective: 700, contain: "layout style" }}
-                      >
-                        <span className="sr-only">{active.roleTitle}</span>
-                        <span ref={roleCharsRef} key={active.id} aria-hidden="true">
-                          {roleWords.map((word, wordIdx) => (
-                            <span key={wordIdx} className="inline">
-                              <span className="inline-block whitespace-nowrap">
-                                {word.chars.map((c) => (
-                                  <span
-                                    key={c.idx}
-                                    data-rchar=""
-                                    data-ridx={c.idx}
-                                    className="inline-block"
-                                    style={{ transformOrigin: "bottom center" }}
-                                  >
-                                    {c.ch}
-                                  </span>
-                                ))}
-                              </span>
-                              {word.spaceAfter ? " " : null}
-                            </span>
-                          ))}
-                        </span>
-                      </h3>
-                      <div className="pt-0.5">
-                        <p className="text-sm text-slate-300">
-                          {active.organizationUrl ? (
-                            <Link
-                              href={active.organizationUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex max-w-full items-center gap-1 break-words hover:text-white"
-                            >
-                              <span>{active.organization}</span>
-                              <ExternalLink className="size-3.5 shrink-0 opacity-70" aria-hidden="true" />
-                            </Link>
-                          ) : (
-                            <span>{active.organization}</span>
-                          )}
+                  <div className="min-w-0 flex-1 space-y-3">
+                    <div className="flex flex-wrap items-start justify-between gap-2 sm:gap-4">
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <p className="text-[0.65rem] font-semibold tracking-[0.16em] text-slate-400 uppercase">
+                          {active.phase}
                         </p>
-                        {active.viaPlatform ? (
-                          <p className="mt-0.5 text-xs text-amber-200/75">
-                            Contract delivered via {active.viaPlatform}
+                        <h3
+                          className="min-h-[1.25em] text-xl font-semibold tracking-tight text-white sm:text-2xl lg:text-[1.75rem]"
+                          style={{ perspective: 700, contain: "layout style" }}
+                        >
+                          <span className="sr-only">{active.roleTitle}</span>
+                          <span ref={roleCharsRef} key={active.id} aria-hidden="true">
+                            {roleWords.map((word, wordIdx) => (
+                              <span key={wordIdx} className="inline">
+                                <span className="inline-block whitespace-nowrap">
+                                  {word.chars.map((c) => (
+                                    <span
+                                      key={c.idx}
+                                      data-rchar=""
+                                      data-ridx={c.idx}
+                                      className="inline-block"
+                                      style={{ transformOrigin: "bottom center" }}
+                                    >
+                                      {c.ch}
+                                    </span>
+                                  ))}
+                                </span>
+                                {word.spaceAfter ? " " : null}
+                              </span>
+                            ))}
+                          </span>
+                        </h3>
+                        <div className="pt-0.5">
+                          <p className="text-sm text-slate-300">
+                            {active.organizationUrl ? (
+                              <Link
+                                href={active.organizationUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex max-w-full items-center gap-1 break-words hover:text-white"
+                              >
+                                <span>{active.organization}</span>
+                                <ExternalLink className="size-3.5 shrink-0 opacity-70" aria-hidden="true" />
+                              </Link>
+                            ) : (
+                              <span>{active.organization}</span>
+                            )}
                           </p>
-                        ) : null}
+                          {active.viaPlatform ? (
+                            <p className="mt-0.5 text-xs text-amber-200/75">
+                              Contract delivered via {active.viaPlatform}
+                            </p>
+                          ) : null}
+                        </div>
                       </div>
+
+                      <span className="hidden font-mono text-2xl font-bold tracking-tight text-white/25 tabular-nums sm:inline sm:text-3xl">
+                        {active.roadmapYear}
+                      </span>
                     </div>
 
-                    <span className="font-mono text-2xl font-bold tracking-tight text-white/25 tabular-nums sm:text-3xl">
-                      {active.roadmapYear}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {active.isCurrent ? (
+                        <span className="relative isolate inline-flex shrink-0 items-center gap-1.5 rounded-full border-0 glass-rim glass-rim-tag bg-emerald-500/12 px-2.5 py-1 text-[0.65rem] font-semibold tracking-wide text-emerald-300 uppercase">
+                          <span className="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)]" />
+                          Current
+                        </span>
+                      ) : null}
+                      {active.kind === "client" ? (
+                        <span className="relative isolate inline-flex shrink-0 rounded-full border-0 glass-rim glass-rim-tag bg-amber-500/12 px-2.5 py-1 text-[0.65rem] font-semibold tracking-wide text-amber-200/90 uppercase">
+                          Confidential
+                        </span>
+                      ) : null}
+                      <time
+                        className="relative isolate inline-flex max-w-full items-center rounded-full border-0 glass-rim glass-rim-tag bg-[rgba(8,12,28,0.72)] px-2.5 py-1 text-[0.7rem] leading-snug text-slate-300"
+                        dateTime={active.startDate}
+                      >
+                        {active.periodLabel}
+                      </time>
+                    </div>
                   </div>
+                </div>
 
-                  <div className="flex flex-wrap items-center gap-2">
-                    {active.isCurrent ? (
-                      <span className="relative isolate inline-flex shrink-0 items-center gap-1.5 rounded-full border-0 glass-rim glass-rim-tag bg-emerald-500/12 px-2.5 py-1 text-[0.65rem] font-semibold tracking-wide text-emerald-300 uppercase">
-                        <span className="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)]" />
-                        Current
-                      </span>
-                    ) : null}
-                    {active.kind === "client" ? (
-                      <span className="relative isolate inline-flex shrink-0 rounded-full border-0 glass-rim glass-rim-tag bg-amber-500/12 px-2.5 py-1 text-[0.65rem] font-semibold tracking-wide text-amber-200/90 uppercase">
-                        Confidential
-                      </span>
-                    ) : null}
-                    <time
-                      className="relative isolate inline-flex max-w-full items-center rounded-full border-0 glass-rim glass-rim-tag bg-[rgba(8,12,28,0.72)] px-2.5 py-1 text-[0.7rem] leading-snug text-slate-300"
-                      dateTime={active.startDate}
-                    >
-                      {active.periodLabel}
-                    </time>
-                  </div>
+                <div ref={cardBodyRef} key={active.id} className="min-h-[148px] space-y-5">
+                  <p className="max-w-2xl text-sm leading-[1.8] text-slate-300 sm:text-[0.96rem]">
+                    {active.summary}
+                  </p>
 
-                  <div ref={cardBodyRef} key={active.id} className="min-h-[148px] space-y-5">
-                    <p className="max-w-2xl text-sm leading-[1.8] text-slate-300 sm:text-[0.96rem]">
-                      {active.summary}
-                    </p>
-
-                    {active.outcomes && active.outcomes.length > 0 ? (
-                      <ul className="space-y-2">
-                        {active.outcomes.map((item) => (
-                          <li
-                            key={item}
-                            className="flex gap-2.5 text-sm leading-relaxed text-slate-400"
-                          >
-                            <span
-                              aria-hidden="true"
-                              className="mt-2 size-1.5 shrink-0 rounded-full"
-                              style={{ backgroundColor: accent.strong }}
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-
-                    <ul
-                      className="flex flex-wrap gap-2 pt-1"
-                      aria-label={`Skills at ${active.organization}`}
-                    >
-                      {active.skills.map((skill, skillIndex) => (
-                        <li key={skill} data-rpill="">
+                  {active.outcomes && active.outcomes.length > 0 ? (
+                    <ul className="space-y-2">
+                      {active.outcomes.map((item) => (
+                        <li
+                          key={item}
+                          className="flex gap-2.5 text-sm leading-relaxed text-slate-400"
+                        >
                           <span
-                            className={cn(
-                              experienceSkillPillClassName(skillIndex),
-                              "backdrop-blur-none",
-                            )}
-                          >
-                            <span>{skill}</span>
-                          </span>
+                            aria-hidden="true"
+                            className="mt-2 size-1.5 shrink-0 rounded-full"
+                            style={{ backgroundColor: accent.strong }}
+                          />
+                          <span>{item}</span>
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  ) : null}
+
+                  <ul
+                    className="flex flex-wrap gap-2 pt-1"
+                    aria-label={`Skills at ${active.organization}`}
+                  >
+                    {active.skills.map((skill, skillIndex) => (
+                      <li key={skill} data-rpill="">
+                        <span
+                          className={cn(
+                            experienceSkillPillClassName(skillIndex),
+                            "backdrop-blur-none",
+                          )}
+                        >
+                          <span>{skill}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             </article>

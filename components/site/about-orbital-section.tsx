@@ -495,7 +495,7 @@ export function AboutOrbitalSection() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative mx-auto max-w-[1200px] scroll-mt-28 px-5 py-20 sm:px-6 sm:py-24 lg:scroll-mt-32 lg:px-4"
+      className="relative mx-auto w-full max-w-[1200px] scroll-mt-28 px-5 py-20 sm:px-6 sm:py-24 lg:scroll-mt-32 lg:px-4"
       aria-labelledby="home-about-heading"
     >
       <div

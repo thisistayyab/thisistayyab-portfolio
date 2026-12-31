@@ -305,7 +305,7 @@ export default function ExperiencePage() {
         </header>
 
         <section
-          className="relative mx-auto max-w-[1200px] px-5 pb-12 sm:px-6 lg:px-4"
+          className="relative mx-auto w-full max-w-[1200px] px-5 pb-12 sm:px-6 lg:px-4"
           aria-labelledby="roadmap-heading"
         >
           <div className={cn(experienceCardClassName("blue"), "mb-12 p-6 sm:p-8")}>
