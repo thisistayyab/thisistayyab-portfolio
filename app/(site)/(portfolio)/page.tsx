@@ -11,6 +11,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import type { ComponentType } from "react"
 import { SiNextdotjs, SiNodedotjs, SiReact } from "react-icons/si"
+import { AboutOrbitalSection } from "@/components/site/about-orbital-section"
 import { CtaLink } from "@/components/site/cta-link"
 import { DownloadCvButton } from "@/components/site/download-cv-button"
 import { HeroStatsBar, type HeroStatItem } from "@/components/site/hero-stats-bar"
@@ -492,72 +493,7 @@ export default function HomePage() {
         </div>
       </header>
 
-      <section
-        className="relative mx-auto max-w-[1200px] px-5 py-20 sm:px-6 lg:px-4"
-        aria-labelledby="home-about-heading"
-      >
-        <FadeIn className="relative z-[2] mx-auto max-w-3xl text-center">
-          <p className="mb-4 text-xs font-semibold tracking-[0.2em] text-blue-300/70 uppercase">
-            About
-          </p>
-
-          <h2
-            id="home-about-heading"
-            className="mx-auto mb-6 max-w-4xl text-[clamp(1.85rem,5vw,2.75rem)] leading-[1.15] font-bold tracking-tight text-white"
-          >
-            <span className="block">
-              Full stack developer who ships{" "}
-              <span className="whitespace-nowrap text-glass-gradient">
-                real products
-              </span>
-            </span>
-            <span className="block">not just code</span>
-          </h2>
-
-          <div className="mx-auto mb-8 h-px w-12 bg-white/15" aria-hidden="true" />
-
-          <p className="mb-5 text-base leading-relaxed text-slate-400 sm:text-[1.05rem] sm:leading-[1.85]">
-            I&apos;m Tayyab Aslam, a{" "}
-            <strong className="font-semibold text-slate-200">
-              full stack &amp; mobile app developer
-            </strong>{" "}
-            and founder of{" "}
-            <a
-              href="https://taylancetech.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-violet-300 underline decoration-violet-400/35 underline-offset-2 hover:text-violet-200"
-            >
-              Taylance Tech
-            </a>
-            , partnering with startups, SaaS teams, and growing businesses to turn product ideas into{" "}
-            <strong className="font-semibold text-slate-200">
-              reliable, well-architected software
-            </strong>.
-          </p>
-
-          <p className="mb-5 text-base leading-relaxed text-slate-400 sm:text-[1.05rem] sm:leading-[1.85]">
-            From responsive React websites and offline-first React Native apps to RESTful APIs,
-            PostgreSQL data layers, and cloud deployments, I own the full delivery cycle. Every
-            decision, from component architecture to database indexing, is guided by a focus on{" "}
-            <strong className="font-semibold text-slate-200">
-              performance, maintainability, and long-term value
-            </strong>.{" "}
-            If you&apos;re looking to{" "}
-            <strong className="font-semibold text-slate-200">
-              hire an engineer who treats your product like their own
-            </strong>{" "}
-            let&apos;s talk.
-          </p>
-
-          <div className="mt-2 flex justify-center">
-            <CtaLink href="/about" title="Read Tayyab's full professional background and achievements">
-              Learn more about Tayyab
-              <ArrowRight className="size-[1.05rem]" aria-hidden="true" />
-            </CtaLink>
-          </div>
-        </FadeIn>
-      </section>
+      <AboutOrbitalSection />
 
       <FadeIn>
         <TechStackSection />
@@ -655,12 +591,7 @@ export default function HomePage() {
         </FadeIn>
       </section>
 
-      <FadeIn>
-        <ExperienceHomePreview
-          latestMilestone={careerRoadmapMilestones[0]}
-          upcomingMilestones={careerRoadmapMilestones.slice(1, 4)}
-        />
-      </FadeIn>
+      <ExperienceHomePreview milestones={careerRoadmapMilestones} />
 
       <FadeIn>
         <TestimonialsSection testimonials={clientTestimonials} variant="home" />

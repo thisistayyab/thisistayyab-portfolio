@@ -241,6 +241,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function ExperiencePage() {
   const pageTitle = "Tayyab Full Stack Developer Experience & Career Roadmap"
+  const chronologicalMilestones = [...careerRoadmapMilestones].reverse()
 
   return (
     <>
@@ -303,7 +304,7 @@ export default function ExperiencePage() {
           </div>
         </header>
 
-        <MotionSection
+        <section
           className="relative mx-auto max-w-[1200px] px-5 pb-12 sm:px-6 lg:px-4"
           aria-labelledby="roadmap-heading"
         >
@@ -312,8 +313,8 @@ export default function ExperiencePage() {
               Professional experience roadmap
             </h2>
             <p className="text-sm leading-relaxed text-slate-400 sm:text-base sm:leading-[1.8]">
-              Newest roles first, current freelance and product work, then Upwork, client
-              contracts, and where it started in 2023.
+              Chronological progression from where it started in 2023 through freelance and client
+              contracts up to current full stack and mobile product work.
             </p>
             <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Career summary stats">
               {[
@@ -334,9 +335,12 @@ export default function ExperiencePage() {
           </div>
 
           <div id="roadmap" className="scroll-mt-28">
-            <ExperienceRoadmap milestones={careerRoadmapMilestones} />
+            <ExperienceRoadmap
+              milestones={chronologicalMilestones}
+              listLabel="Career roadmap, 2023 to present"
+            />
           </div>
-        </MotionSection>
+        </section>
 
         <MotionSection className="mx-auto max-w-[1200px] px-5 pb-24 sm:px-6 lg:px-4">
           <FaqSection
